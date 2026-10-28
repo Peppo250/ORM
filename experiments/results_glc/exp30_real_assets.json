@@ -1,0 +1,13 @@
+{
+ "textures": [
+  "fh_GlassPlasticMat.png",
+  "fh_LeatherPartsMat.png",
+  "fh_LensesMat.png",
+  "fh_MetalPartsMat.png",
+  "fh_RubberWoodMat.png",
+  "helmet_mr.jpg"
+ ],
+ "GLC gradient honest cover": 1.0,
+ "GLC value honest cover": 0.997,
+ "GLC gradient stego": 1.0
+}

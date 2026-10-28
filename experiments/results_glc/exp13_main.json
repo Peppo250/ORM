@@ -1,0 +1,17 @@
+{
+ "value256": {
+  "GBM": 0.528,
+  "RF": 0.589,
+  "PNG-size-only": 1.0
+ },
+ "gradient256": {
+  "GBM": 0.529,
+  "RF": 0.538,
+  "PNG-size-only": 1.0
+ },
+ "gradient512": {
+  "GBM": 0.645,
+  "RF": 0.69,
+  "PNG-size-only": 1.0
+ }
+}

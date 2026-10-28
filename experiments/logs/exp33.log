@@ -1,0 +1,20 @@
+LSB-replace done (4s)
+LSB-match done (7s)
+GLC std done, loaded bits 55596 (538s)
+GLC robust done, loaded bits 2248 (556s)
+attack                    LSB-replace  LSB-match   GLC std  GLC robust  robust e2e
+none                           0.0000     0.0000    0.0017      0.0000  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+BC7 (sim)                      0.4963     0.4993    0.2928      0.0004  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+BC1 (sim)                      0.5005     0.4994    0.2963      0.0005  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+JPEG q95                       0.4993     0.4996    0.2016      0.0000  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+JPEG q90                       0.5014     0.5006    0.2598      0.0000  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+JPEG q75                       0.4991     0.4981    0.3363      0.0001  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+JPEG q50                       0.4993     0.4984    0.3863      0.0020  {'OK': 7, 'REJECT': 1, 'WRONG': 0}
+Gaussian s=1                   0.4960     0.4960    0.0893      0.0004  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+Gaussian s=2                   0.5012     0.5012    0.1762      0.0006  {'OK': 7, 'REJECT': 1, 'WRONG': 0}
+Gaussian s=4                   0.4989     0.4989    0.2755      0.0018  {'OK': 7, 'REJECT': 1, 'WRONG': 0}
+resize 0.5x and back           0.4985     0.4986    0.3877      0.0095  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+resize 0.75x and back          0.4624     0.4625    0.2938      0.0001  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+LSB flip 10%                   0.1000     0.1000    0.0100      0.0000  {'OK': 8, 'REJECT': 0, 'WRONG': 0}
+total 556s
+EXIT exp33 0

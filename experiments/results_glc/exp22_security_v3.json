@@ -1,0 +1,85 @@
+{
+ "kdf": {
+  "scrypt_ms": 192,
+  "pbkdf2_200k_ms": 46,
+  "scrypt_mem_MiB": 64
+ },
+ "id_search": {
+  "gradient128": {
+   "trials": 30,
+   "id_rank1": 30,
+   "id_in_top4": 30,
+   "find_ids_s": 0.16,
+   "wrong_keys_with_candidate_after_precheck": 0,
+   "wrong_key_AEAD_accepts": 0
+  },
+  "value128": {
+   "trials": 30,
+   "id_rank1": 30,
+   "id_in_top4": 30,
+   "find_ids_s": 0.09,
+   "wrong_keys_with_candidate_after_precheck": 3,
+   "wrong_key_AEAD_accepts": 0
+  },
+  "gradient256": {
+   "trials": 12,
+   "id_rank1": 12,
+   "id_in_top4": 12,
+   "find_ids_s": 0.59,
+   "wrong_keys_with_candidate_after_precheck": 0,
+   "wrong_key_AEAD_accepts": 0
+  },
+  "value256": {
+   "trials": 12,
+   "id_rank1": 12,
+   "id_in_top4": 12,
+   "find_ids_s": 0.3,
+   "wrong_keys_with_candidate_after_precheck": 0,
+   "wrong_key_AEAD_accepts": 0
+  }
+ },
+ "linkage": {
+  "same_key_mean_abs_corr": 0.11345661025688308,
+  "same_key_max_abs_corr": 0.2201818428495845,
+  "v2_same_key": 0.978,
+  "pairs": 45
+ },
+ "id_collision": {
+  "10": 0.0007,
+  "100": 0.0728,
+  "300": 0.4961,
+  "1000": 0.9995
+ },
+ "aead": {
+  "wrong_aad": true,
+  "wrong_id": true,
+  "wrong_key": true,
+  "bitflips_rejected": 84,
+  "bitflip_positions": 84
+ },
+ "multi_splice": {
+  "covers": 2,
+  "genuine_ok": true,
+  "spliced": "rejected:ValueError"
+ },
+ "reliability": {
+  "gradient128": {
+   "ok": 12,
+   "n": 12,
+   "payload_bytes": 1614,
+   "s_per_roundtrip": 1.8
+  },
+  "value256": {
+   "ok": 6,
+   "n": 6,
+   "payload_bytes": 1614,
+   "s_per_roundtrip": 2.5
+  },
+  "gradient256": {
+   "ok": 6,
+   "n": 6,
+   "payload_bytes": 5340,
+   "s_per_roundtrip": 7.2
+  }
+ }
+}

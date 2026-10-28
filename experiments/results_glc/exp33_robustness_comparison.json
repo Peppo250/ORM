@@ -1,0 +1,157 @@
+{
+ "rows": {
+  "none": {
+   "LSB-replace": 0.0,
+   "LSB-match": 0.0,
+   "GLC std": 0.0017,
+   "GLC robust": 0.0,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "BC7 (sim)": {
+   "LSB-replace": 0.4963,
+   "LSB-match": 0.4993,
+   "GLC std": 0.2928,
+   "GLC robust": 0.0004,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "BC1 (sim)": {
+   "LSB-replace": 0.5005,
+   "LSB-match": 0.4994,
+   "GLC std": 0.2963,
+   "GLC robust": 0.0005,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "JPEG q95": {
+   "LSB-replace": 0.4993,
+   "LSB-match": 0.4996,
+   "GLC std": 0.2016,
+   "GLC robust": 0.0,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "JPEG q90": {
+   "LSB-replace": 0.5014,
+   "LSB-match": 0.5006,
+   "GLC std": 0.2598,
+   "GLC robust": 0.0,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "JPEG q75": {
+   "LSB-replace": 0.4991,
+   "LSB-match": 0.4981,
+   "GLC std": 0.3363,
+   "GLC robust": 0.0001,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "JPEG q50": {
+   "LSB-replace": 0.4993,
+   "LSB-match": 0.4984,
+   "GLC std": 0.3863,
+   "GLC robust": 0.002,
+   "GLC robust e2e (exp23)": {
+    "OK": 7,
+    "REJECT": 1,
+    "WRONG": 0
+   }
+  },
+  "Gaussian s=1": {
+   "LSB-replace": 0.496,
+   "LSB-match": 0.496,
+   "GLC std": 0.0893,
+   "GLC robust": 0.0004,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "Gaussian s=2": {
+   "LSB-replace": 0.5012,
+   "LSB-match": 0.5012,
+   "GLC std": 0.1762,
+   "GLC robust": 0.0006,
+   "GLC robust e2e (exp23)": {
+    "OK": 7,
+    "REJECT": 1,
+    "WRONG": 0
+   }
+  },
+  "Gaussian s=4": {
+   "LSB-replace": 0.4989,
+   "LSB-match": 0.4989,
+   "GLC std": 0.2755,
+   "GLC robust": 0.0018,
+   "GLC robust e2e (exp23)": {
+    "OK": 7,
+    "REJECT": 1,
+    "WRONG": 0
+   }
+  },
+  "resize 0.5x and back": {
+   "LSB-replace": 0.4985,
+   "LSB-match": 0.4986,
+   "GLC std": 0.3877,
+   "GLC robust": 0.0095,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "resize 0.75x and back": {
+   "LSB-replace": 0.4624,
+   "LSB-match": 0.4625,
+   "GLC std": 0.2938,
+   "GLC robust": 0.0001,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  },
+  "LSB flip 10%": {
+   "LSB-replace": 0.1,
+   "LSB-match": 0.1,
+   "GLC std": 0.01,
+   "GLC robust": 0.0,
+   "GLC robust e2e (exp23)": {
+    "OK": 8,
+    "REJECT": 0,
+    "WRONG": 0
+   }
+  }
+ },
+ "config": {
+  "size": 256,
+  "basis": "gradient",
+  "N": 6,
+  "lsb_bits": 44424,
+  "glc_std_loaded_bits": 55596,
+  "glc_robust_loaded_bits": 2248,
+  "robust_e2e_payload_bytes": 153,
+  "note": "raw BER, no ECC; 0.5 = no information"
+ }
+}

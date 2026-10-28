@@ -1,0 +1,56 @@
+{
+ "value1024": {
+  "capacity": {
+   "size": 1024,
+   "basis": "value",
+   "raw_bits": 142229,
+   "rs_aligned_bits": 140760,
+   "max_container_bytes": 14020
+  },
+  "rows": [
+   {
+    "load": 1.0,
+    "trials": 2,
+    "success": 2,
+    "first_try": 2,
+    "attempts": [
+     1,
+     1
+    ],
+    "enc_s": 45.9,
+    "dec_s": 50.5,
+    "png_bytes": 674178,
+    "payload_bytes": 14016
+   }
+  ],
+  "rss_mb": 1706
+ },
+ "gradient512": {
+  "capacity": {
+   "size": 512,
+   "basis": "gradient",
+   "raw_bits": 150130,
+   "rs_aligned_bits": 148920,
+   "max_container_bytes": 14848
+  },
+  "rows": [
+   {
+    "load": 1.0,
+    "trials": 4,
+    "success": 4,
+    "first_try": 4,
+    "attempts": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enc_s": 45.5,
+    "dec_s": 47.1,
+    "png_bytes": 254280,
+    "payload_bytes": 14844
+   }
+  ],
+  "rss_mb": 1706
+ }
+}

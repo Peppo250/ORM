@@ -1,0 +1,68 @@
+{
+ "gradient128": {
+  "trials": 16,
+  "ok": 16,
+  "encode_failed": 0,
+  "max_container_bytes": 1827,
+  "payload_bytes": 1825,
+  "enc_s": 1.0,
+  "dec_s": 1.0,
+  "png_bytes": 24391,
+  "rss_mb": 171
+ },
+ "value128": {
+  "trials": 16,
+  "ok": 16,
+  "encode_failed": 0,
+  "max_container_bytes": 378,
+  "payload_bytes": 376,
+  "enc_s": 0.5,
+  "dec_s": 0.5,
+  "png_bytes": 21042,
+  "rss_mb": 181
+ },
+ "gradient256": {
+  "trials": 8,
+  "ok": 8,
+  "encode_failed": 0,
+  "max_container_bytes": 5553,
+  "payload_bytes": 5551,
+  "enc_s": 3.8,
+  "dec_s": 4.8,
+  "png_bytes": 78937,
+  "rss_mb": 374
+ },
+ "value256": {
+  "trials": 8,
+  "ok": 8,
+  "encode_failed": 0,
+  "max_container_bytes": 1827,
+  "payload_bytes": 1825,
+  "enc_s": 1.3,
+  "dec_s": 1.2,
+  "png_bytes": 67396,
+  "rss_mb": 374
+ },
+ "value512": {
+  "trials": 4,
+  "ok": 4,
+  "encode_failed": 0,
+  "max_container_bytes": 4518,
+  "payload_bytes": 4516,
+  "enc_s": 4.3,
+  "dec_s": 4.2,
+  "png_bytes": 212635,
+  "rss_mb": 622
+ },
+ "gradient512": {
+  "trials": 3,
+  "ok": 3,
+  "encode_failed": 0,
+  "max_container_bytes": 15075,
+  "payload_bytes": 15073,
+  "enc_s": 22.6,
+  "dec_s": 24.0,
+  "png_bytes": 254807,
+  "rss_mb": 1262
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "gradient256|std": {
+  "GBM": 0.55,
+  "RF": 0.559
+ },
+ "value256|std": {
+  "GBM": 0.54,
+  "RF": 0.526
+ },
+ "gradient256|robust": {
+  "GBM": 0.518,
+  "RF": 0.557
+ }
+}

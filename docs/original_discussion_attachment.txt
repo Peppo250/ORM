@@ -1,0 +1,217 @@
+https://www.nature.com/articles/s41598-026-69716-8
+can I do another research paper extending this same idea into ORM textures?
+
+Yes. In fact, extending the HBRE idea from normal maps to ORM textures could make a very natural follow-up paper, provided you make the extension a genuine technical contribution rather than simply applying the same algorithm to another texture type.
+
+Your current paper is specifically about procedurally generated tangent-space normal maps, where the payload is encoded into the angular phase and survives BC5 compression.
+
+For ORM textures—typically Occlusion, Roughness, Metallic packed into RGB—you have a much richer research space.
+
+The strongest direction
+
+I would frame the new work as something like:
+
+“Steganography in Procedurally Generated ORM Textures via Channel-Aware Relabeling”
+
+or more ambitious:
+
+“Robust Steganography in Procedurally Generated PBR ORM Textures using Joint Channel-Manifold Embedding”
+
+The important distinction is that a normal map has a very natural geometric representation:
+
+$$ (x,y,z) \rightarrow \text{angular phase} $$
+
+whereas ORM has three semantically different channels:
+
+$$ R=AO,\qquad G=Roughness,\qquad B=Metallic $$
+
+So you could investigate channel-specific statistical structure and exploit that structure for embedding.
+
+Why this is actually research-worthy
+
+Simply saying:
+
+“We applied HBRE to ORM textures.”
+
+would probably be too incremental.
+
+A stronger paper asks:
+
+Can the same offset-preserving relabeling principle be generalized to heterogeneous PBR texture channels while maintaining perceptual fidelity, compression survival, and low ML detectability?
+
+That gives you several concrete contributions:
+
+Aspect	Normal-map paper	ORM follow-up
+Carrier	Tangent-space normal map	Procedural ORM map
+Representation	Angular phase	Channel/value distributions
+Embedding	Half-bin angular relabeling	Channel-aware bin relabeling
+Channels	Coupled XYZ geometry	Semantically independent RGB
+Compression	BC5	BC1/BC3/BC7/ASTC etc.
+Challenge	Preserve normal direction	Preserve material appearance/statistics
+New contribution	—	Cross-channel adaptive embedding
+The really interesting idea: channel-aware embedding
+
+Don't treat RGB identically.
+
+For example, roughness is essentially a continuous scalar:
+
+$$ r\in[0,1] $$
+
+so you could divide the range into bins and perform offset-preserving bin reassignment, analogous to HBRE.
+
+But metallic is often strongly clustered near:
+
+$$ m\approx0 \quad \text{or} \quad m\approx1 $$
+
+which means its distribution is fundamentally different.
+
+AO likewise has its own spatial/statistical structure.
+
+That suggests:
+
+$$ \text{Embedding strategy} = f(\text{channel},\text{local statistics},\text{compression margin}) $$
+
+rather than one universal embedding rule.
+
+That is a meaningful extension.
+
+An even better contribution
+
+Your first paper's particularly interesting property is the adaptive safety margin that guarantees bit stability through compression.
+
+For ORM you could generalize this to:
+
+$$ M_i = f(Q_i,C_i,S_i) $$
+
+where:
+
+\(Q_i\) = local quantization/compression properties
+\(C_i\) = channel characteristics
+\(S_i\) = local statistical sensitivity
+
+Then the encoder decides whether a texel/channel is eligible for embedding and how far it can be shifted.
+
+This could lead to a new concept such as:
+
+Channel-Adaptive Half-Bin Relabeling (CA-HBRE)
+
+with different embedding rules for AO, roughness and metallic.
+
+Compression robustness gives you a great experimental section
+
+You could test:
+
+BC1/DXT1 → BC3/DXT5 → BC7 → ASTC
+
+and potentially ETC2 depending on your target graphics pipeline.
+
+The central experiment becomes:
+
+$$ \text{encode} \rightarrow \text{compress} \rightarrow \text{decompress} \rightarrow \text{decode} $$
+
+and measure:
+
+BER
+payload capacity
+PSNR
+SSIM
+channel-wise MSE
+LPIPS/perceptual difference
+material/rendering difference
+ML steganalysis AUC
+
+You could also test render-level fidelity, which would be particularly compelling for a graphics/security paper:
+
+$$ \text{ORM}_{original} \rightarrow PBR\ rendering $$
+
+versus
+
+$$ \text{ORM}_{stego} \rightarrow PBR\ rendering $$
+
+and compare the rendered images.
+
+That moves your work beyond simply measuring texture pixels.
+
+You can also exploit the PBR relationship
+
+This is where I think the follow-up could become substantially more interesting than merely porting HBRE.
+
+ORM channels aren't completely arbitrary. They collectively describe material properties.
+
+You could investigate joint embedding constraints, for example:
+
+$$ E(AO,R,M) $$
+
+instead of independently embedding:
+
+$$ E_{AO}(AO)+E_R(R)+E_M(M) $$
+
+This allows you to ask whether joint statistical modelling of the three channels improves steganalysis resistance or capacity.
+
+A possible pipeline:
+
+Procedural material generator
+          ↓
+      ORM texture
+          ↓
+ local channel analysis
+          ↓
+ ┌──────────────────────┐
+ │ AO     Roughness     │
+ │ │          │         │
+ │ └────┬─────┘         │
+ │      Metallic        │
+ └────────┬─────────────┘
+          ↓
+ Channel-aware relabeling
+          ↓
+      AES encryption
+          ↓
+ Reed–Solomon ECC
+          ↓
+   Compressed ORM
+          ↓
+     Transmission
+          ↓
+ decompression / decoding
+Your strongest research hypothesis
+
+I would formulate it around three hypotheses:
+
+H1: Channel-aware relabeling can provide higher payload than directly applying the normal-map method to ORM.
+
+H2: Compression-aware safety margins can provide bit-perfect or near-bit-perfect recovery across common GPU texture compression formats.
+
+H3: Preserving intra-bin/channel distributions reduces ML steganalysis detectability compared with conventional QIM-based ORM embedding.
+
+That gives you a very clean experimental story.
+
+There is also a potentially bigger paper here
+
+You now have:
+
+Paper 1:
+Normal-map steganography → angular half-bin relabeling.
+
+Paper 2:
+ORM steganography → channel-adaptive half-bin relabeling.
+
+Then potentially:
+
+Paper 3:
+Generalized PBR Texture Steganography Framework
+
+covering:
+
+Normal
+ORM
+Height
+Roughness
+Metallic
+Albedo-derived procedural carriers
+
+That could turn the original idea into an actual research line rather than isolated papers.
+
+One important caveat: your published paper is very recent—7 September 2026—and it explicitly introduces HBRE as a novel technique. So for the ORM paper, I'd make the novelty boundary extremely explicit: generalization to heterogeneous PBR channels, new channel-aware embedding theory, compression model, and experiments, rather than presenting HBRE itself as a new invention again.
+
+And yes, I think this is one of the better follow-up directions for your paper, especially because the first paper gives you an established mathematical and experimental foundation.

@@ -1,0 +1,10 @@
+numpy
+scipy
+Pillow
+cryptography
+reedsolo
+flask
+scikit-learn
+scikit-image
+matplotlib
+PyWavelets>=1.4

@@ -1,0 +1,38 @@
+{
+ "gradient128": {
+  "trials": 300,
+  "first_attempt_failures": 0,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.0122
+  ]
+ },
+ "value128": {
+  "trials": 300,
+  "first_attempt_failures": 3,
+  "rate": 0.01,
+  "ci95": [
+   0.0021,
+   0.0289
+  ]
+ },
+ "value256": {
+  "trials": 120,
+  "first_attempt_failures": 1,
+  "rate": 0.0083,
+  "ci95": [
+   0.0002,
+   0.0456
+  ]
+ },
+ "gradient256": {
+  "trials": 60,
+  "first_attempt_failures": 0,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.0596
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+{'seed': 42, 'dataset': 'value512', 'kind': 'LSB-replace', 'n_train': 360, 'n_test': 180, 'corrected_auc': 1.0, 'ci95': [1.0, 1.0], 'test_acc': 0.428, 'best_val_auc': 1.0, 'seconds': 1802, 'device': 'cpu'}
+{'seed': 42, 'dataset': 'value512', 'kind': 'GLC', 'n_train': 360, 'n_test': 180, 'corrected_auc': 0.567, 'ci95': [0.504, 0.645], 'test_acc': 0.428, 'best_val_auc': 0.61, 'seconds': 1504, 'device': 'cpu'}
+EXIT cnn512 0

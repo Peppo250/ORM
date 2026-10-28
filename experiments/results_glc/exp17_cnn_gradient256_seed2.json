@@ -1,0 +1,18 @@
+[
+ {
+  "seed": 2,
+  "dataset": "gradient256",
+  "kind": "GLC",
+  "n_train": 720,
+  "n_test": 360,
+  "corrected_auc": 0.51,
+  "ci95": [
+   0.501,
+   0.571
+  ],
+  "test_acc": 0.486,
+  "best_val_auc": 0.58,
+  "seconds": 1121,
+  "device": "cpu"
+ }
+]

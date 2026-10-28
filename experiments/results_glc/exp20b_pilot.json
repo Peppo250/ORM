@@ -1,0 +1,26 @@
+{
+ "gradient128|pilot_octaves0": {
+  "loaded_bits": 17944,
+  "raw_ber_1pass": 0.0975,
+  "raw_ber_2pass": 0.0909,
+  "max_1pass": 0.2162
+ },
+ "gradient128|pilot_octaves1": {
+  "loaded_bits": 16976,
+  "raw_ber_1pass": 0.0279,
+  "raw_ber_2pass": 0.0227,
+  "max_1pass": 0.0423
+ },
+ "gradient256|pilot_octaves0": {
+  "loaded_bits": 52980,
+  "raw_ber_1pass": 0.0172,
+  "raw_ber_2pass": 0.0163,
+  "max_1pass": 0.023
+ },
+ "gradient256|pilot_octaves1": {
+  "loaded_bits": 49452,
+  "raw_ber_1pass": 0.0093,
+  "raw_ber_2pass": 0.0093,
+  "max_1pass": 0.0106
+ }
+}

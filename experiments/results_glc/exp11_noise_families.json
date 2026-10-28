@@ -1,0 +1,87 @@
+{
+ "value": {
+  "nodes": 8840,
+  "build_s": 0.1,
+  "solve_s": 0.6,
+  "sigma_e": [
+   0.047,
+   0.076,
+   0.121
+  ],
+  "gaussian_cap_bits": 28236,
+  "best_uniform_k": 2,
+  "payload_bits_at_ber03": 17366
+ },
+ "gradient": {
+  "nodes": 17680,
+  "build_s": 0.1,
+  "solve_s": 2.8,
+  "sigma_e": [
+   0.035,
+   0.05,
+   0.059
+  ],
+  "gaussian_cap_bits": 72282,
+  "best_uniform_k": 3,
+  "payload_bits_at_ber03": 52098
+ },
+ "gabor": {
+  "nodes": 17050,
+  "build_s": 0.6,
+  "solve_s": 5.3,
+  "sigma_e": [
+   0.013,
+   0.053,
+   0.087
+  ],
+  "gaussian_cap_bits": 63730,
+  "best_uniform_k": 2,
+  "payload_bits_at_ber03": 33600
+ },
+ "worley_cell": {
+  "nodes": 8525,
+  "build_s": 0.1,
+  "solve_s": 0.2,
+  "sigma_e": [
+   0.013,
+   0.044,
+   0.095
+  ],
+  "gaussian_cap_bits": 31504,
+  "best_uniform_k": 2,
+  "payload_bits_at_ber03": 16800
+ },
+ "warped_value": {
+  "nodes": 8840,
+  "build_s": 0.1,
+  "solve_s": 0.6,
+  "sigma_e": [
+   0.167,
+   0.233,
+   0.255
+  ],
+  "gaussian_cap_bits": 17983,
+  "best_uniform_k": 0,
+  "payload_bits_at_ber03": 0
+ },
+ "warped_gradient": {
+  "nodes": 17680,
+  "build_s": 0.2,
+  "solve_s": 2.6,
+  "sigma_e": [
+   0.182,
+   0.235,
+   0.252
+  ],
+  "gaussian_cap_bits": 36010,
+  "best_uniform_k": 0,
+  "payload_bits_at_ber03": 0
+ },
+ "grf_dct": {
+  "nodes": 65536,
+  "solve_s": 0.02,
+  "gaussian_cap_bits": 76700,
+  "payload_bits_at_ber03": 18006,
+  "note": "band-wise bit loading, z=3.3 (BER 0.0003/0.0004); z=2.5 gives 21173 bits at BER 0.001"
+ }
+}
