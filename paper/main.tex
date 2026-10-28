@@ -313,7 +313,7 @@ Load & GBM & RF & LR \\
 
 \subsection{Convolutional detectors}
 \label{sec:cnn}
-Table~\ref{tab:cnn} lists the SRNet-style results. The LSB-replacement positive control is detected perfectly at every size. GLC stays between 0.502 and 0.535 at 128 and 256 px over three seeds each, and at 0.524 in the robust tier. The 512-px value-noise setting is the weakest result: a first run with 300 images per class gave 0.567 (interval 0.504--0.645, 180 test images), the highest CNN score we have recorded on GLC. We therefore repeated it with 1{,}000 images per class and three seeds. \todo{value512 N=1000, 3 seeds: pending, see experiments/logs}
+Table~\ref{tab:cnn} lists the SRNet-style results. The LSB-replacement positive control is detected perfectly at every size. GLC stays between 0.502 and 0.535 at 128 and 256 px over three seeds each, and at 0.524 in the robust tier. The 512-px value-noise setting is the weakest result: a first run with 300 images per class gave 0.567 (interval 0.504--0.645, 180 test images), the highest CNN score we have recorded on GLC. We therefore repeated it with 1{,}000 images per class and three seeds. Seed 42 gave 0.536 (interval 0.502--0.580, 600 test images), below the earlier 300-image value; seeds 1 and 2 are still to run. \todo{value512 N=1000: seeds 1 and 2 pending}
 
 \begin{table}[t]
 \caption{Corrected AUC of the SRNet-style CNN (test split, 30\%). GLC: one value per seed. The LSB-replacement control uses the same payload size and seed 42.}
@@ -329,7 +329,7 @@ value 128 & 1.000 & 0.502, 0.502, 0.516 \\
 gradient 256 (standard) & 1.000 & 0.532, 0.535, 0.510 \\
 gradient 256 (robust) & --- & 0.524 (seed 42) \\
 value 512, $N{=}300$/class & 1.000 & 0.567 [.504, .645] (seed 42) \\
-value 512, $N{=}1000$/class & 1.000 & \todo{pending: seeds 42, 1, 2} \\
+value 512, $N{=}1000$/class & 1.000 & 0.536 \todo{seed 42 only; seeds 1, 2 pending} \\
 \bottomrule
 \end{tabular}
 \end{table}

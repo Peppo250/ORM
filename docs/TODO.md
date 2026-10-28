@@ -20,7 +20,7 @@
 - [x] Paper draft in `paper/` (IEEE Access template, `main.tex`, `refs.bib`, `make_figures.py`); references verified via Crossref/arXiv.
 
 ## Remaining
-- [ ] CNN value512 at 1000/class, seeds 42 (+LSB control), 1, 2: running on CPU via `experiments/run_cnn_value512_n1000.sh` (logs in `experiments/logs/`, results `exp17_cnn_value512n1000*.json`). GPU torch download from download.pytorch.org kept stalling, so CPU only.
+- [ ] CNN value512 at 1000/class: LSB control and GLC seed 42 DONE (GLC 0.536 [0.502, 0.580], 4580 s). Seed 1 was stopped by hand at ~40 min (no mid-seed checkpoint); seeds 1 and 2 still to run, ~76 min each. Relaunch with `SEED=1`/`SEED=2` using the env from `experiments/run_cnn_value512_n1000.sh` (loop over `1 2` only), then fill Table `tab:cnn`. Original note: runs on CPU via `experiments/run_cnn_value512_n1000.sh` (logs in `experiments/logs/`, results `exp17_cnn_value512n1000*.json`). GPU torch download from download.pytorch.org kept stalling, so CPU only.
 - [x] Real BC7/BC1 encoder validation (DirectXTex texconv): robust tier 30/30 under both; see docs/PAPER_EXPERIMENTS.md, Exp 35. ASTC / engine import still untested.
 - [ ] Fill the red TODO markers in `paper/main.tex` after the two items above; add co-authors, affiliation, biography, funding, code URL, AI-assistance disclosure if the publisher requires it.
 
