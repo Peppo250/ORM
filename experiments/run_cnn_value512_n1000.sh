@@ -1,8 +1,11 @@
 #!/bin/bash
-# value512, 1000 images per class, three seeds (42 with LSB-replace control, 1 and 2 GLC only). CPU, one process at a time (RAM-limited).
+# value512, 1000 images per class. GLC runs for seeds 42, 1, 2 (CPU, one process at a time: RAM-limited, ~100 min each).
+# The LSB-replace control (seed 42) already finished in the first attempt (corrected AUC 1.000, 1200 train / 600 test, 5928 s):
+# see logs/exp17_cnn_value512n1000_seed42_lsb_control.log. That attempt was then stopped by the OS under memory pressure during the GLC run.
 cd "$(dirname "$0")"
-export GLC_TMP=/c/Users/Porchezhian/big_tmp TORCH_THREADS=18 BATCH=16 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=18
+export GLC_TMP=/c/Users/Porchezhian/big_tmp TORCH_THREADS=18 BATCH=16 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=18 GLC_ONLY=1
 PY=../.venv/Scripts/python
-SEED=42 $PY exp17_cnn_steganalysis.py value512n1000 > logs/exp17_cnn_value512n1000_seed42.log 2>&1; echo "EXIT seed42 $?" >> logs/exp17_cnn_value512n1000_seed42.log
-SEED=1 GLC_ONLY=1 $PY exp17_cnn_steganalysis.py value512n1000 > logs/exp17_cnn_value512n1000_seed1.log 2>&1; echo "EXIT seed1 $?" >> logs/exp17_cnn_value512n1000_seed1.log
-SEED=2 GLC_ONLY=1 $PY exp17_cnn_steganalysis.py value512n1000 > logs/exp17_cnn_value512n1000_seed2.log 2>&1; echo "EXIT seed2 $?" >> logs/exp17_cnn_value512n1000_seed2.log
+for SEED in 42 1 2; do
+  SEED=$SEED $PY exp17_cnn_steganalysis.py value512n1000 > logs/exp17_cnn_value512n1000_seed${SEED}_glc.log 2>&1
+  echo "EXIT seed${SEED} $?" >> logs/exp17_cnn_value512n1000_seed${SEED}_glc.log
+done

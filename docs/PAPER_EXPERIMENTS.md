@@ -147,3 +147,6 @@ GLC stays at 0.514-0.540 (no cell significant, p >= 0.09); LSB-matching and simu
 | LSB flip 10% | 30 OK | 30 OK |
 | transpose | 30 OK | 30 OK |
 WRONG outputs: 0 in 840 decodes. 512 px: JPEG q50 is not survived (0/30), noise sigma=4 26/30. Wall time 543 s (256 px, 6 procs) and 1738 s (512 px, 3 procs).
+
+### Exp 17 — value512 at 1000 images per class (CPU)
+LSB-replace control, seed 42: corrected AUC 1.000 (1200 train / 600 test, 5,928 s), log `experiments/logs/exp17_cnn_value512n1000_seed42_lsb_control.log` (its JSON was not written: the first attempt was stopped by the OS under memory pressure during the following GLC run). GLC seeds 42, 1, 2 re-run via `experiments/run_cnn_value512_n1000.sh` (GLC_ONLY, BATCH=16, ~100 min each); results in `results_glc/exp17_cnn_value512n1000_seed*.json`.
