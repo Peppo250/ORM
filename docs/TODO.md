@@ -21,7 +21,7 @@
 
 ## Remaining
 - [ ] CNN value512 at 1000/class, seeds 42 (+LSB control), 1, 2: running on CPU via `experiments/run_cnn_value512_n1000.sh` (logs in `experiments/logs/`, results `exp17_cnn_value512n1000*.json`). GPU torch download from download.pytorch.org kept stalling, so CPU only.
-- [ ] Real BC7/BC1 encoder validation: `experiments/exp35_real_bc7.py` is written but NOT run (needs Microsoft `texconv.exe`, see docs/PAPER_EXPERIMENTS.md, Exp 35).
+- [x] Real BC7/BC1 encoder validation (DirectXTex texconv): robust tier 30/30 under both; see docs/PAPER_EXPERIMENTS.md, Exp 35. ASTC / engine import still untested.
 - [ ] Fill the red TODO markers in `paper/main.tex` after the two items above; add co-authors, affiliation, biography, funding, code URL, AI-assistance disclosure if the publisher requires it.
 
 ## Paper

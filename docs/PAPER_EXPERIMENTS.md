@@ -126,8 +126,15 @@ it is inconclusive, but it should not be reported as "chance": re-run at larger 
 | glc | 1.0 | 44424 | 0.521 | [0.501, 0.569] | 0.373 |
 GLC stays at 0.514-0.540 (no cell significant, p >= 0.09); LSB-matching and simulated S-UNIWARD at 25% load are 1.000. A 20-image smoke run of the same script gave GLC 0.78 at 25% load (p=0.001): small-sample noise with 12.5k features, gone at N=300.
 
-### Exp 35 — robust tier vs a PRODUCTION BC7/BC1 encoder (script ready, NOT yet run)
-`experiments/exp35_real_bc7.py` encodes with Microsoft DirectXTex `texconv` (BC7 max-effort CPU, BC1 dithered), decodes, and reports OK/REJECT/WRONG plus PSNR of real vs simulated encoder. It needs `texconv.exe` (official release: `gh release download --repo microsoft/DirectXTex --pattern texconv.exe`), path via env `TEXCONV`. Untested until the binary is available.
+### Exp 35 — robust tier vs a PRODUCTION BC7/BC1 encoder (done 2026-10-28)
+Encoder: Microsoft DirectXTex `texconv.exe` (release may2026, valid Microsoft Authenticode signature; kept outside the repo in `../tools_texconv`). BC7: `-bc x` (max effort, CPU, `-nogpu`), BC1: `-bc d` (dither), single mip. 256 px gradient, 30 images (standard tier on 8). Script `experiments/exp35_real_bc7.py`, results `results_glc/exp35_real_bc7_256.json`, log `logs/exp35_real_bc7_256.log`.
+| Item | BC7 | BC1 |
+|---|---|---|
+| robust tier decode | 30/30 OK, 0 WRONG | 30/30 OK, 0 WRONG |
+| standard tier (N=8) | 0/8 (8 REJECT) | 0/8 (8 REJECT) |
+| LSB-matching raw BER | 0.4928 | 0.4998 |
+| PSNR vs original: real encoder / our simulator | 44.77 / 37.49 dB | 32.63 / 36.88 dB |
+Our simulator is HARSHER than production for BC7 and GENTLER for BC1; the robust tier survived both. Not tested: ASTC, other encoder settings, engine import.
 
 ### Exp 23 re-run at N=30 per size (end-to-end robust tier, current decoder incl. geometry search; replaces the N=8 / N=3 table)
 | Attack | 256 px (153 B, N=30) | 512 px (726 B, N=30) |
