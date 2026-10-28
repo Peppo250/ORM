@@ -14,9 +14,15 @@
 - [x] exp34 latent sign-bit baseline vs calibrated loading (2.0-3.8x more reliable bits lossless; no advantage under BC7).
 - [x] CNN gradient256 seed 2 (0.510) and value512 (GLC 0.567 [0.504, 0.645], LSB control 1.00).
 
-## Remaining / optional
-- [ ] CNN value512 at larger N and more seeds (current result inconclusive, n_test=180).
-- [ ] Optional: SRM-style rich-model detector (SPAM is covered by exp32 at N=300).
+## Done 2026-10-28 (second pass)
+- [x] exp23 robust end-to-end at N=30 per size (0 WRONG in 840 decodes); exp33 robustness table at N=30.
+- [x] exp36 SRM-style detector at N=300: GLC 0.514-0.540, baselines 1.000.
+- [x] Paper draft in `paper/` (IEEE Access template, `main.tex`, `refs.bib`, `make_figures.py`); references verified via Crossref/arXiv.
+
+## Remaining
+- [ ] CNN value512 at 1000/class, seeds 42 (+LSB control), 1, 2: running on CPU via `experiments/run_cnn_value512_n1000.sh` (logs in `experiments/logs/`, results `exp17_cnn_value512n1000*.json`). GPU torch download from download.pytorch.org kept stalling, so CPU only.
+- [ ] Real BC7/BC1 encoder validation: `experiments/exp35_real_bc7.py` is written but NOT run (needs Microsoft `texconv.exe`, see docs/PAPER_EXPERIMENTS.md, Exp 35).
+- [ ] Fill the red TODO markers in `paper/main.tex` after the two items above; add co-authors, affiliation, biography, funding, code URL, AI-assistance disclosure if the publisher requires it.
 
 ## Paper
 - [ ] Write the paper (two-column article, pdflatex; IEEEtran not installed). Sections: intro, related work, threat model, GLC method, security theorem, experiments, limitations.

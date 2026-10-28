@@ -31,7 +31,7 @@ def run(ds, kind, epochs=25):
     tr, va, te = idx[:a], idx[a:b], idx[b:]
     torch.manual_seed(SEED); net = Net().to(DEV); opt = torch.optim.Adam([p for p in net.parameters() if p.requires_grad], 1e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
-    Xt, Yt = torch.tensor(X), torch.tensor(Y)
+    Xt, Yt = torch.from_numpy(X), torch.from_numpy(Y)
     prep = lambda t: t.to(DEV).float() / 255.0 - 0.5
     BS = int(os.environ.get('BATCH', 32))
     def pred(ii):

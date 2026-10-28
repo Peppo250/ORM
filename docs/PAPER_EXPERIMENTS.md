@@ -68,24 +68,23 @@ The procedural ORM covers are nearly noise-free (13% of horizontal neighbour dif
 image are visible to SPAM. Adding a camera-like noise floor lowers detection only slightly. Claim for the paper: on smooth procedural hosts
 every modification-based scheme (including content-adaptive) is detectable; GLC avoids this because it does not modify a cover.
 
-### Exp 33 — robustness comparison, raw BER (no ECC), 256 px gradient, N=6 images (0.5 = no information)
-| Attack | LSB-replace | LSB-match | GLC std | GLC robust (node) | GLC robust end-to-end (Exp 23, 8 trials) |
+### Exp 33 — robustness comparison, raw BER (no ECC), 256 px gradient, N=30 images (0.5 = no information)
+| Attack | LSB-replace | LSB-match | GLC std | GLC robust (node) | GLC robust end-to-end (exp23, N=30) |
 |---|---|---|---|---|---|
-| none | 0 | 0 | 0.0017 | 0 | 8 OK |
-| BC7 (sim) | 0.496 | 0.499 | 0.293 | 0.0004 | 8 OK |
-| BC1 (sim) | 0.501 | 0.499 | 0.296 | 0.0005 | 8 OK |
-| JPEG q95 | 0.499 | 0.500 | 0.202 | 0 | 8 OK |
-| JPEG q90 | 0.501 | 0.501 | 0.260 | 0 | 8 OK |
-| JPEG q75 | 0.499 | 0.498 | 0.336 | 0.0001 | 8 OK |
-| JPEG q50 | 0.499 | 0.498 | 0.386 | 0.0020 | 7 OK / 1 REJECT |
-| Gaussian s=1 | 0.496 | 0.496 | 0.089 | 0.0004 | 8 OK |
-| Gaussian s=2 | 0.501 | 0.501 | 0.176 | 0.0006 | 7 OK / 1 REJECT |
-| Gaussian s=4 | 0.499 | 0.499 | 0.276 | 0.0018 | 7 OK / 1 REJECT |
-| resize 0.5x and back | 0.499 | 0.499 | 0.388 | 0.0095 | 8 OK |
-| resize 0.75x and back | 0.462 | 0.463 | 0.294 | 0.0001 | 8 OK |
-| LSB flip 10% | 0.100 | 0.100 | 0.010 | 0 | 8 OK |
-Loaded bits: LSB 44,424; GLC std 55,596 raw; GLC robust 2,248 raw (153 B payload end-to-end). LSB embedding is destroyed by every
-lossy operation; GLC std degrades gracefully but is lossless-only in practice; the robust tier trades ~25x capacity for survival.
+| none | 0.000 | 0.000 | 0.002 | 0.0000 | 30 OK |
+| BC7 (sim) | 0.498 | 0.500 | 0.291 | 0.0009 | 30 OK |
+| BC1 (sim) | 0.502 | 0.501 | 0.295 | 0.0009 | 30 OK |
+| JPEG q95 | 0.499 | 0.500 | 0.203 | 0.0000 | 30 OK |
+| JPEG q90 | 0.500 | 0.500 | 0.262 | 0.0004 | 30 OK |
+| JPEG q75 | 0.500 | 0.500 | 0.338 | 0.0005 | 30 OK |
+| JPEG q50 | 0.500 | 0.500 | 0.388 | 0.0028 | 30 OK |
+| Gaussian s=1 | 0.494 | 0.495 | 0.091 | 0.0006 | 30 OK |
+| Gaussian s=2 | 0.502 | 0.503 | 0.178 | 0.0012 | 30 OK |
+| Gaussian s=4 | 0.500 | 0.500 | 0.277 | 0.0024 | 29 OK / 1 REJECT |
+| resize 0.5x and back | 0.498 | 0.499 | 0.389 | 0.0085 | 29 OK / 1 REJECT |
+| resize 0.75x and back | 0.462 | 0.462 | 0.294 | 0.0001 | 30 OK |
+| LSB flip 10% | 0.101 | 0.101 | 0.011 | 0.0000 | 30 OK |
+Loaded bits: LSB 44,424; GLC std 55,596 raw; GLC robust 2,248 raw (153 B payload end-to-end). Per-attack SD over images is in the JSON (`sd_over_images`). The earlier N=6 version of this table is superseded. LSB embedding is destroyed by every lossy operation; GLC std degrades gracefully but is lossless-only in practice; the robust tier trades ~25x capacity for survival. NOTE: the end-to-end column comes from Exp 23 re-run at N=30 (`exp23_robust_e2e.json`; the old N=8/N=3 file is kept as `exp23_robust_e2e_v1_n8_n3.json`). The v1 file predates the geometry search in the decoder: its `transpose` row (0/8 rejected) is no longer valid, the N=30 run decodes transposed images 30/30.
 
 ### Exp 34 — latent sign-bit baseline vs calibrated bit loading (4 seeds; BSC capacity = bits x (1 - h2(BER)))
 | Host | Layout | Bits | Lossless BER | Lossless BSC cap | BC7 BER | BC7 BSC cap |
@@ -114,3 +113,37 @@ Gradient 256 over three seeds (42 / 1 / 2): 0.532 / 0.535 / 0.510 — chance lev
 Value 512 is the highest single CNN AUC measured on GLC. With only 180 test images and the upward bias of corrected AUC near 0.5,
 it is inconclusive, but it should not be reported as "chance": re-run at larger N (e.g. 1000 per class) and more seeds before submission.
 (Test accuracy < 0.5 with AUC 1.0 for the control is a threshold-calibration artefact of the 0.5 softmax cut, also seen in earlier runs.)
+
+### Exp 36 — SRM-style (reduced rich model) detector, N=300 per class, 256 px gradient (same covers and stego images as Exp 32)
+6 residual families (r1/r2/r3 with min/max over 4 directions, SQUARE3x3, EDGE3x3 min/max, SQUARE5x5) x 2 quantisation steps x 313 sign-symmetrised 4-tuple co-occurrence bins x 2 channels = 12,520 features; ensemble of 60 shrinkage-FLD base learners on random 800-d subspaces, 5-fold CV out-of-fold scores. This is a REDUCED rich model, not the full SRM (call it 'SRM-style').
+| Method | load | bits | corrected AUC | 95% CI | perm. p |
+|---|---|---|---|---|---|
+| lsb_match | 0.25 | 11106 | 1.000 | [1.000, 1.000] | 0.0005 |
+| suniward | 0.25 | 11106 | 1.000 | [1.000, 1.000] | 0.0005 |
+| glc | 0.1 | 4442 | 0.540 | [0.504, 0.586] | 0.0915 |
+| glc | 0.25 | 11106 | 0.514 | [0.501, 0.563] | 0.552 |
+| glc | 0.5 | 22212 | 0.520 | [0.501, 0.567] | 0.41 |
+| glc | 1.0 | 44424 | 0.521 | [0.501, 0.569] | 0.373 |
+GLC stays at 0.514-0.540 (no cell significant, p >= 0.09); LSB-matching and simulated S-UNIWARD at 25% load are 1.000. A 20-image smoke run of the same script gave GLC 0.78 at 25% load (p=0.001): small-sample noise with 12.5k features, gone at N=300.
+
+### Exp 35 — robust tier vs a PRODUCTION BC7/BC1 encoder (script ready, NOT yet run)
+`experiments/exp35_real_bc7.py` encodes with Microsoft DirectXTex `texconv` (BC7 max-effort CPU, BC1 dithered), decodes, and reports OK/REJECT/WRONG plus PSNR of real vs simulated encoder. It needs `texconv.exe` (official release: `gh release download --repo microsoft/DirectXTex --pattern texconv.exe`), path via env `TEXCONV`. Untested until the binary is available.
+
+### Exp 23 re-run at N=30 per size (end-to-end robust tier, current decoder incl. geometry search; replaces the N=8 / N=3 table)
+| Attack | 256 px (153 B, N=30) | 512 px (726 B, N=30) |
+|---|---|---|
+| none | 30 OK | 30 OK |
+| BC7 (sim) | 30 OK | 30 OK |
+| BC1 (sim) | 30 OK | 30 OK |
+| JPEG q95 | 30 OK | 30 OK |
+| JPEG q90 | 30 OK | 30 OK |
+| JPEG q75 | 30 OK | 30 OK |
+| JPEG q50 | 30 OK | 0 OK / 30 REJECT |
+| Gaussian s=1 | 30 OK | 30 OK |
+| Gaussian s=2 | 30 OK | 29 OK / 1 REJECT |
+| Gaussian s=4 | 29 OK / 1 REJECT | 26 OK / 4 REJECT |
+| resize 0.5x and back | 29 OK / 1 REJECT | 30 OK |
+| resize 0.75x and back | 30 OK | 30 OK |
+| LSB flip 10% | 30 OK | 30 OK |
+| transpose | 30 OK | 30 OK |
+WRONG outputs: 0 in 840 decodes. 512 px: JPEG q50 is not survived (0/30), noise sigma=4 26/30. Wall time 543 s (256 px, 6 procs) and 1738 s (512 px, 3 procs).

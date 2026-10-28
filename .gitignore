@@ -2,3 +2,14 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+paper/_pages/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+paper/build.log
+experiments/logs/torch_cuda_install.log

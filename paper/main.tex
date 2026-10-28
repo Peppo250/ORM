@@ -1,0 +1,439 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% ---- drafting aids (remove before submission) -------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\Phiinv}{\Phi^{-1}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.0000000}
+
+\title{Generative Latent Coding: Keyed Steganography by Sampling Procedural PBR Textures}
+\author{\uppercase{Porchezhian R.}\authorrefmark{1}}
+% TODO(author): add co-authors, ORCID and affiliation details before submission
+\address[1]{[Department, Institution, City, Country] (e-mail: porchezhian@adsmash.ai)}
+\tfootnote{[Funding / sponsor acknowledgement, if any.]}
+
+\markboth
+{Porchezhian R.: Generative Latent Coding}
+{Porchezhian R.: Generative Latent Coding}
+
+\corresp{Corresponding author: Porchezhian R. (e-mail: porchezhian@adsmash.ai).}
+
+\begin{abstract}
+Material textures move constantly between artists, middleware, and game engines, which makes them a plausible carrier for covert messages. Existing texture steganography edits the pixels of a finished map, and even content-adaptive embedding of that kind is caught by standard steganalysis, because procedural textures contain almost no natural noise to hide changes in. We instead put the message in the random numbers that the texture generator consumes, so no pixel of a finished image is altered. A keyed, whitened bit stream is pushed through the inverse normal distribution function onto the lattice values of a fractal noise generator. Each lattice value is then exactly standard normal, and the output is a genuine sample of the generator. The receiver needs only the key and the public generator description: a sparse, regularised least-squares solve recovers the lattice, and the bits follow. We call the scheme Generative Latent Coding. One 512 by 512 occlusion and roughness map carries about 15 kilobytes inside an authenticated, error-corrected container, and a robust variant survives block compression, JPEG, noise, and resizing at a much smaller payload. At matched payload, hand-crafted, pixel-adjacency, reduced rich-model, and convolutional detectors separate three modification-based baselines from honest textures with area under the curve near one, while the same detectors stay near chance on our textures. The guarantee is relative to the warden's reference: a warden comparing against another generator or against real artist textures separates everything, and we report that limit measured rather than hidden.
+\end{abstract}
+
+\begin{keywords}
+Covert communication, generative steganography, procedural textures, provable security, steganalysis, texture compression
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{A}{} modern game character is typically skinned with several texture maps, and studios, asset marketplaces, and engines pass those maps around as ordinary PNG, DDS, or KTX files. That volume of routine traffic is a convenient place to hide a message, and texture steganography has been explored for some time \cite{otori2007,wu2015,porchezhian2026}. Nearly every method in the line follows the same recipe, though: take a map that already exists and nudge some of its values.
+
+Nudging pixels leaves traces. The effect is well understood for photographs, where least-significant-bit (LSB) replacement is detected by simple statistics and even content-adaptive schemes are eventually caught by rich models and convolutional networks \cite{pevny2010,fridrich2012,boroumand2019}. Procedural textures are less forgiving than photographs. A fractal noise map has no sensor noise and no scene structure, so a few hundred $\pm1$ changes can stand out against it. Our own experience points the same way. We earlier proposed angular half-bin relabeling for procedurally generated normal maps \cite{porchezhian2026}. When we carried the idea over to occlusion--roughness--metallic (ORM) maps and made it survive simulated block compression, a feature-based detector still reached a corrected area under the ROC curve (AUC) between 0.70 and 0.88, depending on the classifier and the setting. LSB replacement and quantisation-based embedding were detected even more reliably.
+
+The idea explored here avoids pixel modification altogether. A procedural texture is a deterministic function of the random numbers fed to its generator, so the message can live in those random numbers. If they are statistically indistinguishable from honest draws, the finished texture is too, whatever the image looks like. Provably secure steganography has long relied on this argument \cite{cachin2004,hopper2009}, and recent image and audio schemes apply it to the latent codes of generative networks \cite{chen2022,yang2024paris,jois2024,kim2023}. For a learned generator the difficulty is extraction. The receiver has to invert a neural network, which is approximate, expensive, and fragile once the image has been compressed or resized. A fractal noise generator behaves differently. Before a fixed, monotone shaping curve and 8-bit quantisation, its output is a linear function of its lattice values. Extraction then reduces to a tall, sparse, regularised least-squares problem, which a laptop solves in seconds.
+
+This paper turns that observation into a complete scheme, which we call Generative Latent Coding (GLC). Our contributions are as follows.
+\begin{enumerate}
+\item A construction that maps whitened, Gray-coded message symbols onto lattice values through a keyed dither and the inverse normal distribution function. Every lattice value is then exactly $\mathcal N(0,1)$ (Proposition~\ref{prop:exact}), and a sparse weighted ridge solve recovers the symbols from the 8-bit texture. Bits per node are loaded octave by octave from measured node error, and in the roughness channel the resulting payload reaches 63--70\% of the Gaussian information bound for gradient noise.
+\item A keyed system around the construction: scrypt key derivation, an HMAC-based pseudorandom function, authenticated encryption with associated data, Reed--Solomon coding, and a public attempt identifier with closed-loop verification. We state the security claim as a theorem with explicit terms (Section~\ref{sec:security}), including the term that the re-roll step costs.
+\item Three operating tiers: a standard tier for lossless storage, a robust tier that survives block compression, JPEG, noise, and resizing, and a tier for generators that min--max normalise their output.
+\item A matched-payload evaluation against LSB replacement, LSB matching, and a simulated content-adaptive embedder using three feature detectors, an SRM-style detector, and a convolutional network, together with ablations and a latent sign-bit baseline. We also report two negative results that bound the claim: a warden with a different reference generator, or with real artist textures, separates our textures from honest samples of our own generator with AUC close to one.
+\end{enumerate}
+
+We do not claim undetectability in general. The scheme is secure relative to a warden whose notion of an honest texture is the public generator itself, and Section~\ref{sec:threat} states why we think that is a reasonable setting for asset-bundle and engine-pipeline traffic. The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:threat} fixes the threat model, Section~\ref{sec:method} describes GLC, Section~\ref{sec:security} analyses its security, Section~\ref{sec:experiments} reports the experiments, and Section~\ref{sec:discussion} discusses limitations.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Modification-based steganography and steganalysis}
+Spatial-domain steganography began with LSB replacement and moved to $\pm1$ matching \cite{mielikainen2006}. Content-adaptive schemes then steered the changes toward regions where they are hardest to see, pairing distortion functions such as S-UNIWARD \cite{holub2014} with syndrome-trellis codes \cite{filler2011}. Detection developed alongside embedding: second-order pixel-difference statistics \cite{pevny2010}, spatial rich models with ensemble classifiers \cite{fridrich2012,kodovsky2012}, and then convolutional networks \cite{qian2015,xu2016,ye2017,yedroudj2018,boroumand2019}. The square root law \cite{ker2008} explains why the safe payload of any modification-based scheme grows only with the square root of the cover size. A broad overview is given in \cite{cheddad2010}. Cover-source mismatch, where a detector trained on one source is applied to another \cite{kodovsky2014}, matters for our work because it is the honest boundary of our own security claim (Section~\ref{sec:mismatch}).
+
+\subsection{Provably secure and generative steganography}
+Cachin \cite{cachin2004} formalised steganographic security as the statistical closeness of stego and cover distributions, and Hopper \emph{et al.} \cite{hopper2009} showed that a sampler for the cover distribution is enough to hide a message computationally securely. This line produced practical schemes for language models \cite{kaptchuk2021,ding2023,dewitt2022}. For continuous media the sampler is usually a generative network. Hu \emph{et al.}\ hid a message in the input of a GAN generator \cite{hu2018}, and Chen \emph{et al.}\ mapped message bits onto the Gaussian latent of a flow-based speech model so that the output keeps the cover distribution \cite{chen2022}. Provably secure robust image steganography with a GAN latent followed \cite{yang2024paris}, as did diffusion variants \cite{kim2023,jois2024} and sampling and latent-optimisation schemes aimed at efficiency or robustness, including an audio variant \cite{wang2025sparsamp,pang2025,li2026,yan2026proads}. Gaussian Shading \cite{yang2024gs} maps a watermark onto diffusion latents that remain standard Gaussian, in the same spirit but for watermarking. Neural hiding networks \cite{zhu2018,tancik2020} are robust to image processing, but they modify an existing cover and carry no distributional guarantee.
+
+GLC follows the same recipe as \cite{chen2022,yang2024paris}: uniform bits pass through the inverse normal distribution function and become Gaussian latents. What changes is the generator. A handful of fractal noise octaves replaces the network, extraction is a sparse linear solve rather than network inversion, and the capacity analysis becomes classical (a Gaussian channel per lattice node).
+
+\subsection{Texture synthesis and procedural noise}
+Texture-synthesis steganography embeds data in the placement of patches or dot patterns that a synthesis algorithm arranges \cite{otori2007,wu2015}. The carriers look natural, but they are not drawn from a Gaussian latent and have no linear inverse. Procedural noise, from Perlin's gradient noise \cite{perlin1985} to the wider family surveyed in \cite{lagae2010}, is the usual source of variation in game materials, and physically based rendering stores the result in separate maps for occlusion, roughness, and metallic \cite{cook1982,burley2012}.
+
+\subsection{Game assets and compressed textures}
+Textures reach the GPU in block-compressed formats such as BC1, BC7 \cite{bc7spec}, and ASTC \cite{nystad2012}. These formats are lossy, and they destroy information stored in low-order bits. Our own half-bin relabeling method for normal maps \cite{porchezhian2026}, and the occlusion--roughness--metallic extension with block reservation that we report here as the CA-HBRE baseline, tackle that problem by modifying pixels in a compression-aware way. GLC takes the complementary route of embedding at generation time and, in its robust tier, placing the payload where block compression leaves it intact.
+
+\subsection{Positioning}
+Table~\ref{tab:position} places GLC among the families above. The columns are qualitative and describe the typical design of each family, not every member of it.
+
+\begin{table*}[t]
+\caption{Typical design of the main steganography families, and GLC.}
+\label{tab:position}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{4.3cm}p{2.9cm}p{3.4cm}p{3.2cm}p{2.5cm}@{}}
+\toprule
+Family & Embeds by & Extraction & Distribution guarantee & Survives lossy coding \\
+\midrule
+LSB, $\pm1$ matching & changing pixels & read bits at keyed sites & no & no \\
+Adaptive (distortion + STC) & changing pixels & syndrome decoding & no & no \\
+Half-bin relabeling (HBRE, CA-HBRE) & changing pixels & read bin labels & no & in simulation \\
+Texture synthesis & synthesis layout & read layout & limited & not studied \\
+Neural hiding networks & network encoder & network decoder & no & trained for it \\
+Latent mapping (flow, GAN, diffusion) & generator latent & invert the generator & yes, under assumptions & varies \\
+\textbf{GLC (this work)} & lattice values & sparse linear solve & yes, computational & robust tier \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Threat Model}
+\label{sec:threat}
+\textbf{Parties.} Alice generates a texture with a public procedural generator $G$ and sends it to Bob over any channel. Alice and Bob share a secret key $K$ and nothing else. Bob needs only the received file and $K$. In particular, he does not need the cover, because there is none.
+
+\textbf{Warden.} Eve is a passive warden. By Kerckhoffs's principle \cite{kerckhoffs1883} she knows $G$ exactly, including octave counts, shaping curves, and the codec, and she can sample $G$ as often as she likes. She may train any detector on honest samples and on stego images made with keys of her own. She does not know $K$. An active warden is covered only partly, through the robust tier of Section~\ref{sec:tiers}.
+
+\textbf{Setting.} The cover source is the output of $G$, so the scheme is meant for traffic in which procedurally generated maps are expected: material packs exported from a procedural tool, test assets, and engine fixtures. If Eve's reference is a different generator or a set of hand-painted textures, the analysis changes, and Section~\ref{sec:mismatch} measures how.
+
+\textbf{Goals.} Security means that Eve cannot tell $\mathrm{Enc}_K(m)$ from an honest sample of $G$ better than chance. Reliability means that Bob recovers $m$ exactly or rejects the file, never accepting a wrong message. Capacity and robustness are reported per tier.
+
+\section{Generative Latent Coding}
+\label{sec:method}
+Figure~\ref{fig:pipeline} gives the pipeline. We first describe the generator, then the mapping from bits to lattice values, the extraction, and the cryptographic wrapper.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{Sender pipeline. Dashed arrows show where keyed material enters the first stages; the dither $u_j$ is keyed as well. The receiver runs the chain backwards: the texture is inverted to lattice estimates by a weighted ridge solve, the lattice is converted to symbols, and the authenticated container is decoded and checked.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{The generator}
+GLC targets a standard ORM generator. Two payload channels, occlusion and roughness, are fractal Brownian motion (fBm) fields built from $L$ octaves of lattice noise. A third channel, metallic, comes from a separate 32-bit seed and carries no payload. For one channel, let $v=[v_1;\dots;v_L]$ stack the lattice values of the octaves and let $B_o$ be the sparse interpolation matrix of octave $o$ (smoothstep for value noise, quintic fade with gradient dot products for Perlin-style gradient noise \cite{perlin1985}). With amplitudes $a_o$ the unshaped field is linear in the lattice,
+\begin{equation}
+y \;=\; \sum_{o=1}^{L} a_o B_o v_o \;=\; A v .
+\label{eq:linear}
+\end{equation}
+The honest sampler draws $v\sim\mathcal N(0,I)$. A fixed, data-independent normalisation $x=\mathrm{clip}\big(\tfrac12+y/(6\sigma_y),0,1\big)$, with $\sigma_y$ computed analytically from $A$, is followed by a monotone shaping curve $g_c$ and 8-bit quantisation, $I=\mathrm{round}(255\,g_c(x))$. Occlusion uses $g(x)=x^{0.6}$ and roughness a rescaled logistic curve. We call the fixed normalisation part of the generator contract. Hosts that min--max normalise their output are handled by a separate tier (Section~\ref{sec:tiers}).
+
+\subsection{From bits to lattice values}
+Let $m_j\in\{0,\dots,2^{k_j}-1\}$ be a $k_j$-bit symbol, taken from a whitened bit stream, and let $u_j\in[0,1)$ be a keyed dither. The sender sets
+\begin{equation}
+v_j \;=\; \Phiinv\!\left(\frac{m_j+u_j}{2^{k_j}}\right),
+\label{eq:map}
+\end{equation}
+where $\Phi$ is the standard normal distribution function. Symbols are Gray-labelled, so an error that moves a node into a neighbouring cell costs one bit.
+
+\begin{proposition}[Exactness]
+\label{prop:exact}
+If $m_j$ is uniform on $\{0,\dots,2^{k_j}-1\}$ and $u_j$ is uniform on $[0,1)$ and independent of $m_j$, then $v_j\sim\mathcal N(0,1)$. Independence across $j$ carries over.
+\end{proposition}
+\begin{proof}
+$(m_j+u_j)/2^{k_j}$ is uniform on $[0,1)$, and $\Phiinv$ maps a uniform variable to a standard normal one.
+\end{proof}
+Nothing in the finished texture is modified after the fact: the image is the generator's deterministic output for a lattice that happens to have been chosen by the key and the message. Nodes with $k_j=0$ get $v_j=\Phiinv(u_j)$. We call the octaves made of such nodes \emph{key-derived carriers}.
+
+\subsection{Extraction}
+Bob inverts the shaping curve on the 8-bit values, which gives $\hat y$, and then solves a weighted ridge problem for the unknown nodes,
+\begin{equation}
+\hat v \;=\; \arg\min_{v}\; \big\|W^{1/2}(\hat y - A_k v_k - A_u v)\big\|_2^2 + \|v\|_2^2 ,
+\label{eq:ridge}
+\end{equation}
+with $v_k$ the known carrier nodes. Because the prior on $v$ is $\mathcal N(0,I)$, this is the Gaussian MAP estimate. The weights propagate 8-bit quantisation noise through the local slope of the shaping curve, $w_p=1/\sigma_{y,p}^2$ with $\sigma_{y,p}=(\sigma_{8}/255)/|g'(y_p)|$, and saturated pixels get weight zero. The normal equations are solved by conjugate gradients with a per-octave sparse LU block preconditioner. A hard decision $\hat m_j=\mathrm{clip}\big(\mathrm{round}(\Phi(\hat v_j)2^{k_j}-u_j),0,2^{k_j}-1\big)$ completes the extraction. The solve is well posed because pixels outnumber unknowns: at the finest octave of a 256-pixel gradient channel there are roughly five pixels per unknown.
+
+\subsection{Bit loading}
+The accuracy of $\hat v$ differs from octave to octave. If $\sigma_{e,o}$ is the node-error standard deviation in octave $o$, a Gaussian channel with unit-variance input carries $\tfrac12\log_2(1+1/\sigma_{e,o}^2)$ bits per node, and summing over nodes gives the capacity bound we compare against in Section~\ref{sec:capacity}. We choose the integer $k_o$ per octave and per generator size from the measured $\sigma_{e,o}$ and validate it at a raw bit error rate of about 0.3\% or less before error correction. Table~\ref{tab:kload} lists the loading for the sizes we ship. The calibration matters: raising every $k_o$ by one drove all 24 test keys to failure, and lowering it by one cost 39\% of the payload (Section~\ref{sec:ablation}).
+
+\begin{table}[t]
+\caption{Bits per node of the standard tier. Roughness: three finest octaves; occlusion: octaves 1 and up. Coarser octaves are key-derived carriers ($k=0$).}
+\label{tab:kload}
+\centering
+\begin{tabular}{llcc}
+\toprule
+Basis & Size (px) & Roughness $k$ & Occlusion $k$ \\
+\midrule
+gradient & 128 & 4, 4, 4 & 5 \\
+gradient & 256 & 4, 3, 3 & 6, 6 \\
+gradient & 512 & 3, 2, 2 & 6, 6, 6 \\
+value & 256 & 3, 2, 2 & 3, 3 \\
+value & 512 & 2, 2, 1 & 3, 3, 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A caveat that we got wrong at first: the carriers do not add capacity. An ablation at equal raw error shows the same payload with or without them. They remove the ambiguity between neighbouring octaves, give the receiver a cheap wrong-key test, and make the robust tier possible, but a reader should not expect extra bits from them.
+
+\subsection{Keyed container}
+The payload is wrapped in a small container (flags, optional file name, optional zlib compression) and sealed with AES-256-GCM \cite{dworkin2007}. The cipher key and every other keyed stream derive from $K$ through scrypt \cite{rfc7914} (cost $2^{16}$, block size 8, parallelism 1, about 64 MiB and 0.15--0.19 s per guess on one core) and a labelled HMAC-SHA256 pseudorandom function, with AES-256-CTR as the keystream generator. The associated data binds format, size, basis, tier, and attempt identifier. The ciphertext is Reed--Solomon coded \cite{reed1960} over 255-byte blocks with 48 parity bytes in the standard tier and 64 in the robust tier, XORed with a keyed whitening stream, and bit-interleaved by a keyed permutation before it is cut into symbols.
+
+The sender also draws a fresh 16-bit \emph{attempt identifier}, which is public and mixed into every keyed stream. After rendering, the sender decodes its own image, and if the result differs from the intended container it draws a new identifier, up to eight times. The receiver finds the identifier by a vectorised search over all $2^{16}$ values, using the carriers as a quick filter, and the authentication tag decides. Different identifiers make two images from the same key statistically unrelated: the mean absolute correlation of their carriers fell from 0.978 without the identifier to 0.113 with it (ten images, maximum 0.220).
+
+\subsection{Tiers and multiple covers}
+\label{sec:tiers}
+The \emph{standard} tier uses the loading of Table~\ref{tab:kload} and assumes lossless storage. The \emph{robust} tier places the payload only in the coarse roughness octaves at two bits per node, with RS parity raised to 64, and fills every finer octave with key-derived values that the receiver subtracts. The coarse structure survives block compression and JPEG because it lives at low spatial frequency, and the price is capacity (Table~\ref{tab:capacity}). The receiver also tries a small set of geometric transforms (transpose, flips, 90-degree rotations, small translations, and size changes) before giving up. The \emph{min--max} tier handles hosts that normalise each channel by its own extremes: the affine map is recovered from the key-derived carriers, and bit loading is reduced by calibrated amounts. Payloads that exceed one cover are split over several, each chunk carrying a random message identifier so that covers from different messages cannot be spliced.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_textures.pdf}
+\caption{Left: an honest sample of the generator and a stego texture carrying a full-capacity payload (256 px, gradient noise, occlusion and roughness channels). Right: pixel-value histograms pooled over 30 honest samples and 30 stego textures made with random keys and payloads.}
+\label{fig:textures}
+\end{figure*}
+
+\section{Security Analysis}
+\label{sec:security}
+We state the claim as a chosen-hiddentext game. The adversary adaptively submits messages $m_1,\dots,m_q$ within capacity and receives either $\mathrm{Enc}_K(m_i)$ or independent honest samples of $G$; it does not know $K$. Let $\sigma$ be the stream length consumed per image.
+
+\begin{theorem}[Distribution preservation]
+\label{thm:ind}
+For any distinguisher that runs in time $t$ and makes $q$ queries,
+\begin{equation}
+\mathrm{Adv} \;\le\; \mathrm{Adv}^{\mathrm{PRF}}(t', q\sigma) + \frac{q(q-1)}{2^{b+1}} + q\,p_{\mathrm{fail}},
+\end{equation}
+where $b=16$ is the identifier width, $\mathrm{Adv}^{\mathrm{PRF}}$ is the combined PRF and PRP advantage against HMAC-SHA256 and AES-256, and $p_{\mathrm{fail}}$ is the largest probability, over messages, that a first attempt fails the sender's own verification.
+\end{theorem}
+\emph{Proof sketch.} Replace every keyed stream by a uniform string, which costs $\mathrm{Adv}^{\mathrm{PRF}}$. With a uniform whitening stream the symbol string is uniform regardless of the ciphertext, because the whitening acts as a one-time pad, and the permutation and Gray labelling are bijections. Proposition~\ref{prop:exact} then makes the lattice exactly $\mathcal N(0,I)$ in the ideal world, and the image is the same deterministic function of it. Two of the $q$ images share an identifier with probability at most $q(q-1)/2^{b+1}$, which bounds linkability, not confidentiality. Finally, the output is the first verified attempt, that is, an honest sample conditioned on the event $V$ that verification succeeds, and $|\Pr[E\,|\,V]-\Pr[E]|\le\Pr[\neg V]$ for any event $E$. \hfill$\square$
+
+\textbf{The re-roll term is small but real.} We measured $p_{\mathrm{fail}}$ at full capacity with random payloads: 0 of 300 first attempts failed for 128-px gradient noise, 3 of 300 (1.0\%) for 128-px value noise, 1 of 120 (0.8\%) for 256-px value noise, and 0 of 60 for 256-px gradient noise. Working with $p_{\mathrm{fail}}\le1\%$, one image costs at most 1\% of distinguishing advantage, and less at partial load. Lowering the payload fraction or raising the parity pushes the term toward zero.
+
+\textbf{Confidentiality and integrity.} The payload is protected by AES-256-GCM with a per-(key, identifier) cipher key, a random 96-bit nonce, and a 128-bit tag, so ciphertext integrity and chosen-ciphertext confidentiality follow from the standard GCM analysis with the associated data above. All 84 single-bit flips we tried were rejected, as were mixed-message covers and wrong identifiers.
+
+\textbf{Key entropy.} The stego image is an offline verification oracle: a wrong key fails at the carrier pre-check or the tag. An adversary that guesses $K$ therefore wins, and after $T$ scrypt evaluations succeeds with probability at most $T/2^{H}$ for a key of min-entropy $H$ bits. The theorem is a statement about keys the adversary cannot guess, and we make no claim for short passwords. In 84 wrong-key trials the tag accepted none, and the carrier pre-check, which is a performance filter and not a security boundary, let 3 of 30 wrong keys through on 128-px value noise.
+
+\textbf{What the theorem does not say.} It does not cover a warden who knows the key, a warden whose reference distribution is not $G$ (Section~\ref{sec:mismatch}), or any channel that changes pixels when the standard tier is used. It also treats rendering as an exact function of the lattice; a warden who exploits 8-bit quantisation sees the same quantisation in honest samples. Learned detectors, as in Section~\ref{sec:experiments}, are consistency checks on the theorem and not a substitute for it.
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{Setup}
+\textbf{Covers.} Honest covers are samples of the same generator with i.i.d.\ Gaussian lattices. Unless noted, images are 256 px with Perlin-style gradient noise, and the two payload channels (occlusion and roughness) are analysed. Payloads are random bytes. Where we say ``load'' we mean a fraction of the full standard-tier capacity of the 256-px gradient generator, which is 44{,}424 bits or 0.339 bits per pixel and channel; the baselines are given the same number of bits.
+
+\textbf{Baselines.} LSB replacement and $\pm1$ LSB matching at keyed random positions; a simulated S-UNIWARD embedder, which uses the S-UNIWARD distortion \cite{holub2014} and the optimal-coding bound for ternary $\pm1$ changes at the given payload instead of syndrome-trellis coding, as is customary for detectability studies; and CA-HBRE, our earlier compression-aware modification scheme (Section~\ref{sec:related}).
+
+\textbf{Detectors.} (i) 74 hand-crafted features per channel plus a 686-dimensional SPAM-style feature vector \cite{pevny2010}, classified by gradient boosting, a random forest, and $\ell_2$-regularised logistic regression; (ii) an SRM-style detector with six residual families (first, second, and third order, a $3{\times}3$ square, edge residuals, and a $5{\times}5$ kernel) at two quantisation steps, 12{,}520 co-occurrence features in total, classified by an ensemble of 60 shrinkage Fisher discriminants on random 800-dimensional subspaces in the manner of \cite{kodovsky2012}; this is a reduced rich model, not the full SRM \cite{fridrich2012}; (iii) a compact SRNet-style residual network with a fixed high-pass front end and bit-flip augmentation \cite{boroumand2019}, trained for 25 epochs with Adam, a 60/10/30 split, and best-validation checkpointing.
+
+\textbf{Availability.} All scripts, result files, and logs are in the project repository \todo{repository URL to be added}, and every number in this section can be traced to a result file.
+
+\textbf{Protocol.} Feature detectors use 5-fold cross-validated out-of-fold scores. We report the corrected AUC, $\max(\mathrm{AUC},1-\mathrm{AUC})$, which has a floor of 0.5 and is biased upward near chance, with a percentile bootstrap 95\% interval (1000 resamples) and a label-permutation $p$-value (2000 permutations). Pairwise differences between methods use independent bootstrap resamples. Implementation used NumPy, SciPy, scikit-learn \cite{pedregosa2011}, and PyTorch \cite{paszke2019}. Most experiments ran on a two-core Linux container. The matched-payload comparison, the SRM-style detector, the robustness and sign-bit studies, and the last CNN runs were done on a 20-core Windows workstation, CPU only.
+
+\subsection{Capacity and reliability}
+\label{sec:capacity}
+Table~\ref{tab:capacity} lists the usable payload per cover. A 512-px gradient cover carries 15{,}073 bytes, 0.46 bits per pixel, which is 11.8 times what CA-HBRE manages at the same size (1{,}282 bytes) while surviving block compression. The comparison is not like for like: CA-HBRE tolerates BC7, and the GLC standard tier does not. At 256 px, CA-HBRE has no usable payload under our eligibility rules, and the GLC robust tier carries 153 bytes.
+
+\begin{table}[t]
+\caption{Usable payload per cover (bytes, excluding a 2-byte container header) and payload density. Standard tier unless stated.}
+\label{tab:capacity}
+\centering
+\begin{tabular}{llrr}
+\toprule
+Basis & Size (px) & Payload (B) & bits/pixel \\
+\midrule
+gradient & 128 & 1{,}825 & 0.891 \\
+gradient & 256 & 5{,}551 & 0.678 \\
+gradient & 512 & 15{,}073 & 0.460 \\
+value & 256 & 1{,}825 & 0.223 \\
+value & 512 & 4{,}516 & 0.138 \\
+value & 1024 & 14{,}245 & 0.109 \\
+\midrule
+gradient, robust tier & 256 & 153 & 0.019 \\
+gradient, robust tier & 512 & 726 & 0.022 \\
+gradient, min--max tier & 256 & 3{,}274 & 0.400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 256-px gradient noise the shipped loading puts 55{,}596 raw bits through the channel before coding; for the roughness channel, the loading reaches 63--70\% of the log-determinant (mutual information) bound with gradient noise and about 40\% with value noise. Full-capacity round trips through the public interface succeeded in 16 of 16 (128-px gradient), 16 of 16 (128-px value), 8 of 8 and 8 of 8 (256 px), 4 of 4 (512-px value) and 3 of 3 (512-px gradient) trials. A 512-px gradient cover takes about 23 s to encode and 24 s to decode on the two-core container, with 1.3 GB of peak memory.
+
+\subsection{Statistical undetectability against feature detectors}
+\label{sec:steg}
+Figure~\ref{fig:steg} and Table~\ref{tab:glcauc} show the matched-payload comparison with 300 honest covers and 300 stego images per condition. LSB replacement and LSB matching are separated with a corrected AUC of 1.000 by all three feature detectors at every load from 10\% to 100\%, and the simulated S-UNIWARD embedder behaves the same except for one cell (0.998). GLC stays between 0.50 and 0.55. Every GLC interval starts at the 0.5 floor (lower ends 0.501 to 0.504), and the permutation $p$-value exceeds 0.11 in 11 of 12 cells. The exception is logistic regression at the 10\% load ($\mathrm{AUC}=0.547$, $p=0.046$). It is one of twelve tests and not significant after correction for multiple comparisons (Bonferroni threshold 0.004), but we report it. The pairwise difference between each baseline and GLC lies between 0.45 and 0.48 AUC for all three baselines, four loads, and three detectors, and every 95\% interval excludes zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_steganalysis.pdf}
+\caption{Corrected AUC of the strongest of three feature detectors versus payload, 300 covers and 300 stego images per condition, with bootstrap 95\% intervals. The three modification-based baselines coincide at 1.0. Crosses mark the SRM-style detector on GLC.}
+\label{fig:steg}
+\end{figure}
+
+\begin{table}[t]
+\caption{Corrected AUC for GLC, 256 px, 300 + 300 images (bootstrap 95\% interval; permutation $p$ in brackets). Baselines: AUC 1.000 in every cell, except 0.998 for S-UNIWARD (simulated) at 25\% load with gradient boosting.}
+\label{tab:glcauc}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Load & GBM & RF & LR \\
+\midrule
+10\% & 0.509 [.501, .558] (.69) & 0.510 [.501, .556] (.68) & 0.547 [.504, .593] (.046) \\
+25\% & 0.531 [.502, .580] (.17) & 0.507 [.501, .555] (.77) & 0.512 [.501, .557] (.62) \\
+50\% & 0.501 [.501, .552] (.96) & 0.539 [.503, .582] (.11) & 0.511 [.501, .557] (.63) \\
+100\% & 0.504 [.501, .555] (.85) & 0.503 [.501, .553] (.90) & 0.531 [.501, .578] (.20) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{An early scare.} Our first S-UNIWARD number came from a 20-image smoke test and looked reassuring for the baseline (AUC between 0.66 and 0.95 at 10\% load). At 300 images it is 1.00. Likewise, an early 512-px GLC test with 80 images per class gave 0.65--0.69, and 200 images brought it to 0.50--0.51. Corrected AUC at small $N$ is noisy, and we would encourage readers to treat any figure with fewer than a few hundred images skeptically, ours included.
+
+\textbf{Why a content-adaptive embedder fails here.} Because S-UNIWARD is supposed to be hard to detect, we checked the simulator before trusting this result. It changes 0.34\% of pixels at the 10\% load, against 1.69\% for LSB matching, and its changes fall on pixels with higher local residual than average (0.60 against 0.46), as intended. Yet its detectability matches that of non-adaptive $\pm1$ changes at the same change rate (AUC 0.996 and 1.00 for a logistic-regression detector on 150 images per class). The reason is the cover. In our procedural textures 13\% of horizontal neighbour differences are exactly zero and the noise floor is nil, so even a few hundred changes disturb the second-order statistics. When we added camera-like noise ($\sigma=2$) to the cover, detection fell only to 0.95--0.98. We conclude that on smooth procedural hosts every embedder that changes pixels is detectable, adaptive or not, and that the simulator is not at fault.
+
+\textbf{SRM-style detector.} The reduced rich model with 12{,}520 features gives corrected AUC of 1.000 for LSB matching and for the simulated S-UNIWARD embedder at 25\% load, and 0.540, 0.514, 0.520, and 0.521 for GLC at 10, 25, 50, and 100\% load (intervals start at 0.501--0.504, $p\ge0.09$ in every cell). A 20-image smoke run of the same detector had shown 0.78 at 25\% load, which disappeared at 300 images and again illustrates the small-sample point.
+
+\textbf{CA-HBRE under the same detector.} At 512 px, BC7-simulated, with a 1{,}200-byte payload and 50 + 50 images, our earlier modification-based scheme gives 0.832 (gradient boosting) and 0.702 (random forest), whereas GLC with the same features and 200 + 200 images gives 0.512 and 0.501.
+
+\subsection{Convolutional detectors}
+\label{sec:cnn}
+Table~\ref{tab:cnn} lists the SRNet-style results. The LSB-replacement positive control is detected perfectly at every size. GLC stays between 0.502 and 0.535 at 128 and 256 px over three seeds each, and at 0.524 in the robust tier. The 512-px value-noise setting is the weakest result: a first run with 300 images per class gave 0.567 (interval 0.504--0.645, 180 test images), the highest CNN score we have recorded on GLC. We therefore repeated it with 1{,}000 images per class and three seeds. \todo{value512 N=1000, 3 seeds: pending, see experiments/logs}
+
+\begin{table}[t]
+\caption{Corrected AUC of the SRNet-style CNN (test split, 30\%). GLC: one value per seed. The LSB-replacement control uses the same payload size and seed 42.}
+\label{tab:cnn}
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Dataset & LSB-replace & GLC (seeds 42, 1, 2) \\
+\midrule
+gradient 128 & 1.000 & 0.505, 0.509, 0.522 \\
+value 128 & 1.000 & 0.502, 0.502, 0.516 \\
+gradient 256 (standard) & 1.000 & 0.532, 0.535, 0.510 \\
+gradient 256 (robust) & --- & 0.524 (seed 42) \\
+value 512, $N{=}300$/class & 1.000 & 0.567 [.504, .645] (seed 42) \\
+value 512, $N{=}1000$/class & \todo{pending} & \todo{pending} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness}
+\label{sec:robust}
+Figure~\ref{fig:rob} reports raw bit error rate, before any error correction, after a range of operations on 256-px images (30 images per method). The LSB methods, which read their bits at known positions, are at or very near 0.5 (no information; 0.46 at worst) after every lossy operation, including simulated BC7 and BC1, JPEG at quality 95, Gaussian noise with $\sigma=1$, and resizing. The standard GLC tier degrades more gracefully, from 0.09 at $\sigma=1$ noise to 0.39 after JPEG quality 50 or a $0.5\times$ resize, but these error rates are far beyond what the code corrects, so the standard tier is a lossless-storage tier in practice. The robust tier stays at or below 0.3\% raw error for every operation except resizing to half size and back, where it reaches 0.85\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_robustness.pdf}
+\caption{Raw bit error rate (mean over 30 images) after channel operations, 256-px gradient noise. BC7* and BC1* are our block-compression simulators, not production encoders. LSB matching is shown; LSB replacement is identical to within 0.005.}
+\label{fig:rob}
+\end{figure}
+
+End to end, with the full container, the robust tier at 256 px decoded 30 of 30 images exactly after simulated BC7, BC1, JPEG at qualities 95, 90, 75, and 50, Gaussian noise with $\sigma=1$ and 2, resizing to $0.75\times$, 10\% bit flips, and transposition. It decoded 29 of 30 after $\sigma=4$ noise and after a $0.5\times$ resize; the other image was rejected. At 512 px (726-byte payload, 30 images) the picture is similar with two differences: JPEG at quality 50 was rejected for all 30 images, and noise was less well tolerated (29 of 30 at $\sigma=2$, 26 of 30 at $\sigma=4$). Across 14 operations, two sizes, and 30 images each (840 decodes), no decode returned a wrong message. This is the property that matters most to us: the receiver either recovers the message or refuses. \todo{validation against a production BC7/BC1 encoder pending}
+
+\textbf{Caveat on the compressors.} BC7* and BC1* are our own vectorised simulators of block compression. Production encoders (for example, the encoders shipped with GPU vendors' tools) differ in mode selection and endpoint optimisation, and we have not yet validated the robust tier against one. We regard that as the most important open validation step for the game-engine setting.
+
+\subsection{Ablations and the sign-bit baseline}
+\label{sec:ablation}
+Table~\ref{tab:ablate} lists ablations on 128-px gradient noise with 24 keys, a full-capacity payload, and a single attempt. Removing the keyed interleave cost two of 24 decodes, presumably because error bursts then concentrate in single Reed--Solomon blocks. Parity matters: with 16 parity bytes only half the images decode, and 48 is enough. Bit loading is the sharpest knob. Dropping one bit per node loses 39\% of the payload; adding one fails every time.
+
+\begin{table}[t]
+\caption{Ablations, 128-px gradient noise, 24 keys, full-capacity payload, one attempt each.}
+\label{tab:ablate}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & Decoded & Payload (B) \\
+\midrule
+full pipeline & 24/24 & 1{,}596 \\
+no keyed interleave & 22/24 & 1{,}596 \\
+RS parity 16 bytes & 12/24 & 1{,}852 \\
+RS parity 32 bytes & 22/24 & 1{,}724 \\
+RS parity 48 bytes & 24/24 & 1{,}596 \\
+RS parity 64 bytes & 24/24 & 1{,}468 \\
+bit loading $-1$ & 24/24 & 975 \\
+bit loading $+1$ & 0/24 & 2{,}010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To see what the calibrated loading buys, we compared it with a naive baseline that stores one sign bit per lattice node and nothing else (Table~\ref{tab:sign}). On lossless storage the loading gives 2.0 to 3.8 times as many reliable bits, measured as bits times $1-h_2(\mathrm{BER})$. After simulated BC7 the picture reverses or levels out: the sign-bit layout is 32--42\% ahead on 128-px gradient noise, within 3\% on 256-px gradient noise, and 23--31\% behind on 256-px value noise. In every host the BC7 capacity is a small fraction of the lossless one. This is why the robust tier uses a different design instead of trying to retune the standard loading.
+
+\begin{table}[t]
+\caption{Reliable bits (bits $\times\,(1-h_2(\mathrm{BER}))$, four seeds) of calibrated GLC loading and a one-sign-bit-per-node baseline.}
+\label{tab:sign}
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Host & Layout & Lossless & BC7* \\
+\midrule
+\multirow{2}{*}{gradient 128} & GLC loading & 17{,}895 & 1{,}276 \\
+ & sign-bit, all nodes & 4{,}688 & 1{,}810 \\
+\multirow{2}{*}{gradient 256} & GLC loading & 54{,}427 & 7{,}591 \\
+ & sign-bit, all nodes & 18{,}100 & 7{,}788 \\
+\multirow{2}{*}{value 256} & GLC loading & 18{,}094 & 5{,}102 \\
+ & sign-bit, all nodes & 9{,}038 & 3{,}901 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the guarantee ends: generator mismatch and real assets}
+\label{sec:mismatch}
+Theorem~\ref{thm:ind} is relative to the warden's reference, and the following measurements show how much that matters. With 100 + 100 images at 256 px and the same feature detectors, GLC covers can be told apart from textures produced by the generator we use for CA-HBRE at AUC 1.000 (gradient boosting and random forest), GLC stego images likewise, and gradient-noise covers from value-noise covers at 1.000 as well. Against real assets the result is the same: 315 crops of 256 px from seven ORM maps (a water bottle, a flight helmet, a boom box) are separated from our covers at 0.998 (gradient boosting) and 1.000 (random forest), and a real asset is separated from another real asset at 0.999 on average (21 pairs, minimum 0.988). A generator whose marginals are matched to the real data does not close the gap (0.997 and 1.000).
+
+Two readings follow. First, GLC does not let a message hide among arbitrary real-world ORM maps, and a deployment that sends our generator's output into a channel of hand-painted textures will be noticed, message or not. Second, the second result is what keeps the first from being a flaw specific to GLC: a real asset is just as distinguishable from another real asset as it is from our textures, so not belonging to a known asset's distribution is not by itself evidence of steganography. A warden who wants to flag GLC has to know which generator produced the traffic and compare against it, and that is the assumption our threat model makes explicit.
+
+\subsection{Security tests}
+In 84 wrong-key trials no authenticated decode succeeded. Across 23 transformations at 256 px (two bases, 46 decodes), no tampered image produced a wrong message: each decode either returned the exact payload or was rejected. Same-key images are no longer linkable through their carriers once the attempt identifier is in use (Section~\ref{sec:method}).
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\textbf{Scope of the security claim.} GLC is secure relative to a warden whose reference is the public generator. Section~\ref{sec:mismatch} shows the cost of leaving that assumption. A deployment can narrow the gap by using a generator the warden expects, but we do not know how to make a procedural noise texture pass for a photographed or hand-painted one.
+
+\textbf{Generation-time embedding.} The sender must create the texture. GLC cannot hide a message in an existing asset, and for that setting a modification-based method such as CA-HBRE is the only choice, with the detectability cost we measured.
+
+\textbf{Lossless versus robust.} The standard tier needs lossless storage. The robust tier survives the operations we tried, but its payload is small (153 bytes at 256 px, 726 bytes at 512 px), and it does not survive crop-and-rescale. Our compression results rely on simulators, and real encoders must be tested before we claim game-engine robustness.
+
+\textbf{Detectors we did not run.} The feature, SRM-style, and CNN detectors we used are standard but finite. The SRM-style detector is a reduced rich model, and the CNN is a compact SRNet-style network trained from scratch on a few hundred to a thousand images per class. The theorem bounds all distinguishers up to the PRF assumption, so a stronger detector should not beat chance on honest-generator warden data, but the experiments cannot prove that.
+
+\textbf{Cryptographic engineering.} We rely on standard primitives, but the implementation has not been audited, and the key must have enough entropy to resist offline search. The re-roll step leaves a small advantage term, which we measured and report.
+
+\textbf{Dual use.} Steganography is a dual-use tool. We think the main value of this study for defenders is the negative result: a warden who can name the generator and sample from it wins by comparing distributions, which suggests that asset pipelines should log their generators and flag textures whose provenance does not match.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Hiding a message in the random numbers of a procedural texture generator gives a steganographic scheme whose output is a genuine generator sample. Because fractal noise is linear in its lattice values, extraction is a sparse least-squares solve, and the scheme carries up to 15 kilobytes in a 512-pixel cover under authenticated encryption and error correction. At matched payload, detectors that find every pixel-modification baseline with AUC near one stay near chance on GLC, including a reduced rich model and a convolutional network. The price is a weaker guarantee in a different place: security holds only against a warden whose reference is the generator itself, and the textures are easy to separate from real assets and other generators. We also found that simulated block compression is survivable only at a payload of a few hundred bytes. Validating the robust tier against production block encoders, extending the generator family beyond fractal noise, and building a version that works with an existing asset are the obvious next steps.
+
+\section*{Acknowledgment}
+% TODO(author): add funding; add the disclosure of AI assistance that the publisher requires, if applicable.
+The author thanks [colleagues / reviewers].
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\begin{IEEEbiographynophoto}{Porchezhian R.}
+% TODO(author): add short biography (degrees, affiliation, research interests).
+[Biography to be added.]
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}
