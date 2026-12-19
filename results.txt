@@ -1,0 +1,421 @@
+RESULTS — CA-HBRE / Generative Latent Coding (GLC) in procedural PBR ORM textures
+Generated 2026-12-20 by tools/build_data_package.py from the JSON files listed under each block.
+Do not edit by hand: re-run the script. File checksums: data/MANIFEST.csv. Narrative and caveats: docs/PAPER_EXPERIMENTS.md,
+docs/GLC_RESULTS.md, docs/SECURITY_V3.md. Reproduce: see data/README.md.
+
+====================================================================================================
+1. CAPACITY AND RELIABILITY (GLC v3, standard tier, lossless PNG)
+====================================================================================================
+  config         max payload B  decoded OK  encode s  decode s  PNG bytes
+  gradient128             1827       16/16       1.0       1.0      24391
+  value128                 378       16/16       0.5       0.5      21042
+  gradient256             5553         8/8       3.8       4.8      78937
+  value256                1827         8/8       1.3       1.2      67396
+  value512                4518         4/4       4.3       4.2     212635
+  gradient512            15075         3/3      22.6      24.0     254807
+  data: data/results/capacity_reliability/exp26_capacity_reliability_v3.json
+  First-attempt encode failures (sender re-rolls the public id; never a wrong decode):
+    gradient128  0/300 = 0.0000  95% CI [0.000, 0.012]
+    value128     3/300 = 0.0100  95% CI [0.002, 0.029]
+    value256     1/120 = 0.0083  95% CI [0.000, 0.046]
+    gradient256  0/60 = 0.0000  95% CI [0.000, 0.060]
+  data: data/results/capacity_reliability/exp30a_first_attempt_failure.json
+  Payload types (end-to-end, cover chosen from payload):
+    text 5.4 kB (compressible)         7304 B  cover 128  ok=True  enc 0.9 s / dec 0.6 s
+    PNG image 64x64                    8107 B  cover 512  ok=True  enc 34.9 s / dec 23.4 s
+    audio WAV 0.5 s 8 kHz 16-bit       8044 B  cover 512  ok=True  enc 23.4 s / dec 24.5 s
+    random binary 1 kB                 1000 B  cover 128  ok=True  enc 0.7 s / dec 0.8 s
+    20-byte note                         22 B  cover 128  ok=True  enc 0.8 s / dec 0.6 s
+    random binary 12 kB               12000 B  cover 512  ok=True  enc 23.0 s / dec 23.3 s
+    multi 45 kB                       45000 B  cover [512, 512, 512, 128]  ok=True  enc 95 s / dec 108 s
+  data: data/results/capacity_reliability/exp16_payload_types.json
+  Noise families (payload bits at raw BER 0.3%, 256 px):
+    value              nodes   8840  Gaussian cap  28236  payload  17366
+    gradient           nodes  17680  Gaussian cap  72282  payload  52098
+    gabor              nodes  17050  Gaussian cap  63730  payload  33600
+    worley_cell        nodes   8525  Gaussian cap  31504  payload  16800
+    warped_value       nodes   8840  Gaussian cap  17983  payload      0
+    warped_gradient    nodes  17680  Gaussian cap  36010  payload      0
+    grf_dct            nodes  65536  Gaussian cap  76700  payload  18006
+  data: data/results/capacity_reliability/exp11_noise_families.json, data/results/capacity_reliability/exp11b_warp_strength.json, data/results/capacity_reliability/exp12_gradient128_gradient256_value128_value256_value512.json, data/results/capacity_reliability/exp12_gradient512_value1024.json, data/results/capacity_reliability/exp34_signbit_baseline.json
+  CA-HBRE (pixel relabelling, prior scheme) at 512 px: 15928 bits, max plaintext 1282 B
+  data: data/results/capacity_reliability/exp12b_cahbre.json
+
+====================================================================================================
+2. STEGANALYSIS — CNN (SRNet-style, fixed KV front end). Corrected AUC = max(AUC, 1-AUC); 0.5 = chance
+====================================================================================================
+  dataset                seed  embedding       AUC  95% CI           train/test  device file
+  gradient128               1  GLC           0.509  [0.501, 0.565]      840/421  cpu    data/results/steganalysis/exp17_cnn_seed1_gradient128_log.txt  (log only)
+  gradient128               2  GLC           0.522  [0.501, 0.578]      840/421  cpu    data/results/steganalysis/exp17_cnn_gradient128_seed2.json
+  gradient128              42  GLC           0.505  [0.501, 0.564]      840/421  cpu    data/results/steganalysis/exp17_cnn_gradient128_value128.json
+  gradient128              42  LSB-replace   1.000  [1.000, 1.000]      840/421  cpu    data/results/steganalysis/exp17_cnn_gradient128_value128.json
+  gradient256               1  GLC           0.535  [0.502, 0.598]      720/360  cpu    data/results/steganalysis/exp17_cnn_gradient256_seed1.json
+  gradient256               2  GLC           0.510  [0.501, 0.571]      720/360  cpu    data/results/steganalysis/exp17_cnn_gradient256_seed2.json
+  gradient256              42  GLC           0.532  [0.502, 0.596]      720/360  cpu    data/results/steganalysis/exp17_cnn_gradient256.json
+  gradient256              42  LSB-replace   1.000  [1.000, 1.000]      720/360  cpu    data/results/steganalysis/exp17_cnn_gradient256.json
+  gradient256_robust       42  GLC           0.524  [0.502, 0.584]      720/360  cpu    data/results/steganalysis/exp17_cnn_gradient256_robust_seed42.json
+  value128                  1  GLC           0.502  [0.501, 0.563]      840/421  cpu    data/results/steganalysis/exp17_cnn_value128_seed1.json
+  value128                  2  GLC           0.516  [0.501, 0.571]      840/421  cpu    data/results/steganalysis/exp17_cnn_value128_seed2.json
+  value128                 42  GLC           0.502  [0.501, 0.561]      840/421  cpu    data/results/steganalysis/exp17_cnn_gradient128_value128.json
+  value128                 42  LSB-replace   1.000  [1.000, 1.000]      840/421  cpu    data/results/steganalysis/exp17_cnn_gradient128_value128.json
+  value512                 42  GLC           0.567  [0.504, 0.645]      360/180  cpu    data/results/steganalysis/exp17_cnn_value512.json
+  value512                 42  LSB-replace   1.000  [1.000, 1.000]      360/180  cpu    data/results/steganalysis/exp17_cnn_value512.json
+  value512n1000             1  GLC           0.541  [0.503, 0.590]     1200/600  cpu    data/results/steganalysis/exp17_cnn_value512n1000_seed1.json
+  value512n1000             2  GLC           0.505  [0.501, 0.554]     1200/600  cpu    data/results/steganalysis/exp17_cnn_value512n1000_seed2.json
+  value512n1000            42  GLC           0.520  [0.501, 0.567]     1200/600  cuda   data/results/steganalysis/exp17_cnn_value512n1000_gpu.json
+  value512n1000            42  GLC           0.536  [0.502, 0.580]     1200/600  cpu    data/results/steganalysis/exp17_cnn_value512n1000_seed42.json
+  value512n1000            42  LSB-replace   1.000  [1.000, 1.000]     1200/600  cuda   data/results/steganalysis/exp17_cnn_value512n1000_gpu.json
+  value512n1000            42  LSB-replace   1.000  [1.000, 1.000]     1200/600  cpu    data/logs/exp17_cnn_value512n1000_seed42_lsb_control.log  (log only)
+  value512 N=1000 GLC across seeds 3: mean 0.527, range 0.505-0.541 (LSB-replace positive control: 1.000)
+  *_gpu.json = independent re-run on CUDA (RTX 4050) of the CPU experiment; cuDNN is not bit-deterministic,
+  so it reproduces the result statistically, not bit-for-bit.
+
+====================================================================================================
+3. STEGANALYSIS — matched payload vs baselines (256 px gradient, N=300/class, 5-fold CV, bootstrap CI)
+====================================================================================================
+  detector GBM / RF / LR, corrected AUC
+  method                        load 0.1                 load 0.25                  load 0.5                  load 1.0
+  lsb_replace      1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000
+  lsb_match        1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000
+  suniward         1.000 / 1.000 / 1.000     0.998 / 1.000 / 1.000     1.000 / 1.000 / 1.000     1.000 / 1.000 / 1.000
+  glc              0.509 / 0.510 / 0.547     0.531 / 0.507 / 0.512     0.501 / 0.539 / 0.511     0.504 / 0.503 / 0.531
+  data: data/results/steganalysis/exp32_baseline_comparison.json, data/results/steganalysis/exp32_scores.npz, data/results/steganalysis/exp32b_suniward_sanity.json
+  SRM-style rich model + ensemble FLD (12520 dims, N=300):
+    lsb_match|0.25   AUC 1.000 [1.000, 1.000]  permutation p=0.0005
+    suniward|0.25    AUC 1.000 [1.000, 1.000]  permutation p=0.0005
+    glc|0.1          AUC 0.540 [0.504, 0.586]  permutation p=0.0915
+    glc|0.25         AUC 0.514 [0.501, 0.563]  permutation p=0.5522
+    glc|0.5          AUC 0.520 [0.501, 0.567]  permutation p=0.4103
+    glc|1.0          AUC 0.521 [0.501, 0.569]  permutation p=0.3728
+  data: data/results/steganalysis/exp36_srm_style.json
+  Feature detectors GBM/RF (v2): value256: GBM=0.528, RF=0.589, PNG-size-only=1.0; gradient256: GBM=0.529, RF=0.538, PNG-size-only=1.0; gradient512: GBM=0.645, RF=0.69, PNG-size-only=1.0
+  data: data/results/steganalysis/exp13_main.json
+  Feature detectors GBM/RF (v3): gradient256|std: GBM=0.55, RF=0.559; value256|std: GBM=0.54, RF=0.526; gradient256|robust: GBM=0.518, RF=0.557
+  data: data/results/steganalysis/exp25_steganalysis_v3.json
+  Large 512 px set: big_gradient512: GBM=0.512, RF=0.501, PNG-size-only=1.0; big_value512: GBM=0.539, RF=0.527, PNG-size-only=1.0
+  data: data/results/steganalysis/exp13_big512.json
+  Loads and negative controls: gradient256_load0.1: GBM=0.501, RF=0.513, PNG-size-only=1.0; gradient256_load0.5: GBM=0.552, RF=0.519, PNG-size-only=1.0; control_zeros: GBM=1.0, RF=1.0; control_ascii: GBM=0.995, RF=1.0; control_nodither: GBM=1.0, RF=1.0
+  data: data/results/steganalysis/exp13_loads_controls.json
+  PNG file size as a feature: value256: auc=0.522; gradient256: auc=0.506; gradient512: auc=0.504
+  data: data/results/steganalysis/exp13c_png_size.json
+  CA-HBRE under the same detector: N: 50; payload_bytes: 1200; GBM: 0.832; RF: 0.702
+  data: data/results/steganalysis/exp28_cahbre_same_detector.json
+  LIMITATION (stated in the paper): against a warden with a different reference generator or real assets, detection is
+  near perfect — security holds only relative to the generator the warden expects:
+    exp29_generator_mismatch.json: {"A_glc_cover_vs_generate_orm": {"GBM": 1.0, "RF": 1.0}, "B_glc_stego_vs_generate_orm": {"GBM": 1.0, "RF": 1.0}, "C_gradient_cover_vs_value_cover": {"GBM": 1.0, "RF": 1.0}}
+  data: data/results/steganalysis/exp29_generator_mismatch.json
+    exp30_real_assets.json: {"GLC gradient honest cover": 1.0, "GLC value honest cover": 0.997, "GLC gradient stego": 1.0}
+  data: data/results/steganalysis/exp30_real_assets.json
+    exp31_real_assets.json: {"a_real_vs_glc_gradient": {"GBM": 0.998, "RF": 1.0}, "b_real_asset_pairs_RF_mean": 0.999, "b_real_asset_pairs_RF_min": 0.988, "b_pairs": 21, "c_real_vs_marginal_matched_glc": {"GBM": 0.997, "RF": 1.0}}
+  data: data/results/steganalysis/exp31_real_assets.json
+
+====================================================================================================
+4. ROBUSTNESS
+====================================================================================================
+  robust256: payload 153 B, 30 keys per attack (OK / REJECT / WRONG)
+    none                        30 /   0 /   0
+    BC7 (sim)                   30 /   0 /   0
+    BC1 (sim)                   30 /   0 /   0
+    JPEG q95                    30 /   0 /   0
+    JPEG q90                    30 /   0 /   0
+    JPEG q75                    30 /   0 /   0
+    JPEG q50                    30 /   0 /   0
+    Gaussian s=1                30 /   0 /   0
+    Gaussian s=2                30 /   0 /   0
+    Gaussian s=4                29 /   1 /   0
+    resize 0.5x and back        29 /   1 /   0
+    resize 0.75x and back       30 /   0 /   0
+    LSB flip 10%                30 /   0 /   0
+    transpose                   30 /   0 /   0
+  robust512: payload 726 B, 30 keys per attack (OK / REJECT / WRONG)
+    none                        30 /   0 /   0
+    BC7 (sim)                   30 /   0 /   0
+    BC1 (sim)                   30 /   0 /   0
+    JPEG q95                    30 /   0 /   0
+    JPEG q90                    30 /   0 /   0
+    JPEG q75                    30 /   0 /   0
+    JPEG q50                     0 /  30 /   0
+    Gaussian s=1                30 /   0 /   0
+    Gaussian s=2                29 /   1 /   0
+    Gaussian s=4                26 /   4 /   0
+    resize 0.5x and back        30 /   0 /   0
+    resize 0.75x and back       30 /   0 /   0
+    LSB flip 10%                30 /   0 /   0
+    transpose                   30 /   0 /   0
+  WRONG outputs over all robust decodes: 0 / 840
+  data: data/results/robustness/exp23_robust_e2e.json, data/results/robustness/exp23_robust_e2e_v1_n8_n3.json
+  Real block-compression encoder (DirectXTex texconv), 256 px:
+    lsb_match|BC1  n=30, raw_ber=0.4998
+    lsb_match|BC7  n=30, raw_ber=0.4928
+    robust|BC1     n=30, OK=30, REJECT=0, WRONG=0, psnr_real=32.63, psnr_sim=36.88, psnr_sim_vs_real=31.87
+    robust|BC7     n=30, OK=30, REJECT=0, WRONG=0, psnr_real=44.77, psnr_sim=37.49, psnr_sim_vs_real=37.54
+    std|BC1        n=8, OK=0, REJECT=8, WRONG=0, psnr_real=32.44, psnr_sim=36.79, psnr_sim_vs_real=31.66
+    std|BC7        n=8, OK=0, REJECT=8, WRONG=0, psnr_real=44.69, psnr_sim=37.37, psnr_sim_vs_real=37.42
+  data: data/results/robustness/exp35_real_bc7_256.json
+  Raw bit error rate before error correction (exp33):
+    attack                    LSB-replace    LSB-match      GLC std   GLC robust
+    none                           0.0000       0.0000       0.0022       0.0000
+    BC7 (sim)                      0.4979       0.5001       0.2910       0.0009
+    BC1 (sim)                      0.5019       0.5007       0.2954       0.0009
+    JPEG q95                       0.4991       0.4997       0.2026       0.0000
+    JPEG q90                       0.5003       0.4998       0.2620       0.0004
+    JPEG q75                       0.5004       0.4996       0.3376       0.0005
+    JPEG q50                       0.5000       0.5003       0.3876       0.0028
+    Gaussian s=1                   0.4945       0.4946       0.0912       0.0006
+    Gaussian s=2                   0.5025       0.5026       0.1785       0.0012
+    Gaussian s=4                   0.5004       0.5005       0.2767       0.0024
+    resize 0.5x and back           0.4979       0.4988       0.3885       0.0085
+    resize 0.75x and back          0.4619       0.4620       0.2940       0.0001
+    LSB flip 10%                   0.1008       0.1008       0.0111       0.0000
+  data: data/results/robustness/exp33_robustness_comparison.json
+  Robust tier vs JPEG chroma subsampling (exp37; 4:4:4 = setting of all earlier JPEG results, 4:2:0 = common default):
+    mode / quality           robust256         robust512
+    4:4:4 q95                 15/15 OK          15/15 OK
+    4:4:4 q90                 15/15 OK          15/15 OK
+    4:4:4 q75                 15/15 OK          15/15 OK
+    4:4:4 q50                 15/15 OK           0/15 OK
+    4:2:0 q95                 15/15 OK          15/15 OK
+    4:2:0 q90                 15/15 OK          15/15 OK
+    4:2:0 q75                 14/15 OK           0/15 OK
+    4:2:0 q50                  0/15 OK           0/15 OK
+    WRONG outputs: 0
+  data: data/results/robustness/exp37_jpeg_chroma_subsampling.json
+  Geometric recovery, robust tier: transpose: 5/5; rotate 90: 5/5; rotate 180: 5/5; mirror horizontal: 5/5; mip level: 128 (downsize): 5/5; mip level: 192: 5/5; upscale to 512: 5/5; 128 downsize + transpose: 5/5; shift by 1 px (wrap): 5/5; shift (3,-5) px, zero fill: 5/5; shift (7,7) px + transpose: 5/5; crop 8 px border + resize back: 0/5
+  data: data/results/robustness/exp30b_geometry.json
+  Standard tier value256 (by design lossless-only): survives none (PNG re-save), Gaussian noise s=0.3, random LSB flip 1%, brightness +1, gamma 0.98, overwrite 16x16 patch; all other 17 attacks REJECT; wrong outputs 0
+  Standard tier gradient256 (by design lossless-only): survives none (PNG re-save), random LSB flip 1%, overwrite 16x16 patch; all other 20 attacks REJECT; wrong outputs 0
+  data: data/results/robustness/exp14_attacks.json, data/results/robustness/exp21_robust_curve.json, data/results/robustness/exp21b_robust_tier.json
+
+====================================================================================================
+5. SECURITY (v3: scrypt KDF, HMAC-SHA256 PRF, AES-256-GCM with random nonce, 16-bit public attempt id)
+====================================================================================================
+  KDF: scrypt 192 ms, 64 MiB (v2 PBKDF2-200k: 46 ms)
+  id search gradient128  rank-1 30/30  wrong-key AEAD accepts 0
+  id search value128     rank-1 30/30  wrong-key AEAD accepts 0
+  id search gradient256  rank-1 12/12  wrong-key AEAD accepts 0
+  id search value256     rank-1 12/12  wrong-key AEAD accepts 0
+  same-key linkage |corr| mean 0.113 (v2: 0.978)
+  P(attempt-id collision) among n same-key images: n=10: 0.0007, n=100: 0.0728, n=300: 0.4961, n=1000: 0.9995
+  AEAD: {"wrong_aad": true, "wrong_id": true, "wrong_key": true, "bitflips_rejected": 84, "bitflip_positions": 84}
+  multi-cover splice: {"covers": 2, "genuine_ok": true, "spliced": "rejected:ValueError"}
+  data: data/results/security/exp22_security_v3.json, data/results/security/exp15_security.json
+
+====================================================================================================
+6. ABLATIONS AND THEORY
+====================================================================================================
+  full pipeline          24/24 decoded, payload 1596 B
+  no keyed interleave    22/24 decoded, payload 1596 B
+  RS nsym=16             12/24 decoded, payload 1852 B
+  RS nsym=32             22/24 decoded, payload 1724 B
+  RS nsym=48             24/24 decoded, payload 1596 B
+  RS nsym=64             24/24 decoded, payload 1468 B
+  bit-loading k-1        24/24 decoded, payload 975 B
+  bit-loading k+1         0/24 decoded, payload 2010 B
+  data: data/results/ablations_theory/exp19_ablations.json, data/results/ablations_theory/exp19b_carriers.json
+  gradient128  roughness loaded 17944 bits / MI bound 25738 = 0.70
+  gradient256  roughness loaded 52980 bits / MI bound 83957 = 0.63
+  value256     roughness loaded 17807 bits / MI bound 43976 = 0.41
+  data: data/results/ablations_theory/exp20_minmax_theory.json, data/results/ablations_theory/exp20b_pilot.json, data/results/ablations_theory/exp24_minmax_fix.json, data/results/ablations_theory/exp24b_minmax_calib.json, data/results/ablations_theory/exp24c_minmax_gradient.json, data/results/ablations_theory/exp27_minmax_e2e.json
+
+====================================================================================================
+7. DESKTOP APP, SAMPLES, DATASETS, TESTS
+====================================================================================================
+  reveal gradient_128_correct_key   old   0.691 s -> new   0.693 s  (1.0x)
+  reveal value_128_correct_key      old   0.836 s -> new   0.718 s  (1.16x)
+  reveal gradient_128_wrong_key     old  31.162 s -> new  20.345 s  (1.53x)
+  data: data/benchmarks/app_reveal_benchmark.json  (script: experiments/bench_app_reveal.py)
+  sample textures: 10/10 decode with their key.txt  (data/samples/app_textures/)
+  robustness samples robust_256: none=OK, bc7_sim=OK, bc1_sim=OK, jpeg444_q75=OK, jpeg444_q50=OK, jpeg420_q75=OK, jpeg420_q50=REJECT, gaussian_sigma2=OK, resize_0.5x_and_back=OK, rotate_90=OK, mip_downsize_half=OK
+  robustness samples std_256: none=OK, bc7_sim=REJECT, bc1_sim=REJECT, jpeg444_q75=REJECT, jpeg444_q50=REJECT, jpeg420_q75=REJECT, jpeg420_q50=REJECT, gaussian_sigma2=REJECT, resize_0.5x_and_back=REJECT, rotate_90=REJECT, mip_downsize_half=REJECT
+  data: data/samples/robustness/
+  CNN dataset ds_value512n1000.npz (682,515,260 B, sha256 df0df0b4240b66dd...): 20 indices re-generated -> covers identical=True, LSB identical=True, GLC authenticated=True
+  data: data/datasets/value512n1000_verification.json, data/datasets/README.md
+  unit tests: Ran 44 tests in 179.318s | OK  (data/tests/test_report.txt; tests/test_desktop_app.py, tests/test_app_tests.py)
+  in-app test suite (Tests menu, default settings):
+    [PASS] Round-trip (hide → reveal)     3/3 identical, 1825 B each, encode 0.73 s / decode 0.7 s
+    [PASS] Capacity table                 21 configurations, standard capacity grows with size: True; presets not monotonic at: gradient-smooth 256 px
+    [PASS] Cover size follows payload     3/3 payload sizes correct
+    [PASS] Payload types                  6/6 payload types round-trip
+    [PASS] Wrong-key rejection            0/10 wrong keys accepted; right key OK: True; 0.5 s per rejection
+    [PASS] Tamper detection               OK 0 / REJECT 3 / WRONG 0
+    [PASS] Robustness to attacks          16/16 decoded, 0 refused, 0 wrong (robust tier)
+    [PASS] Cover vs stego statistics      GLC max AUC 0.613 (p = 0.834) vs LSB control 1.000 (p = 0.001), α = 0.01
+    [PASS] Key derivation (scrypt)        152.9 ms per derivation; deterministic, key-sensitive, NFKC-normalised
+  data: data/tests/app_test_suite_full.json, data/tests/app_test_suite_full.txt  (python app_tests.py --json …)
+
+====================================================================================================
+8. PAPER CROSS-REFERENCE — every number in paper/main.tex, recomputed from the data (tools/paper_claims.py)
+====================================================================================================
+  102/102 claims match. Status OK = the text appears in main.tex and the number recomputed from the source
+  file equals it. 'documented' = no archived raw output; checked against the document that records it.
+  -- Table capacity
+    [OK] 1,825 & 0.891                <- exp26_capacity_reliability_v3.json
+    [OK] 5,551 & 0.678                <- exp26_capacity_reliability_v3.json
+    [OK] 15,073 & 0.460               <- exp26_capacity_reliability_v3.json
+    [OK] 1,825 & 0.223                <- exp26_capacity_reliability_v3.json
+    [OK] 4,516 & 0.138                <- exp26_capacity_reliability_v3.json
+    [OK] 14,245                       <- data/tests/app_test_suite_full.json (capacity test = glc.capacity)
+    [OK] 153                          <- exp23_robust_e2e.json
+    [OK] 726                          <- exp23_robust_e2e.json
+    [OK] 3,274                        <- exp27_minmax_e2e.json
+  -- Sec. capacity
+    [OK] 11.8                         <- exp26_capacity_reliability_v3.json, exp12b_cahbre.json
+    [OK] no usable payload            <- exp12b_cahbre.json
+    [OK] 55,596                       <- exp12_gradient128_..._value512.json
+    [OK] 63--70                       <- exp20_minmax_theory.json
+  -- Contributions
+    [OK] 63--70                       <- exp20_minmax_theory.json
+  -- Sec. capacity
+    [OK] 40                           <- exp20_minmax_theory.json
+    [OK] 3 of 3 (512-px gradient)     <- exp26_capacity_reliability_v3.json
+    [OK] 1.3 GB                       <- exp26_capacity_reliability_v3.json
+  -- Abstract
+    [OK] 15                           <- exp26_capacity_reliability_v3.json
+  -- Conclusion
+    [OK] 15                           <- exp26_capacity_reliability_v3.json
+  -- Sec. bit loading
+    [OK] 24                           <- exp19_ablations.json
+    [OK] 39                           <- exp19_ablations.json
+  -- Sec. ablation
+    [OK] 39                           <- exp19_ablations.json
+  -- Sec. keyed container
+    [OK] 0.19                         <- exp22_security_v3.json
+    [OK] 0.113                        <- exp22_security_v3.json
+  -- Sec. security (re-roll)
+    [OK] 3 of 300                     <- exp30a_first_attempt_failure.json
+  -- Sec. security (integrity)
+    [OK] 84                           <- exp22_security_v3.json
+  -- Sec. security (key entropy)
+    [OK] 84                           <- exp22_security_v3.json
+  -- Sec. security tests
+    [OK] 84                           <- exp22_security_v3.json
+  -- Sec. security (key entropy)
+    [OK] 3 of 30                      <- exp22_security_v3.json
+  -- Sec. security tests
+    [OK] 46 decodes                   <- exp14_attacks.json
+  -- Sec. setup
+    [OK] 0.339                        <- exp32_baseline_comparison.json
+  -- Table glcauc
+    [OK] 0.509 [.501, .558] (.69) & 0.510 [.501, .556] (.68) & 0.547 [.504, .593] (.046) <- exp32_baseline_comparison.json
+    [OK] 0.531 [.502, .580] (.17) & 0.507 [.501, .555] (.77) & 0.512 [.501, .557] (.62) <- exp32_baseline_comparison.json
+    [OK] 0.501 [.501, .552] (.96) & 0.539 [.503, .582] (.11) & 0.511 [.501, .557] (.62) <- exp32_baseline_comparison.json
+    [OK] 0.504 [.501, .555] (.85) & 0.503 [.501, .553] (.90) & 0.531 [.501, .578] (.20) <- exp32_baseline_comparison.json
+  -- Sec. steganalysis
+    [OK] 11                           <- exp32_baseline_comparison.json
+    [OK] 0.501 to 0.504               <- exp32_baseline_comparison.json
+    [OK] 0.547                        <- exp32_baseline_comparison.json
+    [OK] 0.45 and 0.48                <- exp32_baseline_comparison.json
+  -- Sec. steganalysis (S-UNIWARD)
+    [OK] 0.34                         <- exp32b_suniward_sanity.json
+    [OK] 0.60                         <- exp32b_suniward_sanity.json
+    [OK] 0.996                        <- exp32b_suniward_sanity.json
+    [OK] 13                           <- exp32b_suniward_sanity.json
+    [OK] 0.95--0.98                   <- exp32b_suniward_sanity.json
+  -- Sec. steganalysis (SRM)
+    [OK] 12,520                       <- exp36_srm_style.json
+    [OK] 0.540, 0.514, 0.520, and 0.521 <- exp36_srm_style.json
+    [OK] 0.501--0.504                 <- exp36_srm_style.json
+    [OK] 1.000                        <- exp36_srm_style.json
+  -- Sec. steganalysis (CA-HBRE)
+    [OK] 0.832                        <- exp28_cahbre_same_detector.json
+    [OK] 0.512                        <- exp13_big512.json
+  -- Sec. steganalysis (early scare)
+    [OK] 0.65--0.69                   <- exp13_main.json, exp13_big512.json
+  -- Introduction
+    [OK] 0.70 and 0.88                <- exp28_cahbre_same_detector.json (0.70), docs/PROGRESS.md (0.88, exp05; raw output not archived) [data+documented]
+  -- Sec. steganalysis (early scare)
+    [OK] 0.66 and 0.95                <- docs/PAPER_EXPERIMENTS.md (N=20 smoke test, superseded; not archived) [documented]
+  -- Table cnn
+    [OK] 0.505, 0.509, 0.522          <- exp17_cnn_*.json
+    [OK] 0.502, 0.502, 0.516          <- exp17_cnn_*.json
+    [OK] 0.532, 0.535, 0.510          <- exp17_cnn_*.json
+    [OK] 0.524                        <- exp17_cnn_gradient256_robust_seed42.json
+    [OK] 0.567                        <- exp17_cnn_value512.json
+    [OK] 0.536, 0.541, 0.505          <- exp17_cnn_value512n1000_seed{42,1,2}.json, data/logs/exp17_cnn_value512n1000_seed42_lsb_control.log (LSB 1.000)
+  -- Sec. CNN
+    [OK] 0.502 and 0.535              <- exp17_cnn_*.json
+    [OK] 0.567                        <- exp17_cnn_value512.json
+    [OK] 0.527                        <- exp17_cnn_value512n1000_seed{42,1,2}.json
+  -- Sec. CNN (GPU re-run)
+    [OK] 0.520                        <- exp17_cnn_value512n1000_gpu.json
+    [OK] 76 to 99                     <- exp17_cnn_value512n1000_*.json, data/logs/exp17_cnn_value512n1000_seed42_lsb_control.log
+  -- Sec. robustness
+    [OK] 0.46                         <- exp33_robustness_comparison.json
+    [OK] 0.09                         <- exp33_robustness_comparison.json
+    [OK] 0.85                         <- exp33_robustness_comparison.json
+  -- Sec. robustness (end to end)
+    [OK] 30 of 30                     <- exp23_robust_e2e.json
+    [OK] 29 of 30                     <- exp23_robust_e2e.json
+    [OK] 726                          <- exp23_robust_e2e.json
+    [OK] 26 of 30                     <- exp23_robust_e2e.json
+    [OK] 840                          <- exp23_robust_e2e.json
+  -- Sec. robustness (JPEG chroma)
+    [OK] 14 of 15                     <- exp37_jpeg_chroma_subsampling.json
+    [OK] quality 50                   <- exp37_jpeg_chroma_subsampling.json
+  -- Discussion
+    [OK] 75 or more                   <- exp37_jpeg_chroma_subsampling.json
+  -- Sec. robustness (JPEG chroma)
+    [OK] none                         <- exp37_jpeg_chroma_subsampling.json
+  -- Sec. robustness (production encoder)
+    [OK] 30 of 30                     <- exp35_real_bc7_256.json
+    [OK] 8 of 8                       <- exp35_real_bc7_256.json
+    [OK] 0.49 to 0.50                 <- exp35_real_bc7_256.json
+    [OK] 44.8                         <- exp35_real_bc7_256.json
+  -- Table ablate
+    [OK] 24/24                        <- exp19_ablations.json
+    [OK] 22/24                        <- exp19_ablations.json
+    [OK] 12/24                        <- exp19_ablations.json
+    [OK] 22/24                        <- exp19_ablations.json
+    [OK] 24/24                        <- exp19_ablations.json
+    [OK] 24/24                        <- exp19_ablations.json
+    [OK] 24/24                        <- exp19_ablations.json
+    [OK] 0/24                         <- exp19_ablations.json
+  -- Table sign
+    [OK] 17,895                       <- exp34_signbit_baseline.json
+    [OK] 4,688                        <- exp34_signbit_baseline.json
+    [OK] 54,427                       <- exp34_signbit_baseline.json
+    [OK] 18,100                       <- exp34_signbit_baseline.json
+    [OK] 18,094                       <- exp34_signbit_baseline.json
+    [OK] 9,038                        <- exp34_signbit_baseline.json
+  -- Sec. ablation (sign bit)
+    [OK] 2.0 to 3.8                   <- exp34_signbit_baseline.json
+    [OK] 19--24                       <- exp34_signbit_baseline.json
+  -- Sec. mismatch
+    [OK] 1.000                        <- exp29_generator_mismatch.json
+    [OK] 0.998                        <- exp31_real_assets.json
+    [OK] 0.999                        <- exp31_real_assets.json
+    [OK] 0.997                        <- exp31_real_assets.json
+    [OK] 315                          <- experiments/exp31_real_assets.py (printed at run time; 21 pairs = 7 maps) [documented]
+  -- Discussion
+    [OK] 153                          <- exp23_robust_e2e.json
+
+====================================================================================================
+9. EXPERIMENTAL GENERATOR PRESETS (desktop app; not part of the paper's claims)
+====================================================================================================
+  Rule: k from node-error sigma, then lowered until every payload octave has raw BER <= 0.3 %, then validated end to
+  end (all round trips exact, <= 1 first-attempt failure). Presets: standard (persistence roughness 0.55, occlusion 0.6); smooth (persistence roughness 0.45, occlusion 0.5); detailed (persistence roughness 0.65, occlusion 0.7)
+  generator            size  accepted  payload B  standard B  k roughness / occlusion   first-attempt fails
+  gradient-detailed     128      True       1825        1825  [4, 4, 4]  / [6]          0/40
+  gradient-detailed     256      True       5551        5551  [4, 3, 3]  / [6, 6]       0/20
+  gradient-detailed     512      True      22111       15073  [4, 3, 3]  / [5, 6, 6]    0/8
+  gradient-smooth       128      True       1411        1825  [4, 3, 3]  / [6]          0/40
+  gradient-smooth       256      True        997        5551  [3, 2, 0]  / [6, 6]       0/20
+  gradient-smooth       512      True       3067       15073  [3, 1, 0]  / [5, 5, 5]    0/8
+  value-detailed        128      True        583         376  [3, 3, 3]  / [6]          0/40
+  value-detailed        256      True       1825        1825  [3, 3, 2]  / [3, 2]       0/20
+  value-detailed        512      True       7207        4516  [3, 2, 2]  / [3, 3, 3]    0/8
+  value-smooth          128      True        169         376  [3, 2, 1]  / [6]          0/40
+  value-smooth          256      True        376        1825  [3, 2, 0]  / [4, 2]       0/20
+  value-smooth          512      True        997        4516  [2, 1, 0]  / [2, 2, 2]    0/8
+  Quick undetectability check (cover vs stego of the same preset, 8 statistics, permutation test, LSB control):
+    gradient-smooth       128 px  N=60/class  GLC max AUC 0.588 (p = 0.491)   LSB control 1.000 (p = 0.001)
+    value-smooth          128 px  N=60/class  GLC max AUC 0.559 (p = 0.898)   LSB control 0.953 (p = 0.001)
+    gradient-detailed     128 px  N=60/class  GLC max AUC 0.591 (p = 0.460)   LSB control 1.000 (p = 0.001)
+    value-detailed        128 px  N=60/class  GLC max AUC 0.611 (p = 0.239)   LSB control 1.000 (p = 0.001)
+    gradient-smooth       256 px  N=60/class  GLC max AUC 0.609 (p = 0.233)   LSB control 1.000 (p = 0.001)
+    value-smooth          256 px  N=60/class  GLC max AUC 0.592 (p = 0.457)   LSB control 0.981 (p = 0.001)
+    gradient-detailed     256 px  N=60/class  GLC max AUC 0.582 (p = 0.561)   LSB control 1.000 (p = 0.001)
+    value-detailed        256 px  N=60/class  GLC max AUC 0.583 (p = 0.577)   LSB control 1.000 (p = 0.001)
+  Library table: orm_hbre/presets_k.json (written by the same run).
+  data: data/results/generator_presets/exp38_generator_presets.json
+

@@ -1,0 +1,464 @@
+{
+  "app_version": "",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "frozen": false,
+    "time": "2026-12-20 00:36:37"
+  },
+  "results": [
+    {
+      "test_id": "roundtrip",
+      "name": "Round-trip (hide → reveal)",
+      "status": "PASS",
+      "seconds": 4.33,
+      "summary": "3/3 identical, 1825 B each, encode 0.73 s / decode 0.7 s",
+      "params": {
+        "basis": "gradient",
+        "size": 128,
+        "tier": "std",
+        "trials": 3,
+        "load": 1.0,
+        "custom_metallic": false
+      },
+      "details": {
+        "payload_bytes": 1825,
+        "capacity_bytes": 1825,
+        "ok": 3,
+        "trials": 3,
+        "encode_s_mean": 0.73,
+        "decode_s_mean": 0.7,
+        "png_bytes_mean": 25967
+      }
+    },
+    {
+      "test_id": "capacity",
+      "name": "Capacity table",
+      "status": "PASS",
+      "seconds": 8.11,
+      "summary": "21 configurations, standard capacity grows with size: True; presets not monotonic at: gradient-smooth 256 px",
+      "params": {},
+      "details": {
+        "rows": [
+          {
+            "tier": "std",
+            "basis": "gradient",
+            "size": 128,
+            "payload_bytes": 1825,
+            "bits_per_pixel": 0.891
+          },
+          {
+            "tier": "std",
+            "basis": "gradient",
+            "size": 256,
+            "payload_bytes": 5551,
+            "bits_per_pixel": 0.678
+          },
+          {
+            "tier": "std",
+            "basis": "gradient",
+            "size": 512,
+            "payload_bytes": 15073,
+            "bits_per_pixel": 0.46
+          },
+          {
+            "tier": "std",
+            "basis": "value",
+            "size": 128,
+            "payload_bytes": 376,
+            "bits_per_pixel": 0.184
+          },
+          {
+            "tier": "std",
+            "basis": "value",
+            "size": 256,
+            "payload_bytes": 1825,
+            "bits_per_pixel": 0.223
+          },
+          {
+            "tier": "std",
+            "basis": "value",
+            "size": 512,
+            "payload_bytes": 4516,
+            "bits_per_pixel": 0.138
+          },
+          {
+            "tier": "std",
+            "basis": "value",
+            "size": 1024,
+            "payload_bytes": 14245,
+            "bits_per_pixel": 0.109
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-smooth",
+            "size": 128,
+            "payload_bytes": 1411,
+            "bits_per_pixel": 0.689
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-smooth",
+            "size": 256,
+            "payload_bytes": 997,
+            "bits_per_pixel": 0.122
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-smooth",
+            "size": 512,
+            "payload_bytes": 3067,
+            "bits_per_pixel": 0.094
+          },
+          {
+            "tier": "std",
+            "basis": "value-smooth",
+            "size": 128,
+            "payload_bytes": 169,
+            "bits_per_pixel": 0.083
+          },
+          {
+            "tier": "std",
+            "basis": "value-smooth",
+            "size": 256,
+            "payload_bytes": 376,
+            "bits_per_pixel": 0.046
+          },
+          {
+            "tier": "std",
+            "basis": "value-smooth",
+            "size": 512,
+            "payload_bytes": 997,
+            "bits_per_pixel": 0.03
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-detailed",
+            "size": 128,
+            "payload_bytes": 1825,
+            "bits_per_pixel": 0.891
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-detailed",
+            "size": 256,
+            "payload_bytes": 5551,
+            "bits_per_pixel": 0.678
+          },
+          {
+            "tier": "std",
+            "basis": "gradient-detailed",
+            "size": 512,
+            "payload_bytes": 22111,
+            "bits_per_pixel": 0.675
+          },
+          {
+            "tier": "std",
+            "basis": "value-detailed",
+            "size": 128,
+            "payload_bytes": 583,
+            "bits_per_pixel": 0.285
+          },
+          {
+            "tier": "std",
+            "basis": "value-detailed",
+            "size": 256,
+            "payload_bytes": 1825,
+            "bits_per_pixel": 0.223
+          },
+          {
+            "tier": "std",
+            "basis": "value-detailed",
+            "size": 512,
+            "payload_bytes": 7207,
+            "bits_per_pixel": 0.22
+          },
+          {
+            "tier": "robust",
+            "basis": "gradient",
+            "size": 256,
+            "payload_bytes": 153,
+            "bits_per_pixel": 0.019
+          },
+          {
+            "tier": "robust",
+            "basis": "gradient",
+            "size": 512,
+            "payload_bytes": 726,
+            "bits_per_pixel": 0.022
+          }
+        ],
+        "presets_non_monotonic": [
+          "gradient-smooth 256 px"
+        ]
+      }
+    },
+    {
+      "test_id": "scaling",
+      "name": "Cover size follows payload",
+      "status": "PASS",
+      "seconds": 34.72,
+      "summary": "3/3 payload sizes correct",
+      "params": {
+        "basis": "gradient",
+        "sizes": "100, 3000, 9000"
+      },
+      "details": {
+        "rows": [
+          {
+            "payload": 100,
+            "cover": 128,
+            "expected": 128,
+            "covers": 1,
+            "ok": true
+          },
+          {
+            "payload": 3000,
+            "cover": 256,
+            "expected": 256,
+            "covers": 1,
+            "ok": true
+          },
+          {
+            "payload": 9000,
+            "cover": 512,
+            "expected": 512,
+            "covers": 1,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "payloads",
+      "name": "Payload types",
+      "status": "PASS",
+      "seconds": 9.72,
+      "summary": "6/6 payload types round-trip",
+      "params": {
+        "types": [
+          "short text",
+          "unicode text",
+          "random binary",
+          "compressible text",
+          "named file",
+          "split over textures"
+        ],
+        "binary_bytes": 1000
+      },
+      "details": {
+        "rows": [
+          {
+            "kind": "short text",
+            "bytes": 5,
+            "cover": 128,
+            "ok": true
+          },
+          {
+            "kind": "unicode text",
+            "bytes": 46,
+            "cover": 128,
+            "ok": true
+          },
+          {
+            "kind": "random binary",
+            "bytes": 1000,
+            "cover": 128,
+            "ok": true
+          },
+          {
+            "kind": "compressible text",
+            "bytes": 8800,
+            "cover": 128,
+            "ok": true
+          },
+          {
+            "kind": "named file",
+            "bytes": 300,
+            "cover": 128,
+            "ok": true
+          },
+          {
+            "kind": "split over textures",
+            "bytes": 3000,
+            "textures": 2,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "wrongkey",
+      "name": "Wrong-key rejection",
+      "status": "PASS",
+      "seconds": 6.41,
+      "summary": "0/10 wrong keys accepted; right key OK: True; 0.5 s per rejection",
+      "params": {
+        "basis": "gradient",
+        "size": 128,
+        "keys": 10,
+        "geometry": false
+      },
+      "details": {
+        "wrong_keys": 10,
+        "accepted": 0,
+        "right_key_ok": true,
+        "reject_s_mean": 0.5
+      }
+    },
+    {
+      "test_id": "tamper",
+      "name": "Tamper detection",
+      "status": "PASS",
+      "seconds": 4.79,
+      "summary": "OK 0 / REJECT 3 / WRONG 0",
+      "params": {
+        "basis": "gradient",
+        "size": 128,
+        "mode": "flip pixels",
+        "amount": 50,
+        "trials": 3
+      },
+      "details": {
+        "OK": 0,
+        "REJECT": 3,
+        "WRONG": 0
+      }
+    },
+    {
+      "test_id": "robustness",
+      "name": "Robustness to attacks",
+      "status": "PASS",
+      "seconds": 42.8,
+      "summary": "16/16 decoded, 0 refused, 0 wrong (robust tier)",
+      "params": {
+        "tier": "robust",
+        "size": 256,
+        "attacks": [
+          "BC7 (simulated)",
+          "BC1 (simulated)",
+          "JPEG",
+          "Gaussian noise",
+          "resize 0.5x and back",
+          "rotate 90",
+          "transpose",
+          "mip downsize 0.5x"
+        ],
+        "jpeg_quality": 75,
+        "jpeg_chroma": "4:4:4",
+        "sigma": 2.0,
+        "trials": 2
+      },
+      "details": {
+        "by_attack": {
+          "BC7 (simulated)": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "BC1 (simulated)": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "JPEG": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "Gaussian noise": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "resize 0.5x and back": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "rotate 90": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "transpose": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          },
+          "mip downsize 0.5x": {
+            "OK": 2,
+            "REJECT": 0,
+            "WRONG": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "statistics",
+      "name": "Cover vs stego statistics",
+      "status": "PASS",
+      "seconds": 14.62,
+      "summary": "GLC max AUC 0.613 (p = 0.834) vs LSB control 1.000 (p = 0.001), α = 0.01",
+      "params": {
+        "basis": "gradient",
+        "size": 128,
+        "images": 20,
+        "alpha": 0.01,
+        "permutations": 1000
+      },
+      "details": {
+        "images_per_class": 20,
+        "features": [
+          "occlusion:mean",
+          "occlusion:std",
+          "occlusion:Laplacian energy",
+          "occlusion:pairs-of-values",
+          "roughness:mean",
+          "roughness:std",
+          "roughness:Laplacian energy",
+          "roughness:pairs-of-values"
+        ],
+        "auc_glc": {
+          "occlusion:mean": 0.51,
+          "occlusion:std": 0.6,
+          "occlusion:Laplacian energy": 0.528,
+          "occlusion:pairs-of-values": 0.6,
+          "roughness:mean": 0.612,
+          "roughness:std": 0.535,
+          "roughness:Laplacian energy": 0.608,
+          "roughness:pairs-of-values": 0.597
+        },
+        "auc_lsb_control": {
+          "occlusion:mean": 0.575,
+          "occlusion:std": 0.645,
+          "occlusion:Laplacian energy": 1.0,
+          "occlusion:pairs-of-values": 0.745,
+          "roughness:mean": 0.652,
+          "roughness:std": 0.652,
+          "roughness:Laplacian energy": 0.621,
+          "roughness:pairs-of-values": 0.755
+        },
+        "p_glc": 0.8342,
+        "p_lsb_control": 0.001
+      }
+    },
+    {
+      "test_id": "kdf",
+      "name": "Key derivation (scrypt)",
+      "status": "PASS",
+      "seconds": 1.68,
+      "summary": "152.9 ms per derivation; deterministic, key-sensitive, NFKC-normalised",
+      "params": {
+        "repeats": 5
+      },
+      "details": {
+        "median_ms": 152.9,
+        "deterministic": true,
+        "key_sensitive": true,
+        "nfkc": true
+      }
+    }
+  ]
+}

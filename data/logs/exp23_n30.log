@@ -1,0 +1,31 @@
+robust tier 256px, 153 B payload, N=30  (543s)
+   none                     {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   BC7 (sim)                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   BC1 (sim)                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q95                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q90                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q75                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q50                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   Gaussian s=1             {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   Gaussian s=2             {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   Gaussian s=4             {'OK': 29, 'REJECT': 1, 'WRONG': 0}
+   resize 0.5x and back     {'OK': 29, 'REJECT': 1, 'WRONG': 0}
+   resize 0.75x and back    {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   LSB flip 10%             {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   transpose                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+robust tier 512px, 726 B payload, N=30  (1738s)
+   none                     {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   BC7 (sim)                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   BC1 (sim)                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q95                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q90                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q75                 {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   JPEG q50                 {'OK': 0, 'REJECT': 30, 'WRONG': 0}
+   Gaussian s=1             {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   Gaussian s=2             {'OK': 29, 'REJECT': 1, 'WRONG': 0}
+   Gaussian s=4             {'OK': 26, 'REJECT': 4, 'WRONG': 0}
+   resize 0.5x and back     {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   resize 0.75x and back    {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   LSB flip 10%             {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+   transpose                {'OK': 30, 'REJECT': 0, 'WRONG': 0}
+EXIT exp23 0

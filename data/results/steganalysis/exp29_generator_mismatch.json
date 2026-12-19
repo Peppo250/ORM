@@ -1,0 +1,14 @@
+{
+ "A_glc_cover_vs_generate_orm": {
+  "GBM": 1.0,
+  "RF": 1.0
+ },
+ "B_glc_stego_vs_generate_orm": {
+  "GBM": 1.0,
+  "RF": 1.0
+ },
+ "C_gradient_cover_vs_value_cover": {
+  "GBM": 1.0,
+  "RF": 1.0
+ }
+}

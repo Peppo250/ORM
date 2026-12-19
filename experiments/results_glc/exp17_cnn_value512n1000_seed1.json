@@ -1,0 +1,18 @@
+[
+ {
+  "seed": 1,
+  "dataset": "value512n1000",
+  "kind": "GLC",
+  "n_train": 1200,
+  "n_test": 600,
+  "corrected_auc": 0.541,
+  "ci95": [
+   0.503,
+   0.59
+  ],
+  "test_acc": 0.492,
+  "best_val_auc": 0.599,
+  "seconds": 4665,
+  "device": "cpu"
+ }
+]

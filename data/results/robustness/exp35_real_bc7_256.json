@@ -1,0 +1,52 @@
+{
+ "lsb_match|BC1": {
+  "n": 30,
+  "raw_ber": 0.4998
+ },
+ "lsb_match|BC7": {
+  "n": 30,
+  "raw_ber": 0.4928
+ },
+ "robust|BC1": {
+  "n": 30,
+  "OK": 30,
+  "REJECT": 0,
+  "WRONG": 0,
+  "psnr_real": 32.63,
+  "psnr_sim": 36.88,
+  "psnr_sim_vs_real": 31.87
+ },
+ "robust|BC7": {
+  "n": 30,
+  "OK": 30,
+  "REJECT": 0,
+  "WRONG": 0,
+  "psnr_real": 44.77,
+  "psnr_sim": 37.49,
+  "psnr_sim_vs_real": 37.54
+ },
+ "std|BC1": {
+  "n": 8,
+  "OK": 0,
+  "REJECT": 8,
+  "WRONG": 0,
+  "psnr_real": 32.44,
+  "psnr_sim": 36.79,
+  "psnr_sim_vs_real": 31.66
+ },
+ "std|BC7": {
+  "n": 8,
+  "OK": 0,
+  "REJECT": 8,
+  "WRONG": 0,
+  "psnr_real": 44.69,
+  "psnr_sim": 37.37,
+  "psnr_sim_vs_real": 37.42
+ },
+ "config": {
+  "size": 256,
+  "N": 30,
+  "texconv": "C:/Users/Porchezhian/Documents/Github Local/tools_texconv/texconv.exe",
+  "encoder_flags": "BC7: -bc x (max effort, CPU); BC1: -bc d (dither); -nogpu; single mip"
+ }
+}

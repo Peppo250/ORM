@@ -1,0 +1,141 @@
+{
+  "file": "ds_value512n1000.npz",
+  "bytes": 682515260,
+  "sha256": "df0df0b4240b66ddc7825d47636e9f44d5c47bed1e9340cea1833509b71095d2",
+  "shape": [
+    3000,
+    2,
+    512,
+    512
+  ],
+  "rows_layout": "row 3i = cover_i (T=0), 3i+1 = GLC stego_i (T=1), 3i+2 = LSB-replace control_i (T=2)",
+  "generator": "experiments/exp17_gen_data.py 512 value 1000  (function triplet)",
+  "checked_indices": 20,
+  "all_covers_identical": true,
+  "all_lsb_identical": true,
+  "all_glc_authenticated": true,
+  "why_glc_not_bitwise": "seccore.seal draws a fresh 96-bit AES-GCM nonce from os.urandom per encryption (required for security), so GLC stego pixels change on every regeneration. Decrypting the stored image with the seeded key/id and recovering exactly the seeded payload proves it came from this pipeline.",
+  "rows": [
+    {
+      "index": 0,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 26,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 78,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 176,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 352,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 360,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 366,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 461,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 630,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 637,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 652,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 700,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 719,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 785,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 825,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 837,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 857,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 901,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 997,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    },
+    {
+      "index": 999,
+      "cover_identical": true,
+      "lsb_identical": true,
+      "glc_decrypts_to_seeded_payload": true
+    }
+  ],
+  "seconds": 67
+}

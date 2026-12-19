@@ -1,0 +1,111 @@
+[
+  {
+    "folder": "gradient_128_std",
+    "basis": "gradient",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 200,
+    "png_bytes": 25143,
+    "sha256": "2e42662d49e07f0cf8e8b00d8f6eae912f4e636aa2d6d6f585c68c5752ea09a9",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.6
+  },
+  {
+    "folder": "gradient_256_std",
+    "basis": "gradient",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 3000,
+    "png_bytes": 25624,
+    "sha256": "9a4945e60ce82cdcfd13fe8dd33b749e69c4dc2a12b6f0a56a60b1244eab0766",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.5
+  },
+  {
+    "folder": "gradient_512_std",
+    "basis": "gradient",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 9000,
+    "png_bytes": 25776,
+    "sha256": "fb5716406839cebde1b050f17932d673e4aef085c2cb89b32e5245c585697d73",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.5
+  },
+  {
+    "folder": "value_128_std",
+    "basis": "value",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 150,
+    "png_bytes": 21976,
+    "sha256": "1ffaf71acaf6104a4bdc8cd9eb0c69040d067357784210dc420bbc474b42ee92",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.2
+  },
+  {
+    "folder": "value_256_std",
+    "basis": "value",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 1200,
+    "png_bytes": 22707,
+    "sha256": "46fa30bc3dbc8cfa7ec4049c6d60f0defd8570710bf10c7bbba3134423649451",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.2
+  },
+  {
+    "folder": "value_512_std",
+    "basis": "value",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 3000,
+    "png_bytes": 22111,
+    "sha256": "0306c14e2680fb9de74d3e1b65a25c7ee3959905633811386123002cf9dbb8b3",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 1.1
+  },
+  {
+    "folder": "gradient_256_robust",
+    "basis": "gradient",
+    "tier": "robust",
+    "cover_px": 256,
+    "message_bytes": 100,
+    "png_bytes": 83153,
+    "sha256": "55242202f58f4d240df56e9126504036217fa96c3de4d13cc7aa6a6d8d92678d",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 2.4
+  },
+  {
+    "folder": "gradient_512_robust",
+    "basis": "gradient",
+    "tier": "robust",
+    "cover_px": 512,
+    "message_bytes": 400,
+    "png_bytes": 259631,
+    "sha256": "5d56353b87a4a9b81d1d4e8ca6389d216dd2e46d61dbd866f3a41d81eeedc9e2",
+    "decoded_ok": true,
+    "encode_plus_verify_s": 5.4
+  },
+  {
+    "folder": "file_payload",
+    "basis": "gradient",
+    "tier": "std",
+    "cover_px": 128,
+    "message_bytes": 340,
+    "png_bytes": 25331,
+    "sha256": "fcba4ee615ce89d8706b4d5953c82f5ed7d2607e47b23eb58cbabba11f522825",
+    "decoded_ok": true,
+    "stored_name": "table.json"
+  },
+  {
+    "folder": "multi_cover",
+    "basis": "gradient",
+    "tier": "std",
+    "covers": 2,
+    "message_bytes": 9000,
+    "png_bytes": 166000,
+    "decoded_ok": true,
+    "stored_name": "random_data.bin"
+  }
+]

@@ -13,3 +13,12 @@ paper/*.fls
 paper/*.synctex.gz
 paper/build.log
 experiments/logs/torch_cuda_install.log
+
+# archives / build output (the desktop app is built by build_app.py into build/ and dist/)
+*.zip
+build/
+dist/
+# large regenerable datasets: published as GitHub release assets, see data/datasets/README.md
+data/datasets/*.npz
+release/
+build_app.log

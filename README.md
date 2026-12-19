@@ -12,12 +12,36 @@ to the bounded, non-circular, often bimodal scalar channels of packed PBR **ORM*
 > *simulated* block compressors (not real BC7 encoders). See `docs/PROGRESS.md` for
 > measured results, honest caveats and the open steganalysis target.
 
-## Send one PNG + a key (GLC — recommended)
+## Desktop app (Windows) — no Python needed
+Download **`ORMStego-<version>-windows-x64.zip`** (unzip, double-click `ORMStego.exe`) or the single-file
+**`ORMStego-<version>-windows-x64.exe`** from the [Releases page](https://github.com/Peppo250/ORM/releases).
+Hide a message or any file, enter (or generate) a key, and the app generates the ORM texture; its size is picked from
+the payload. Reveal with the PNG and the key. The app is not code-signed, so Windows SmartScreen may ask you to
+confirm ("More info" -> "Run anyway"); checksums are in `SHA256SUMS.txt` on the release.
+Sample textures to try, with their keys: [`data/samples/app_textures/`](data/samples/app_textures/).
+
+**Generator controls.** Noise basis; generator preset (Standard = the paper's generator; Smooth / Detailed are EXPERIMENTAL variants with their own calibrated capacity, see `results.txt` section 9); robust tier; metallic layer styling (coverage, edges, octaves, scale, persistence, strength, seed: the metallic channel carries no message, so any style decodes); *New variation* for a different-looking texture with the same message and key; preview by channel and zoom. Reveal detects the preset automatically.
+
+**Tests menu.** *Tests → Test suite…* (Ctrl+T) runs a configurable test suite inside the app: round-trip, capacity,
+cover scaling, payload types, wrong-key rejection, tamper detection, key derivation, robustness to BC7 / BC1 / JPEG /
+noise / resize / rotation / mip, and a cover-vs-stego statistics check with an LSB positive control and a permutation
+test. Pick tests individually, run the selected ones or all of them, change each test's settings (basis, size, tier,
+trials, attacks, …), and export a text or JSON report. The same suite runs from the command line:
+`python app_tests.py [--quick] [test ids] [--json report.json]`.
+
+Run from source: `pip install -r requirements.txt` then `python desktop_app.py`. Build the release files yourself:
+`pip install pyinstaller` then `python tools/build_app.py`.
+
+## Send one PNG + a key (command line)
 ```bash
-python3 glc_cli.py hide   -k "my key" -m "secret text" -o texture.png     # or -f file
-python3 glc_cli.py reveal -k "my key" -i texture.png                      # receiver needs only these two
-./run.sh   # then open http://localhost:8765/glc  (Hide / Reveal page)
+python glc_cli.py hide   -k "my key" -m "secret text" -o texture.png     # or -f file
+python glc_cli.py reveal -k "my key" -i texture.png                      # receiver needs only these two
 ```
+
+## Data availability
+All results with a pointer to their source file: [`results.txt`](results.txt). Result files grouped by topic, logs,
+samples, dataset verification, environment and a SHA-256 manifest: [`data/`](data/) (see [`data/README.md`](data/README.md)
+for how to reproduce every experiment). Regenerate both with `python tools/build_data_package.py`.
 Cover size is chosen automatically from the payload (128/256/512 px; ~1.6 / 5.3 / 14.8 kB with Perlin-style gradient noise); larger
 payloads are split across several PNGs. Works for text, images, audio, any file. Lossless PNG only (JPEG/resizing destroys the
 message; the receiver then rejects it, never returns wrong data). Wrong keys are rejected in <1 s. Full numbers: `docs/GLC_RESULTS.md`.
@@ -25,9 +49,9 @@ message; the receiver then rejects it, never returns wrong data). Wrong keys are
 ## Quick start (CA-HBRE pixel-modification scheme)
 ```bash
 pip install -r requirements.txt
-./run.sh                  # GUI + API at http://localhost:8765
-python3 experiments/run_all_experiments.py --fast   # all experiments, reduced size
-python3 experiments/exp01_statistical_preservation.py   # or a single experiment
+python experiments/run_all_experiments.py --fast   # all experiments, reduced size
+python experiments/exp01_statistical_preservation.py   # or a single experiment
+python -m unittest tests.test_desktop_app -v        # app / codec tests
 ```
 Minimal API use:
 ```python
@@ -53,10 +77,15 @@ Note: `decode` needs the cover texture's statistics (`tex`) to rebuild the eligi
 | `orm_hbre/ecc.py` | Reed-Solomon RS(255,223) fixed-length coding |
 | `orm_hbre/pipeline.py` | full encode/decode with block reservation (v5) |
 | `orm_hbre/latent.py`, `orm_hbre/glc.py` | Generative Latent Coding: lattice estimator + end-to-end PNG+key pipeline |
-| `glc_cli.py`, `glc.html` | command-line and web UI for GLC |
-| `server.py`, `gui.html` | Flask API + three-panel GUI |
-| `experiments/` | Exp 01-09 + `run_all_experiments.py` |
-| `run_experiment_01/02_*.py` | early standalone experiment scripts |
+| `orm_hbre/seccore.py` | GLC v3 security core: scrypt KDF, HMAC-SHA256 PRF, AES-CTR PRG, AES-256-GCM |
+| `desktop_app.py` | Windows/macOS/Linux desktop app (tkinter) for GLC; packaged by `tools/build_app.py` |
+| `glc_cli.py` | command-line hide / reveal |
+| `experiments/` | Exp 01-36, `run_all_experiments.py`, `bench_app_reveal.py`; results in `experiments/results_glc/`, logs in `experiments/logs/` |
+| `experiments/early/` | early standalone CA-HBRE experiment scripts |
+| `tests/` | unit tests for the app and decode helpers |
+| `tools/` | `build_data_package.py` (data/ + results.txt), `make_samples.py` (samples, dataset check), `build_app.py` (release build) |
+| `data/`, `results.txt` | data-availability package and the summary of all results |
+| `paper/` | IEEE Access manuscript (`main.tex`), figures (`make_figures.py`) |
 | `docs/PROGRESS.md` | CA-HBRE results, findings, limitations, open items |
 | `docs/GLC_RESULTS.md` | all GLC experiments: noise families, scaling, ML resistance, security, attacks |
 | `orm_hbre/noise_bases.py`, `orm_hbre/grf.py` | Gabor / Worley / warped / Gaussian-random-field hosts |

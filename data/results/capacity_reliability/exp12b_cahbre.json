@@ -1,0 +1,12 @@
+{
+ "256": {
+  "total_bits": 3988,
+  "max_plaintext_B": 0,
+  "secs": 2.2
+ },
+ "512": {
+  "total_bits": 15928,
+  "max_plaintext_B": 1282,
+  "secs": 8.0
+ }
+}

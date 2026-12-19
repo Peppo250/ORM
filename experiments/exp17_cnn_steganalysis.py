@@ -57,4 +57,5 @@ if __name__ == "__main__":
     out = []
     for ds in sys.argv[1:]:
         for kind in ((1,) if os.environ.get('GLC_ONLY') else (2, 1)): out.append(run(ds, kind))
-    json.dump(out, open(f"results_glc/exp17_cnn_{'_'.join(sys.argv[1:])}_seed{SEED}.json" if SEED != 42 or os.environ.get('GLC_ONLY') else f"results_glc/exp17_cnn_{'_'.join(sys.argv[1:])}.json", "w"), indent=1)
+    tag = os.environ.get('OUT_TAG', '')     # e.g. OUT_TAG=_gpu: a re-run never overwrites the results used in the paper
+    json.dump(out, open(f"results_glc/exp17_cnn_{'_'.join(sys.argv[1:])}_seed{SEED}{tag}.json" if SEED != 42 or os.environ.get('GLC_ONLY') else f"results_glc/exp17_cnn_{'_'.join(sys.argv[1:])}{tag}.json", "w"), indent=1)

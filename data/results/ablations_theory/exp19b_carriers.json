@@ -1,0 +1,26 @@
+{
+ "value256|shipped": {
+  "bits": 17807,
+  "raw_ber": 0.0033
+ },
+ "value256|nocarrier k=2": {
+  "bits": 17680,
+  "raw_ber": 0.0047
+ },
+ "value256|nocarrier k=3": {
+  "bits": 26520,
+  "raw_ber": 0.0448
+ },
+ "gradient256|shipped": {
+  "bits": 52980,
+  "raw_ber": 0.0021
+ },
+ "gradient256|nocarrier k=3": {
+  "bits": 53040,
+  "raw_ber": 0.002
+ },
+ "gradient256|nocarrier k=4": {
+  "bits": 70720,
+  "raw_ber": 0.0236
+ }
+}

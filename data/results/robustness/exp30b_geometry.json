@@ -1,0 +1,66 @@
+{
+ "payload_bytes": 153,
+ "trials": 5,
+ "results": {
+  "transpose": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "rotate 90": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "rotate 180": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "mirror horizontal": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "mip level: 128 (downsize)": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "mip level: 192": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "upscale to 512": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "128 downsize + transpose": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "shift by 1 px (wrap)": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "shift (3,-5) px, zero fill": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "shift (7,7) px + transpose": {
+   "OK": 5,
+   "REJECT": 0,
+   "WRONG": 0
+  },
+  "crop 8 px border + resize back": {
+   "OK": 0,
+   "REJECT": 5,
+   "WRONG": 0
+  }
+ }
+}

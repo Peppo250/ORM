@@ -15,7 +15,7 @@ Scaling
 Storage assumption: LOSSLESS PNG.
 """
 from __future__ import annotations
-import hashlib, io, struct, zlib
+import hashlib, io, json, struct, zlib
 import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -55,6 +55,43 @@ _K_TABLE = {
 }
 SIZES_BY_BASIS = {"gradient": (128, 256, 512), "value": (128, 256, 512, 1024)}   # gradient 1024 too heavy -> split
 
+# Generator presets (EXPERIMENTAL, standard tier only).  A preset changes the per-layer octave persistence (how strong the
+# fine detail of roughness / occlusion is) and has its own calibrated bit loading (experiments/exp38_generator_presets.py
+# writes orm_hbre/presets_k.json).  A preset is addressed as a basis variant, e.g. "gradient-smooth"; the plain bases
+# "gradient" / "value" are the standard generator of the paper and behave exactly as before.  Each preset is a different
+# public generator: the paper's steganalysis covers only the standard one.
+PRESETS = {"standard": dict(rough=0.55, occ=0.6, label="Standard (paper)"),
+           "smooth": dict(rough=0.45, occ=0.5, label="Smooth: softer fine detail"),
+           "detailed": dict(rough=0.65, occ=0.7, label="Detailed: stronger fine detail")}
+PRESET_IDS = tuple(PRESETS)
+NOISES = ("gradient", "value")
+
+
+def split_basis(basis: str) -> tuple[str, str]:
+    """'gradient-smooth' -> ('gradient', 'smooth'); 'value' -> ('value', 'standard')."""
+    noise, _, preset = basis.partition("-")
+    preset = preset or "standard"
+    if noise not in NOISES or preset not in PRESETS:
+        raise ValueError(f"unknown basis {basis!r}")
+    return noise, preset
+
+
+def join_basis(noise: str, preset: str = "standard") -> str:
+    return noise if preset == "standard" else f"{noise}-{preset}"
+
+
+def register_preset_k(basis: str, size: int, kr3, ko3) -> None:
+    """Install a calibrated bit loading for a preset basis at one size."""
+    split_basis(basis)
+    _K_TABLE[(basis, size)] = (tuple(int(k) for k in kr3), tuple(int(k) for k in ko3))
+    SIZES_BY_BASIS[basis] = tuple(sorted(set(SIZES_BY_BASIS.get(basis, ())) | {size}))
+    _cache.pop((size, basis, "std"), None)
+
+
+def available_bases() -> list[str]:
+    """Every basis with at least one calibrated size (standard first)."""
+    return [b for b in SIZES_BY_BASIS if SIZES_BY_BASIS[b]]
+
 
 # Robust tier: payload ONLY in coarse roughness octaves (2 bits/node); every other octave is key-derived and subtracted.
 # Survives BC7/BC1/JPEG/noise (and mild resize) at the cost of capacity.  Gradient basis, >=256 px.
@@ -76,6 +113,9 @@ def make_profile(size: int, basis: str = DEFAULT_BASIS, tier: str = "std") -> di
             raise ValueError("robust tier: gradient basis, sizes 256/512 only")
         return dict(size=size, basis=basis, noise=2.0, rough=dict(octs=(nr, 5, 0.55), k={o: 2 for o in _ROBUST[size]}),
                     occ=dict(octs=(no, 3, 0.6), k={}))
+    noise, preset = split_basis(basis)
+    if (basis, size) not in _K_TABLE:
+        raise ValueError(f"generator {basis!r} is not calibrated for {size} px")
     kr3, ko3 = _K_TABLE[(basis, size)]
     if tier == "mm":
         if (basis, size) not in _MM_DK: raise ValueError("min-max tier: gradient 128/256 and value 256 only")
@@ -83,8 +123,9 @@ def make_profile(size: int, basis: str = DEFAULT_BASIS, tier: str = "std") -> di
         kr3 = tuple(k - d for k, d in zip(kr3, dr)); ko3 = tuple(max(0, k - do) for k in ko3)
     kr = {nr - 3 + i: k for i, k in enumerate(kr3) if nr - 3 + i >= 1}
     ko = {1 + i: k for i, k in enumerate(ko3)}
+    pr = PRESETS[preset]
     return dict(size=size, basis=basis, noise=0.29,
-                rough=dict(octs=(nr, 5, 0.55), k=kr), occ=dict(octs=(no, 3, 0.6), k=ko))
+                rough=dict(octs=(nr, 5, pr["rough"]), k=kr), occ=dict(octs=(no, 3, pr["occ"]), k=ko))
 
 
 _cache: dict = {}
@@ -102,8 +143,9 @@ def _layout(size: int, basis: str, tier: str = "std"):
     if key not in _cache:
         p = make_profile(size, basis, tier); shape = (size, size)
         mm = tier == "mm"
-        r = LatentChannel("roughness", shape, octave_specs(*p["rough"]["octs"]), "sigmoid", basis, minmax=mm)
-        o = LatentChannel("occlusion", shape, octave_specs(*p["occ"]["octs"]), "power", basis, minmax=mm)
+        noise = split_basis(basis)[0]              # the noise family; the preset only changed the octave specs above
+        r = LatentChannel("roughness", shape, octave_specs(*p["rough"]["octs"]), "sigmoid", noise, minmax=mm)
+        o = LatentChannel("occlusion", shape, octave_specs(*p["occ"]["octs"]), "power", noise, minmax=mm)
         ksr, kso = _ks(r, p["rough"]["k"]), _ks(o, p["occ"]["k"])
         raw = int(ksr.sum() + kso.sum()); n_rs = (raw // RS_BLOCK) * RS_BLOCK
         _cache[key] = (p, r, o, ksr, kso, raw, n_rs)
@@ -152,8 +194,18 @@ def _perm(master: bytes, n: int, label: str) -> np.ndarray: return sc.perm(maste
 def _bits(b: bytes) -> np.ndarray: return np.unpackbits(np.frombuffer(b, dtype=np.uint8))
 
 
+def _basis_code(basis: str) -> int:
+    """1 = value, 2 = gradient (standard generator, unchanged); + 16 x preset index for presets, so a texture only
+    authenticates under the generator it was made with."""
+    try:
+        noise, preset = split_basis(basis)
+    except ValueError:
+        return 0
+    return {"value": 1, "gradient": 2}[noise] + 16 * PRESET_IDS.index(preset)
+
+
 def _aad(size: int, basis: str, ident: int, tier: str = "std") -> bytes:
-    return struct.pack("<BHBB", FORMAT, size, {"value": 1, "gradient": 2}.get(basis, 0), TIERS.index(tier)) + struct.pack("<H", ident)
+    return struct.pack("<BHBB", FORMAT, size, _basis_code(basis), TIERS.index(tier)) + struct.pack("<H", ident)
 
 
 def _npre(nk: int) -> int:
@@ -356,15 +408,17 @@ def _dihedral(img: np.ndarray, k: int) -> np.ndarray:
     return np.ascontiguousarray(x[:, ::-1] if k >= 4 else x)
 
 
-def _decode_container(png: bytes, key: str, basis: str, tiers=("robust", "std", "mm"), geometry: bool = True) -> bytes:
+def _decode_container(png: bytes, key: str, basis: str, tiers=("robust", "std", "mm"), geometry: bool = True,
+                      master: bytes | None = None, standard: bool = True) -> bytes:
     """Decode with only the key.  Standard path: image has a supported size.  If that fails and `geometry` is on, the ROBUST tier is also
     tried after (a) resizing to each robust cover size (handles mip levels / rescaled copies) and (b) the 8 flips/rotations (handles transpose,
     rotate-90, mirror), (c) an integer translation (<=24 px) estimated from the key-derived fine octaves.  Scale+crop combinations are NOT handled.  Cost of a wrong key grows (up to ~10-30 s) because every hypothesis is searched."""
     from PIL import Image
-    img = _from_png(png); master = _master(key)
+    img = _from_png(png); master = master or _master(key)
     if img.shape[0] == img.shape[1] and img.shape[0] in SIZES:
-        out = _try_tiers(img, master, key, basis, tiers)
-        if out is not None: return out
+        if standard:                       # standard=False: skip straight to geometric recovery (caller already tried it)
+            out = _try_tiers(img, master, key, basis, tiers)
+            if out is not None: return out
     elif not geometry:
         raise ValueError(f"Not a supported texture size ({img.shape[1]}x{img.shape[0]}); expected one of {SIZES}.")
     if geometry and basis == "gradient":
@@ -418,10 +472,40 @@ def encode_multi(data: bytes, key: str, name: str = "", compress: bool = True,
     return out
 
 
-def decode_multi(pngs: list[bytes], key: str, basis: str = DEFAULT_BASIS) -> tuple[str, bytes]:
+def decode_any(png: bytes, key: str) -> tuple[str, bytes, str]:
+    """Key-only decode when the noise basis is unknown -> (name, data, basis).
+    Derives the key once and tries each hypothesis once: gradient standard, value standard, then gradient
+    geometric recovery (robust tier only; value basis has no geometric path).  Raises InvalidTag on failure."""
+    master = _master(key)
+    hyps = [(b, False, True) for b in available_bases()] + [("gradient", True, False)]   # standard generators first, then presets
+    for basis, geometry, standard in hyps:
+        try:
+            name, data = unpack_container(_decode_container(png, key, basis, geometry=geometry, master=master, standard=standard))
+            return name, data, basis
+        except (InvalidTag, ValueError):
+            continue
+    raise InvalidTag()
+
+
+def decode_multi_any(pngs: list[bytes], key: str) -> tuple[str, bytes, str]:
+    """decode_multi for an unknown basis -> (name, data, basis).  Split messages are always standard tier, so the
+    (slow, robust-only) geometric search is skipped and the key is derived once."""
+    master = _master(key)
+    for basis in available_bases():
+        try:
+            name, data = decode_multi(pngs, key, basis, geometry=False, master=master)
+            return name, data, basis
+        except InvalidTag:          # ValueError ("Missing parts…", wrong size) is a real answer: let it surface
+            continue
+    raise InvalidTag()
+
+
+def decode_multi(pngs: list[bytes], key: str, basis: str = DEFAULT_BASIS, geometry: bool = True,
+                 master: bytes | None = None) -> tuple[str, bytes]:
     parts = {}
+    master = master or _master(key)
     for png in pngs:
-        b = _decode_container(png, key, basis); i, n, mid = struct.unpack("<HH8s", b[:12]); parts[i] = (n, b[12:], mid)
+        b = _decode_container(png, key, basis, geometry=geometry, master=master); i, n, mid = struct.unpack("<HH8s", b[:12]); parts[i] = (n, b[12:], mid)
     mids = {v[2] for v in parts.values()}
     if len(mids) != 1:
         raise ValueError("Covers belong to different messages.")
@@ -429,3 +513,21 @@ def decode_multi(pngs: list[bytes], key: str, basis: str = DEFAULT_BASIS) -> tup
     if sorted(parts) != list(range(n)):
         raise ValueError(f"Missing parts: have {sorted(parts)} of {n}.")
     return unpack_container(b"".join(parts[i][1] for i in range(n)))
+
+
+# ---------------------------------------------------------------- presets ----
+PRESETS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "presets_k.json")
+
+
+def _load_presets() -> None:
+    """Install the calibrated bit loading of every generator preset (written by experiments/exp38_generator_presets.py)."""
+    if not os.path.exists(PRESETS_FILE):
+        return
+    with open(PRESETS_FILE, encoding="utf-8") as fh:
+        table = json.load(fh).get("k", {})
+    for basis, sizes in table.items():
+        for size, (kr3, ko3) in sizes.items():
+            register_preset_k(basis, int(size), kr3, ko3)
+
+
+_load_presets()

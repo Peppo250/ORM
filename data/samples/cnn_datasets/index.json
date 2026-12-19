@@ -1,0 +1,373 @@
+{
+  "note": "Channels: R = occlusion, G = roughness (the two channels the CNN sees); B is left 0. cover_i / lsb_i are byte-identical on every regeneration; glc_i differs between runs only through the random AES-GCM nonce (see data/datasets/value512n1000_verification.json).",
+  "datasets": {
+    "gradient128": [
+      {
+        "file": "cover_000.png",
+        "index": 0,
+        "kind": "cover",
+        "sha256": "213e9d616a472ca8baf8ef46318e0c7fc3fc8b3364ccfe4d7be788334713d5d8"
+      },
+      {
+        "file": "glc_000.png",
+        "index": 0,
+        "kind": "glc",
+        "sha256": "da4ed1df05168248f5e692ffc092dbbd0829323b804d98005dd74cfcf9e57f93"
+      },
+      {
+        "file": "lsb_000.png",
+        "index": 0,
+        "kind": "lsb",
+        "sha256": "26014dbd5e32628736784877741e34f3b8a905d18224278698f032a7e2eef8f8"
+      },
+      {
+        "file": "cover_001.png",
+        "index": 1,
+        "kind": "cover",
+        "sha256": "7d492a185d13f1ef5436c18c86da852e58f70b976c5b35e3857e2b6807b4286e"
+      },
+      {
+        "file": "glc_001.png",
+        "index": 1,
+        "kind": "glc",
+        "sha256": "0198ce199f2b05eed2a7f7d5ff1c51a3b88a078502e1150ab3b58f81a596a9a6"
+      },
+      {
+        "file": "lsb_001.png",
+        "index": 1,
+        "kind": "lsb",
+        "sha256": "8ad914a86ccdb02556f06c6b8c8b6c3d4eee33ef5c74f451b492b9c88e8de0f0"
+      },
+      {
+        "file": "cover_002.png",
+        "index": 2,
+        "kind": "cover",
+        "sha256": "fd9953c8de095b79d6f03b9d03d1723917c57ea08e786225969f8b659a117018"
+      },
+      {
+        "file": "glc_002.png",
+        "index": 2,
+        "kind": "glc",
+        "sha256": "9505efaf9eb4884fbf1036bceca56e5546629d53b6a8d496c04622de4ebfba69"
+      },
+      {
+        "file": "lsb_002.png",
+        "index": 2,
+        "kind": "lsb",
+        "sha256": "f2a714d6897e02b7fff1b3b4cc8cb83b47c664bb61d6f1b747b96873bbbf23ec"
+      },
+      {
+        "file": "cover_003.png",
+        "index": 3,
+        "kind": "cover",
+        "sha256": "a946790c1d6a543dd0582091cb51ff2fecbf0eac8ef739a5ae7899ad28abe519"
+      },
+      {
+        "file": "glc_003.png",
+        "index": 3,
+        "kind": "glc",
+        "sha256": "f52782ae29cf99af0662b3b2152de0bbc0a035d7783892d6d6080870bc64686b"
+      },
+      {
+        "file": "lsb_003.png",
+        "index": 3,
+        "kind": "lsb",
+        "sha256": "c51d561aca4f93e48f6adb2b33016f4280ce9b276e7eee916c7969fcf31b1e37"
+      },
+      {
+        "file": "cover_004.png",
+        "index": 4,
+        "kind": "cover",
+        "sha256": "9942c22b0e885e521ce8bb63ca61e4700a962ebc374ebea7097e007cc287e5d8"
+      },
+      {
+        "file": "glc_004.png",
+        "index": 4,
+        "kind": "glc",
+        "sha256": "723ed4b67759dd6fdd89cab4d68a1396dd9e70788a7b0d3fbc573523275307f6"
+      },
+      {
+        "file": "lsb_004.png",
+        "index": 4,
+        "kind": "lsb",
+        "sha256": "bc87d6e382f7b648de2ba10dd88847a1adea27e72ef88418ce5e71d0df8c3055"
+      }
+    ],
+    "value128": [
+      {
+        "file": "cover_000.png",
+        "index": 0,
+        "kind": "cover",
+        "sha256": "a9807e4b13b77f6afb59d6d9b9ac332c44478c201a7ef378c19cccf00d2489e3"
+      },
+      {
+        "file": "glc_000.png",
+        "index": 0,
+        "kind": "glc",
+        "sha256": "6e2e68e972d7e04445ec06076aff9f752ea5a3d076cd18ffb66abf23e76ee3ba"
+      },
+      {
+        "file": "lsb_000.png",
+        "index": 0,
+        "kind": "lsb",
+        "sha256": "ad5e2ba950503f144a492c7648dd01a36c450f16e93dedeb67aa60080634e15f"
+      },
+      {
+        "file": "cover_001.png",
+        "index": 1,
+        "kind": "cover",
+        "sha256": "2f84b8ce695aaab8f2e36dfd02953bca90229cd475dea5721c377709c70447e6"
+      },
+      {
+        "file": "glc_001.png",
+        "index": 1,
+        "kind": "glc",
+        "sha256": "4ebf548f06d49cde3845975784a2431eb19e0a0ae5c9879c57dc2f86361ac7dd"
+      },
+      {
+        "file": "lsb_001.png",
+        "index": 1,
+        "kind": "lsb",
+        "sha256": "d7ade0933ecb3c0534bc6bc1e46f8a18a5b61e1b4bfc51b0230926af20477012"
+      },
+      {
+        "file": "cover_002.png",
+        "index": 2,
+        "kind": "cover",
+        "sha256": "675d29f6c6f41c6fe9d2c62d0de6bfcf4c724e3435cf00b74798664fcaf40b57"
+      },
+      {
+        "file": "glc_002.png",
+        "index": 2,
+        "kind": "glc",
+        "sha256": "4bb01b3c95f304807eb4ef946772796f045274f689fb07bc0dba1411917a4c0e"
+      },
+      {
+        "file": "lsb_002.png",
+        "index": 2,
+        "kind": "lsb",
+        "sha256": "3f8b336b8c9349e339ba2b538d20b5d53b895287171031ed316aa35203b87d60"
+      },
+      {
+        "file": "cover_003.png",
+        "index": 3,
+        "kind": "cover",
+        "sha256": "5bdc3d935070c2d0086e974756408001a13504c64b929e4da2c28bd2d1bd6637"
+      },
+      {
+        "file": "glc_003.png",
+        "index": 3,
+        "kind": "glc",
+        "sha256": "04fcbeb7d01b29611918f5834c76f0ae9f601a07b28cd887f3043fcbac6c7d2c"
+      },
+      {
+        "file": "lsb_003.png",
+        "index": 3,
+        "kind": "lsb",
+        "sha256": "17a80076271c40aa9d706325bfa7ab194a970b4e0e37338370cda60d2b148e2c"
+      },
+      {
+        "file": "cover_004.png",
+        "index": 4,
+        "kind": "cover",
+        "sha256": "73b771ccdf7a60b6f740f13fdcbc09e99289c2e64511597cbe677a36a78689b2"
+      },
+      {
+        "file": "glc_004.png",
+        "index": 4,
+        "kind": "glc",
+        "sha256": "ac6c45d02f045e1a5e68ac98272f1d04368ad39656a380c1ee81d35680c2e993"
+      },
+      {
+        "file": "lsb_004.png",
+        "index": 4,
+        "kind": "lsb",
+        "sha256": "16deff21d4269f22e764b1726e20af54c6eae550cec2dfaa9e37934fe29b6d16"
+      }
+    ],
+    "gradient256": [
+      {
+        "file": "cover_000.png",
+        "index": 0,
+        "kind": "cover",
+        "sha256": "7b8fec103f82ae5725668a9f0ef111296eff690cca0f03320adcde5dceed4148"
+      },
+      {
+        "file": "glc_000.png",
+        "index": 0,
+        "kind": "glc",
+        "sha256": "cf59a32e5efcb06b869af3695361463eef3263126ac9500ae28c1c94a1f7d7a7"
+      },
+      {
+        "file": "lsb_000.png",
+        "index": 0,
+        "kind": "lsb",
+        "sha256": "4033f121e956326420742123c671dfe2cefa7d45541098bcfc682054f4beae8a"
+      },
+      {
+        "file": "cover_001.png",
+        "index": 1,
+        "kind": "cover",
+        "sha256": "9734ba2f8780d029857f8f9a25f227b32853d1b415f08c2975c994d8196cf902"
+      },
+      {
+        "file": "glc_001.png",
+        "index": 1,
+        "kind": "glc",
+        "sha256": "7eb4a8d7c07422c52ff8bff6fc41ec6646c374ca8a91ddaf9450bf06b2f54a0c"
+      },
+      {
+        "file": "lsb_001.png",
+        "index": 1,
+        "kind": "lsb",
+        "sha256": "6920235df71b02791cfebae4c18878583609556fe9520ff72e6b8580839e9701"
+      },
+      {
+        "file": "cover_002.png",
+        "index": 2,
+        "kind": "cover",
+        "sha256": "33d4dec973990e7f1ee49130e9174abdb5f467d817dcafd578f9015f698e0c79"
+      },
+      {
+        "file": "glc_002.png",
+        "index": 2,
+        "kind": "glc",
+        "sha256": "65e53cf8a550957a613f689834d764000d5131805465585927e69f1fd617bfa4"
+      },
+      {
+        "file": "lsb_002.png",
+        "index": 2,
+        "kind": "lsb",
+        "sha256": "805decc02d4100f318bdf6b1f23d7848e6c73958ca227c908442ee76fc1f3811"
+      },
+      {
+        "file": "cover_003.png",
+        "index": 3,
+        "kind": "cover",
+        "sha256": "b0fff4aead2bf45c37688d2f5e8b9e48957dfdda627a2b9cee03b4b4db793da7"
+      },
+      {
+        "file": "glc_003.png",
+        "index": 3,
+        "kind": "glc",
+        "sha256": "b489c54fba07d14029456a8276a106207db9dfe417d04a305dcee7c12c808a60"
+      },
+      {
+        "file": "lsb_003.png",
+        "index": 3,
+        "kind": "lsb",
+        "sha256": "6b0b3aa5bb8d3fd23c0b9eb95b5edbcd938bbff9e2fe295f90401479aabc37ef"
+      },
+      {
+        "file": "cover_004.png",
+        "index": 4,
+        "kind": "cover",
+        "sha256": "b88317128aff55c0b6a8e052f541c99d6ff9cd19ba761c9aa179b544e872a736"
+      },
+      {
+        "file": "glc_004.png",
+        "index": 4,
+        "kind": "glc",
+        "sha256": "da1f09a36bb8899706089da79edb71d181e24e3d725b4ad79e71073bed88657e"
+      },
+      {
+        "file": "lsb_004.png",
+        "index": 4,
+        "kind": "lsb",
+        "sha256": "cf24c9927bf9fa4c1ca695ff82e83a1a84f240bf28f74bcc47d4b6b2025695ff"
+      }
+    ],
+    "value512": [
+      {
+        "file": "cover_000.png",
+        "index": 0,
+        "kind": "cover",
+        "sha256": "a8b54906969fc531eefbbdc042aba6b12ec8708149279462c3af6acff608ac11"
+      },
+      {
+        "file": "glc_000.png",
+        "index": 0,
+        "kind": "glc",
+        "sha256": "292ff09fc1c5258661db509e796e7a8924fca5b9252af72bd0bdf67c2ef8ed51"
+      },
+      {
+        "file": "lsb_000.png",
+        "index": 0,
+        "kind": "lsb",
+        "sha256": "cb4fd14937bc8016bd2a81b4962967865b7690fb3eb0247263f2f679750ea6d2"
+      },
+      {
+        "file": "cover_001.png",
+        "index": 1,
+        "kind": "cover",
+        "sha256": "9c9d48bfcd56270534f8850253561730378fe37baa0ed4caacbb77d212c82268"
+      },
+      {
+        "file": "glc_001.png",
+        "index": 1,
+        "kind": "glc",
+        "sha256": "e1a57259f309ee627b59f12f304140c2bcdf629ebafa1ee7030bb97364ef4a2a"
+      },
+      {
+        "file": "lsb_001.png",
+        "index": 1,
+        "kind": "lsb",
+        "sha256": "d9b95dd1f8d673a31edf62a3cccd1c7291b707c50e5356e81f204b29992f048a"
+      },
+      {
+        "file": "cover_002.png",
+        "index": 2,
+        "kind": "cover",
+        "sha256": "0798f8562bdd0dc1efc068a26660600c7d85ea464ad935f9f2091bc4c60cbedb"
+      },
+      {
+        "file": "glc_002.png",
+        "index": 2,
+        "kind": "glc",
+        "sha256": "c97dd5cb920cae7f8a979d5e44d0d476d709bc84186757f2a6278e4f2103ea5e"
+      },
+      {
+        "file": "lsb_002.png",
+        "index": 2,
+        "kind": "lsb",
+        "sha256": "574ff895674c493707dfc4ad932d990fe8e4e933f43c7a22d7f04efeef989689"
+      },
+      {
+        "file": "cover_003.png",
+        "index": 3,
+        "kind": "cover",
+        "sha256": "9203ad6c014d6b4fe31f457fd3d73d94ad2cacd7591ffafe22e1f9b78e9e23c7"
+      },
+      {
+        "file": "glc_003.png",
+        "index": 3,
+        "kind": "glc",
+        "sha256": "c21090a81fad40a204ecdbd88aad8b06620ed11496878b90d7fa3c199ce3948c"
+      },
+      {
+        "file": "lsb_003.png",
+        "index": 3,
+        "kind": "lsb",
+        "sha256": "93338658d37c6c733a4fb722c315cedd8b3d07e2f065b934e4f6ea13781ba84c"
+      },
+      {
+        "file": "cover_004.png",
+        "index": 4,
+        "kind": "cover",
+        "sha256": "76de9230874d1650c337d3986fca3b8e3579adb59284a960523f6cb0784cbda8"
+      },
+      {
+        "file": "glc_004.png",
+        "index": 4,
+        "kind": "glc",
+        "sha256": "f33739184ee7d5012570c06f94b07327d5c72679d967fbbdac4c3463234941db"
+      },
+      {
+        "file": "lsb_004.png",
+        "index": 4,
+        "kind": "lsb",
+        "sha256": "486ee8ff5bd719c309603d4daf54ca099d9e37bea96f9d3b415b4e42e9ec6007"
+      }
+    ]
+  }
+}

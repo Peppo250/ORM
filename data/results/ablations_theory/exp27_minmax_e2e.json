@@ -1,0 +1,29 @@
+{
+ "gradient128": {
+  "trials": 12,
+  "ok": 12,
+  "encode_failed": 0,
+  "payload_bytes": 790,
+  "std_payload_bytes": 1825,
+  "enc_s": 2.0,
+  "dec_s": 1.5
+ },
+ "value256": {
+  "trials": 8,
+  "ok": 8,
+  "encode_failed": 0,
+  "payload_bytes": 790,
+  "std_payload_bytes": 1825,
+  "enc_s": 1.6,
+  "dec_s": 2.3
+ },
+ "gradient256": {
+  "trials": 6,
+  "ok": 6,
+  "encode_failed": 0,
+  "payload_bytes": 3274,
+  "std_payload_bytes": 5551,
+  "enc_s": 6.1,
+  "dec_s": 5.0
+ }
+}

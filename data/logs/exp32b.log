@@ -1,0 +1,6 @@
+clean 0.1 {'payload_bits': 4442, 'bpc': 0.0339, 'change_rate': 0.0034, 'lsb_match_change_rate': 0.0169, 'residual_at_changed': 0.601, 'residual_mean': 0.464, 'cover_zero_hdiff_frac': 0.133, 'auc_LR_suniward': 0.996, 'auc_LR_nonadaptive_same_rate': 1.0} (59s)
+clean 0.25 {'payload_bits': 11106, 'bpc': 0.0847, 'change_rate': 0.01, 'lsb_match_change_rate': 0.0424, 'residual_at_changed': 0.586, 'residual_mean': 0.464, 'cover_zero_hdiff_frac': 0.133, 'auc_LR_suniward': 1.0, 'auc_LR_nonadaptive_same_rate': 1.0} (112s)
+noisy 0.1 {'payload_bits': 4442, 'bpc': 0.0339, 'change_rate': 0.0033, 'lsb_match_change_rate': 0.017, 'residual_at_changed': 2.624, 'residual_mean': 2.447, 'cover_zero_hdiff_frac': 0.087, 'auc_LR_suniward': 0.976, 'auc_LR_nonadaptive_same_rate': 0.971} (165s)
+noisy 0.25 {'payload_bits': 11106, 'bpc': 0.0847, 'change_rate': 0.0095, 'lsb_match_change_rate': 0.0423, 'residual_at_changed': 2.596, 'residual_mean': 2.447, 'cover_zero_hdiff_frac': 0.087, 'auc_LR_suniward': 0.954, 'auc_LR_nonadaptive_same_rate': 0.934} (221s)
+total 221s
+EXIT exp32b 0

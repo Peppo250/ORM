@@ -4,7 +4,7 @@
   python3 glc_cli.py reveal -k KEY -i texture.png [more.png ...] [-o outfile]
 Works for text, images, audio, any file (the file name is stored and restored).
 """
-import argparse, sys, os
+import argparse, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cryptography.exceptions import InvalidTag
 from orm_hbre import glc
@@ -37,6 +37,10 @@ else:
         pngs = [open(p, "rb").read() for p in a.image]
         name, out = glc.decode_payload(pngs[0], a.key, a.basis) if len(pngs) == 1 else glc.decode_multi(pngs, a.key, a.basis)
     except InvalidTag: sys.exit("Wrong key, or the image was changed after it was created.")
+    if name:   # the stored name comes from the sender: keep only a plain file name (no directories / devices)
+        name = re.sub(r'[\x00-\x1f<>:"|?*]', "_", name.replace("\\", "/").split("/")[-1]).strip(" .")
+        if not name or name.split(".")[0].upper() in {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}:
+            name = "revealed.bin"
     dest = a.out or (name or None)
     if dest: open(dest, "wb").write(out); print(f"Recovered {len(out)} bytes -> {dest}")
     else:

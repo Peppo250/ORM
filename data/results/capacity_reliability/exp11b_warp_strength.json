@@ -1,0 +1,52 @@
+{
+ "warped_value@0.0": {
+  "gaussian_cap_bits": 28236,
+  "solve_s": 0.6,
+  "bits_at_ber03": 17366
+ },
+ "warped_value@0.005": {
+  "gaussian_cap_bits": 27334,
+  "solve_s": 0.7,
+  "bits_at_ber03": 17366
+ },
+ "warped_value@0.01": {
+  "gaussian_cap_bits": 25791,
+  "solve_s": 0.6,
+  "bits_at_ber03": 8683
+ },
+ "warped_value@0.02": {
+  "gaussian_cap_bits": 22546,
+  "solve_s": 0.6,
+  "bits_at_ber03": 0
+ },
+ "warped_value@0.04": {
+  "gaussian_cap_bits": 17983,
+  "solve_s": 0.6,
+  "bits_at_ber03": 0
+ },
+ "warped_gradient@0.0": {
+  "gaussian_cap_bits": 72282,
+  "solve_s": 2.8,
+  "bits_at_ber03": 52098
+ },
+ "warped_gradient@0.005": {
+  "gaussian_cap_bits": 70992,
+  "solve_s": 3.3,
+  "bits_at_ber03": 52098
+ },
+ "warped_gradient@0.01": {
+  "gaussian_cap_bits": 58766,
+  "solve_s": 2.7,
+  "bits_at_ber03": 17366
+ },
+ "warped_gradient@0.02": {
+  "gaussian_cap_bits": 47033,
+  "solve_s": 2.7,
+  "bits_at_ber03": 0
+ },
+ "warped_gradient@0.04": {
+  "gaussian_cap_bits": 36010,
+  "solve_s": 3.0,
+  "bits_at_ber03": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "a_real_vs_glc_gradient": {
+  "GBM": 0.998,
+  "RF": 1.0
+ },
+ "b_real_asset_pairs_RF_mean": 0.999,
+ "b_real_asset_pairs_RF_min": 0.988,
+ "b_pairs": 21,
+ "c_real_vs_marginal_matched_glc": {
+  "GBM": 0.997,
+  "RF": 1.0
+ }
+}

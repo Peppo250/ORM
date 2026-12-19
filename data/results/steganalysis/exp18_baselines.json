@@ -1,0 +1,42 @@
+{
+ "gradient256|LSB-replace|load1.0": {
+  "bits": 42608,
+  "GBM": 0.678,
+  "RF": 0.692
+ },
+ "gradient256|LSB-matching|load1.0": {
+  "bits": 42608,
+  "GBM": 0.698,
+  "RF": 0.721
+ },
+ "gradient256|LSB-replace|load0.1": {
+  "bits": 4260,
+  "GBM": 0.509,
+  "RF": 0.5
+ },
+ "gradient256|LSB-matching|load0.1": {
+  "bits": 4260,
+  "GBM": 0.512,
+  "RF": 0.509
+ },
+ "value256|LSB-replace|load1.0": {
+  "bits": 12800,
+  "GBM": 0.623,
+  "RF": 0.643
+ },
+ "value256|LSB-matching|load1.0": {
+  "bits": 12800,
+  "GBM": 0.622,
+  "RF": 0.644
+ },
+ "value256|LSB-replace|load0.1": {
+  "bits": 1280,
+  "GBM": 0.505,
+  "RF": 0.502
+ },
+ "value256|LSB-matching|load0.1": {
+  "bits": 1280,
+  "GBM": 0.502,
+  "RF": 0.505
+ }
+}

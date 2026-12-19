@@ -1,0 +1,14 @@
+{
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "cpu_count": 20,
+  "generated": "2026-12-20T00:36:38",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "nvidia_smi": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 621.47",
+  "note": "Environment of the machine that last built this package. The CNN results in the paper were run on CPU (torch 2.14.1+cpu, device field 'cpu' in each JSON); *_gpu.json files are the CUDA re-runs."
+}

@@ -1,0 +1,22 @@
+value-smooth 128 {'k_rough': [3, 2, 1], 'k_occ': [6], 'capacity_bytes': 169, 'roundtrips_ok': 4, 'roundtrips': 4, 'first_attempt_failures': 0, 'first_attempt_trials': 40}
+value-detailed 128 {'k_rough': [3, 3, 3], 'k_occ': [6], 'capacity_bytes': 583, 'roundtrips_ok': 4, 'roundtrips': 4, 'first_attempt_failures': 0, 'first_attempt_trials': 40}
+gradient-detailed 128 {'k_rough': [4, 4, 4], 'k_occ': [6], 'capacity_bytes': 1825, 'roundtrips_ok': 4, 'roundtrips': 4, 'first_attempt_failures': 0, 'first_attempt_trials': 40}
+gradient-smooth 128 {'k_rough': [4, 3, 3], 'k_occ': [6], 'capacity_bytes': 1411, 'roundtrips_ok': 4, 'roundtrips': 4, 'first_attempt_failures': 0, 'first_attempt_trials': 40}
+value-smooth 256 {'k_rough': [3, 2, 0], 'k_occ': [4, 2], 'capacity_bytes': 376, 'roundtrips_ok': 3, 'roundtrips': 3, 'first_attempt_failures': 0, 'first_attempt_trials': 20}
+gradient-smooth 256 {'k_rough': [3, 2, 0], 'k_occ': [6, 6], 'capacity_bytes': 997, 'roundtrips_ok': 3, 'roundtrips': 3, 'first_attempt_failures': 0, 'first_attempt_trials': 20}
+value-detailed 256 {'k_rough': [3, 3, 2], 'k_occ': [3, 2], 'capacity_bytes': 1825, 'roundtrips_ok': 3, 'roundtrips': 3, 'first_attempt_failures': 0, 'first_attempt_trials': 20}
+value-smooth 512 {'k_rough': [2, 1, 0], 'k_occ': [2, 2, 2], 'capacity_bytes': 997, 'roundtrips_ok': 2, 'roundtrips': 2, 'first_attempt_failures': 0, 'first_attempt_trials': 8}
+gradient-detailed 256 {'k_rough': [4, 3, 3], 'k_occ': [6, 6], 'capacity_bytes': 5551, 'roundtrips_ok': 3, 'roundtrips': 3, 'first_attempt_failures': 0, 'first_attempt_trials': 20}
+gradient-smooth 512 {'k_rough': [3, 1, 0], 'k_occ': [5, 5, 5], 'capacity_bytes': 3067, 'roundtrips_ok': 2, 'roundtrips': 2, 'first_attempt_failures': 0, 'first_attempt_trials': 8}
+value-detailed 512 {'k_rough': [3, 2, 2], 'k_occ': [3, 3, 3], 'capacity_bytes': 7207, 'roundtrips_ok': 2, 'roundtrips': 2, 'first_attempt_failures': 0, 'first_attempt_trials': 8}
+gradient-detailed 512 {'k_rough': [4, 3, 3], 'k_occ': [5, 6, 6], 'capacity_bytes': 22111, 'roundtrips_ok': 2, 'roundtrips': 2, 'first_attempt_failures': 0, 'first_attempt_trials': 8}
+stats {'basis': 'gradient-smooth', 'size': 128, 'images_per_class': 60, 'max_auc_glc': 0.588, 'p_glc': np.float64(0.4915), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'value-smooth', 'size': 128, 'images_per_class': 60, 'max_auc_glc': 0.559, 'p_glc': np.float64(0.8981), 'max_auc_lsb_control': 0.953, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'gradient-detailed', 'size': 128, 'images_per_class': 60, 'max_auc_glc': 0.591, 'p_glc': np.float64(0.4595), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'value-detailed', 'size': 128, 'images_per_class': 60, 'max_auc_glc': 0.611, 'p_glc': np.float64(0.2388), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'gradient-smooth', 'size': 256, 'images_per_class': 60, 'max_auc_glc': 0.609, 'p_glc': np.float64(0.2328), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'value-smooth', 'size': 256, 'images_per_class': 60, 'max_auc_glc': 0.592, 'p_glc': np.float64(0.4565), 'max_auc_lsb_control': 0.981, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'gradient-detailed', 'size': 256, 'images_per_class': 60, 'max_auc_glc': 0.582, 'p_glc': np.float64(0.5614), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+stats {'basis': 'value-detailed', 'size': 256, 'images_per_class': 60, 'max_auc_glc': 0.583, 'p_glc': np.float64(0.5774), 'max_auc_lsb_control': 1.0, 'p_lsb_control': np.float64(0.001)}
+done
+EXIT 0

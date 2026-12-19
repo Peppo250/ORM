@@ -1,0 +1,58 @@
+[
+ {
+  "dataset": "gradient128",
+  "kind": "LSB-replace",
+  "n_train": 840,
+  "n_test": 421,
+  "corrected_auc": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "test_acc": 0.48,
+  "best_val_auc": 1.0,
+  "seconds": 377
+ },
+ {
+  "dataset": "gradient128",
+  "kind": "GLC",
+  "n_train": 840,
+  "n_test": 421,
+  "corrected_auc": 0.505,
+  "ci95": [
+   0.501,
+   0.564
+  ],
+  "test_acc": 0.52,
+  "best_val_auc": 0.607,
+  "seconds": 384
+ },
+ {
+  "dataset": "value128",
+  "kind": "LSB-replace",
+  "n_train": 840,
+  "n_test": 421,
+  "corrected_auc": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "test_acc": 0.48,
+  "best_val_auc": 1.0,
+  "seconds": 386
+ },
+ {
+  "dataset": "value128",
+  "kind": "GLC",
+  "n_train": 840,
+  "n_test": 421,
+  "corrected_auc": 0.502,
+  "ci95": [
+   0.501,
+   0.561
+  ],
+  "test_acc": 0.48,
+  "best_val_auc": 0.6,
+  "seconds": 382
+ }
+]

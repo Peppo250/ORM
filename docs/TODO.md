@@ -20,9 +20,15 @@
 - [x] Paper draft in `paper/` (IEEE Access template, `main.tex`, `refs.bib`, `make_figures.py`); references verified via Crossref/arXiv.
 
 ## Remaining
-- [ ] CNN value512 at 1000/class: LSB control and GLC seed 42 DONE (GLC 0.536 [0.502, 0.580], 4580 s). Seed 1 was stopped by hand at ~40 min (no mid-seed checkpoint); seeds 1 and 2 still to run, ~76 min each. Relaunch with `SEED=1`/`SEED=2` using the env from `experiments/run_cnn_value512_n1000.sh` (loop over `1 2` only), then fill Table `tab:cnn`. Original note: runs on CPU via `experiments/run_cnn_value512_n1000.sh` (logs in `experiments/logs/`, results `exp17_cnn_value512n1000*.json`). GPU torch download from download.pytorch.org kept stalling, so CPU only.
+- [x] CNN value512 at 1000/class, CPU: LSB control 1.000; GLC seeds 42 / 1 / 2 = 0.536 [0.502, 0.580] / 0.541 [0.503, 0.590] / 0.505 [0.501, 0.554] (mean 0.527). Filled in Table `tab:cnn` (2026-12-19). GPU re-run of seed 42 on an RTX 4050 (torch 2.14.1+cu130): `exp17_cnn_value512n1000_gpu.json` — a cross-hardware reproduction, not used in the paper tables.
+- [x] Data availability (2026-12-19): `data/` (grouped results, logs, samples, dataset verification, environment, SHA-256 manifest), `results.txt` generated from the JSONs, availability paragraph and repository URL in `paper/main.tex`.
+- [x] Desktop app (2026-12-19): `desktop_app.py` (tkinter) replaces the Flask web UI; Windows builds on the GitHub release; tests in `tests/`.
+- [x] Paper/data sync (2026-12-20): `tools/paper_claims.py` checks every number in `paper/main.tex` against the result files (102 claims; `tests/test_paper_sync.py`); fixed p .63 -> .62 (Table glcauc), sign-bit "23-31%" -> "19-24%" (same base as the other hosts), scrypt timing tied to exp22; added exp37 (JPEG 4:2:0 vs 4:4:4) and the GPU CNN re-run.
+- [x] Generator controls (2026-12-20): metallic-layer styling (`orm_hbre/metallic.py`, carries no payload), New variation, preview views; EXPERIMENTAL presets Smooth/Detailed (`glc.PRESETS`, calibrated by exp38 with per-octave raw BER <= 0.3 %, all 12 configurations validated). Not part of the paper's claims.
+- [ ] Optional, for the paper: an equivalence test (TOST) on the GLC detection AUCs to show "within +/-0.05 of chance" rather than only "not significant"; larger-N CNN runs now that the GPU works (6 min per model).
+- [ ] Optional: steganalysis of the presets at N >= 300 with the paper's detectors before any claim about them.
 - [x] Real BC7/BC1 encoder validation (DirectXTex texconv): robust tier 30/30 under both; see docs/PAPER_EXPERIMENTS.md, Exp 35. ASTC / engine import still untested.
-- [ ] Fill the red TODO markers in `paper/main.tex` after the two items above; add co-authors, affiliation, biography, funding, code URL, AI-assistance disclosure if the publisher requires it.
+- [ ] Remaining red TODO markers in `paper/main.tex` (data markers and code URL are done): add co-authors, affiliation, biography, funding, AI-assistance disclosure if the publisher requires it.
 
 ## Paper
 - [ ] Write the paper (two-column article, pdflatex; IEEEtran not installed). Sections: intro, related work, threat model, GLC method, security theorem, experiments, limitations.

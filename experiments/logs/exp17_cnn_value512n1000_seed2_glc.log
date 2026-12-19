@@ -1,0 +1,2 @@
+{'seed': 2, 'dataset': 'value512n1000', 'kind': 'GLC', 'n_train': 1200, 'n_test': 600, 'corrected_auc': 0.505, 'ci95': [0.501, 0.554], 'test_acc': 0.477, 'best_val_auc': 0.557, 'seconds': 5266, 'device': 'cpu'}
+EXIT seed2 0

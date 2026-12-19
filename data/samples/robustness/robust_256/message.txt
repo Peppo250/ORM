@@ -1,0 +1,1 @@
+Robust-tier sample payload: survives block compression, JPEG and mild resampling.

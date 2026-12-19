@@ -1,0 +1,12 @@
+{
+ "big_gradient512": {
+  "GBM": 0.512,
+  "RF": 0.501,
+  "PNG-size-only": 1.0
+ },
+ "big_value512": {
+  "GBM": 0.539,
+  "RF": 0.527,
+  "PNG-size-only": 1.0
+ }
+}

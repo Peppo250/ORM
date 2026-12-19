@@ -1,0 +1,52 @@
+{
+ "full pipeline": {
+  "trials": 24,
+  "success": 24,
+  "payload_bytes": 1596
+ },
+ "no keyed interleave": {
+  "trials": 24,
+  "success": 22,
+  "payload_bytes": 1596
+ },
+ "RS nsym=16": {
+  "trials": 24,
+  "success": 12,
+  "payload_bytes": 1852
+ },
+ "RS nsym=32": {
+  "trials": 24,
+  "success": 22,
+  "payload_bytes": 1724
+ },
+ "RS nsym=48": {
+  "trials": 24,
+  "success": 24,
+  "payload_bytes": 1596
+ },
+ "RS nsym=64": {
+  "trials": 24,
+  "success": 24,
+  "payload_bytes": 1468
+ },
+ "bit-loading k-1": {
+  "trials": 24,
+  "success": 24,
+  "payload_bytes": 975
+ },
+ "bit-loading k+1": {
+  "trials": 24,
+  "success": 0,
+  "payload_bytes": 2010
+ },
+ "carriers": {
+  "with carriers (shipped)": {
+   "raw_ber": 0.0032,
+   "loaded_bits": 17944
+  },
+  "no carriers (all octaves k=2)": {
+   "raw_ber": 0.0003,
+   "loaded_bits": 9116
+  }
+ }
+}

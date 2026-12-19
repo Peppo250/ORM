@@ -1,0 +1,740 @@
+{
+ "gradient128": {
+  "std_bits": 18434,
+  "best": null,
+  "table": [
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 18434,
+    "ber_rough": 0.0774,
+    "ber_occ": 0.132
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 18336,
+    "ber_rough": 0.0718,
+    "ber_occ": 0.0672
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 15072,
+    "ber_rough": 0.0743,
+    "ber_occ": 0.0633
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 14974,
+    "ber_rough": 0.0743,
+    "ber_occ": 0.0867
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 17552,
+    "ber_rough": 0.0774,
+    "ber_occ": 0.1619
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 17454,
+    "ber_rough": 0.0483,
+    "ber_occ": 0.0485
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 14190,
+    "ber_rough": 0.026,
+    "ber_occ": 0.1156
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 14092,
+    "ber_rough": 0.0285,
+    "ber_occ": 0.0485
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 18192,
+    "ber_rough": 0.0679,
+    "ber_occ": 0.1381
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 18094,
+    "ber_rough": 0.0597,
+    "ber_occ": 0.0281
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 14830,
+    "ber_rough": 0.0296,
+    "ber_occ": 0.0762
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 14732,
+    "ber_rough": 0.0615,
+    "ber_occ": 0.023
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 17310,
+    "ber_rough": 0.066,
+    "ber_occ": 0.1605
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 17212,
+    "ber_rough": 0.0783,
+    "ber_occ": 0.0825
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 13948,
+    "ber_rough": 0.0574,
+    "ber_occ": 0.1517
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 13850,
+    "ber_rough": 0.0132,
+    "ber_occ": 0.0502
+   }
+  ]
+ },
+ "gradient256": {
+  "std_bits": 55596,
+  "best": null,
+  "table": [
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 55596,
+    "ber_rough": 0.0196,
+    "ber_occ": 0.2278
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 55160,
+    "ber_rough": 0.0197,
+    "ber_occ": 0.1626
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 42474,
+    "ber_rough": 0.016,
+    "ber_occ": 0.1703
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 42038,
+    "ber_rough": 0.0125,
+    "ber_occ": 0.0789
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 52234,
+    "ber_rough": 0.0211,
+    "ber_occ": 0.1476
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 51798,
+    "ber_rough": 0.011,
+    "ber_occ": 0.164
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 39112,
+    "ber_rough": 0.0104,
+    "ber_occ": 0.1718
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 38676,
+    "ber_rough": 0.0123,
+    "ber_occ": 0.1876
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 54714,
+    "ber_rough": 0.0188,
+    "ber_occ": 0.0988
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 54278,
+    "ber_rough": 0.0231,
+    "ber_occ": 0.192
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 41592,
+    "ber_rough": 0.0084,
+    "ber_occ": 0.211
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 41156,
+    "ber_rough": 0.0037,
+    "ber_occ": 0.0773
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 51352,
+    "ber_rough": 0.0131,
+    "ber_occ": 0.2001
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 50916,
+    "ber_rough": 0.0139,
+    "ber_occ": 0.1571
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 38230,
+    "ber_rough": 0.0062,
+    "ber_occ": 0.0547
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 37794,
+    "ber_rough": 0.0037,
+    "ber_occ": 0.1739
+   }
+  ]
+ },
+ "value256": {
+  "std_bits": 18461,
+  "best": {
+   "dk_rough": [
+    0,
+    1,
+    1
+   ],
+   "dk_occ": 1,
+   "bits": 10001,
+   "ber_rough": 0.0019,
+   "ber_occ": 0.0
+  },
+  "table": [
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 18461,
+    "ber_rough": 0.0159,
+    "ber_occ": 0.1101
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 18243,
+    "ber_rough": 0.0179,
+    "ber_occ": 0.0665
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 11900,
+    "ber_rough": 0.0039,
+    "ber_occ": 0.0711
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 11682,
+    "ber_rough": 0.0035,
+    "ber_occ": 0.0115
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 16780,
+    "ber_rough": 0.0142,
+    "ber_occ": 0.0107
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 16562,
+    "ber_rough": 0.0119,
+    "ber_occ": 0.0138
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 10219,
+    "ber_rough": 0.0021,
+    "ber_occ": 0.0443
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 10001,
+    "ber_rough": 0.0019,
+    "ber_occ": 0.0
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 18020,
+    "ber_rough": 0.0116,
+    "ber_occ": 0.1353
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 17802,
+    "ber_rough": 0.0124,
+    "ber_occ": 0.0
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 11459,
+    "ber_rough": 0.0011,
+    "ber_occ": 0.0252
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 11241,
+    "ber_rough": 0.0009,
+    "ber_occ": 0.0241
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 16339,
+    "ber_rough": 0.0157,
+    "ber_occ": 0.1483
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 16121,
+    "ber_rough": 0.0119,
+    "ber_occ": 0.0241
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 9778,
+    "ber_rough": 0.0026,
+    "ber_occ": 0.0313
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 9560,
+    "ber_rough": 0.0036,
+    "ber_occ": 0.0092
+   }
+  ]
+ },
+ "value128": {
+  "std_bits": 5365,
+  "best": null,
+  "table": [
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 5365,
+    "ber_rough": 0.0208,
+    "ber_occ": 0.2789
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 5316,
+    "ber_rough": 0.0141,
+    "ber_occ": 0.0454
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 3684,
+    "ber_rough": 0.0382,
+    "ber_occ": 0.1786
+   },
+   {
+    "dk_rough": [
+     0,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 3635,
+    "ber_rough": 0.0209,
+    "ber_occ": 0.1224
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 4924,
+    "ber_rough": 0.0384,
+    "ber_occ": 0.1905
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 4875,
+    "ber_rough": 0.0248,
+    "ber_occ": 0.22
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 3243,
+    "ber_rough": 0.0071,
+    "ber_occ": 0.1633
+   },
+   {
+    "dk_rough": [
+     0,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 3194,
+    "ber_rough": 0.0073,
+    "ber_occ": 0.0272
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 5244,
+    "ber_rough": 0.0096,
+    "ber_occ": 0.1905
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 5195,
+    "ber_rough": 0.0151,
+    "ber_occ": 0.0975
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 3563,
+    "ber_rough": 0.0054,
+    "ber_occ": 0.1633
+   },
+   {
+    "dk_rough": [
+     1,
+     0,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 3514,
+    "ber_rough": 0.0044,
+    "ber_occ": 0.1111
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 0,
+    "bits": 4803,
+    "ber_rough": 0.0262,
+    "ber_occ": 0.0697
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     0
+    ],
+    "dk_occ": 1,
+    "bits": 4754,
+    "ber_rough": 0.0344,
+    "ber_occ": 0.1111
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 0,
+    "bits": 3122,
+    "ber_rough": 0.0038,
+    "ber_occ": 0.1514
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 3073,
+    "ber_rough": 0.0011,
+    "ber_occ": 0.0567
+   }
+  ]
+ }
+}

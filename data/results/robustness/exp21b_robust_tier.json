@@ -1,0 +1,182 @@
+{
+ "gradient128|octs(1,)|k1": {
+  "bits": 242,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient128|octs(1,)|k2": {
+  "bits": 484,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0021,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient128|octs(1,)|k3": {
+  "bits": 726,
+  "raw_ber": {
+   "BC7": 0.0028,
+   "BC1": 0.0041,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0399,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient128|octs(1, 2)|k1": {
+  "bits": 1124,
+  "raw_ber": {
+   "BC7": 0.0142,
+   "BC1": 0.0142,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0658,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient128|octs(1, 2)|k2": {
+  "bits": 2248,
+  "raw_ber": {
+   "BC7": 0.081,
+   "BC1": 0.0743,
+   "JPEG q75": 0.0093,
+   "resize 0.5": 0.2069,
+   "gauss 2": 0.0022
+  }
+ },
+ "gradient128|octs(1, 2)|k3": {
+  "bits": 3372,
+  "raw_ber": {
+   "BC7": 0.1337,
+   "BC1": 0.1293,
+   "JPEG q75": 0.0575,
+   "resize 0.5": 0.2553,
+   "gauss 2": 0.0018
+  }
+ },
+ "gradient128|octs(1, 2, 3)|k1": {
+  "bits": 4486,
+  "raw_ber": {
+   "BC7": 0.1712,
+   "BC1": 0.1487,
+   "JPEG q75": 0.1306,
+   "resize 0.5": 0.2954,
+   "gauss 2": 0.0038
+  }
+ },
+ "gradient128|octs(1, 2, 3)|k2": {
+  "bits": 8972,
+  "raw_ber": {
+   "BC7": 0.2414,
+   "BC1": 0.2265,
+   "JPEG q75": 0.2244,
+   "resize 0.5": 0.3461,
+   "gauss 2": 0.032
+  }
+ },
+ "gradient128|octs(1, 2, 3)|k3": {
+  "bits": 13458,
+  "raw_ber": {
+   "BC7": 0.3142,
+   "BC1": 0.2889,
+   "JPEG q75": 0.2944,
+   "resize 0.5": 0.3974,
+   "gauss 2": 0.0963
+  }
+ },
+ "gradient256|octs(1,)|k1": {
+  "bits": 242,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient256|octs(1,)|k2": {
+  "bits": 484,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient256|octs(1,)|k3": {
+  "bits": 726,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient256|octs(1, 2)|k1": {
+  "bits": 1124,
+  "raw_ber": {
+   "BC7": 0.0,
+   "BC1": 0.0,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0009,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient256|octs(1, 2)|k2": {
+  "bits": 2248,
+  "raw_ber": {
+   "BC7": 0.0009,
+   "BC1": 0.0027,
+   "JPEG q75": 0.0,
+   "resize 0.5": 0.0085,
+   "gauss 2": 0.0013
+  }
+ },
+ "gradient256|octs(1, 2)|k3": {
+  "bits": 3372,
+  "raw_ber": {
+   "BC7": 0.0047,
+   "BC1": 0.0059,
+   "JPEG q75": 0.0012,
+   "resize 0.5": 0.0454,
+   "gauss 2": 0.0
+  }
+ },
+ "gradient256|octs(1, 2, 3)|k1": {
+  "bits": 4486,
+  "raw_ber": {
+   "BC7": 0.0165,
+   "BC1": 0.0156,
+   "JPEG q75": 0.0049,
+   "resize 0.5": 0.062,
+   "gauss 2": 0.0027
+  }
+ },
+ "gradient256|octs(1, 2, 3)|k2": {
+  "bits": 8972,
+  "raw_ber": {
+   "BC7": 0.0539,
+   "BC1": 0.0539,
+   "JPEG q75": 0.0383,
+   "resize 0.5": 0.1592,
+   "gauss 2": 0.0027
+  }
+ },
+ "gradient256|octs(1, 2, 3)|k3": {
+  "bits": 13458,
+  "raw_ber": {
+   "BC7": 0.1439,
+   "BC1": 0.125,
+   "JPEG q75": 0.1128,
+   "resize 0.5": 0.2496,
+   "gauss 2": 0.0269
+  }
+ }
+}

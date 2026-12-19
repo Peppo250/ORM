@@ -1,0 +1,1 @@
+{'seed': 1, 'dataset': 'gradient128', 'kind': 'GLC', 'n_train': 840, 'n_test': 421, 'corrected_auc': 0.509, 'ci95': [0.501, 0.565], 'test_acc': 0.53, 'best_val_auc': 0.669, 'seconds': 306}

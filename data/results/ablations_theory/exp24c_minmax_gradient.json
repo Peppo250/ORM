@@ -1,0 +1,298 @@
+{
+ "gradient128": {
+  "std_bits": 18434,
+  "best": {
+   "dk_rough": [
+    2,
+    2,
+    2
+   ],
+   "dk_occ": 2,
+   "bits": 9266,
+   "ber_rough": 0.004,
+   "ber_occ": 0.0011
+  },
+  "rows": [
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 13850,
+    "ber_rough": 0.023,
+    "ber_occ": 0.0816
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 13752,
+    "ber_rough": 0.0088,
+    "ber_occ": 0.0102
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     2
+    ],
+    "dk_occ": 1,
+    "bits": 9606,
+    "ber_rough": 0.0043,
+    "ber_occ": 0.0315
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     2
+    ],
+    "dk_occ": 2,
+    "bits": 9508,
+    "ber_rough": 0.002,
+    "ber_occ": 0.0068
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     2
+    ],
+    "dk_occ": 1,
+    "bits": 9364,
+    "ber_rough": 0.0044,
+    "ber_occ": 0.1207
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     2
+    ],
+    "dk_occ": 2,
+    "bits": 9266,
+    "ber_rough": 0.004,
+    "ber_occ": 0.0011
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 12968,
+    "ber_rough": 0.0133,
+    "ber_occ": 0.0561
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 12870,
+    "ber_rough": 0.0174,
+    "ber_occ": 0.0136
+   },
+   {
+    "dk_rough": [
+     2,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 13608,
+    "ber_rough": 0.0103,
+    "ber_occ": 0.0621
+   },
+   {
+    "dk_rough": [
+     2,
+     1,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 13510,
+    "ber_rough": 0.0183,
+    "ber_occ": 0.0
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 12726,
+    "ber_rough": 0.0154,
+    "ber_occ": 0.0757
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 12628,
+    "ber_rough": 0.0112,
+    "ber_occ": 0.0306
+   }
+  ]
+ },
+ "gradient256": {
+  "std_bits": 55596,
+  "best": {
+   "dk_rough": [
+    2,
+    2,
+    1
+   ],
+   "dk_occ": 2,
+   "bits": 33114,
+   "ber_rough": 0.0007,
+   "ber_occ": 0.0049
+  },
+  "rows": [
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 37794,
+    "ber_rough": 0.0027,
+    "ber_occ": 0.0979
+   },
+   {
+    "dk_rough": [
+     1,
+     1,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 37358,
+    "ber_rough": 0.0017,
+    "ber_occ": 0.1175
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     2
+    ],
+    "dk_occ": 1,
+    "bits": 21310,
+    "ber_rough": 0.0031,
+    "ber_occ": 0.156
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     2
+    ],
+    "dk_occ": 2,
+    "bits": 20874,
+    "ber_rough": 0.0048,
+    "ber_occ": 0.0353
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     2
+    ],
+    "dk_occ": 1,
+    "bits": 20428,
+    "ber_rough": 0.0004,
+    "ber_occ": 0.1518
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     2
+    ],
+    "dk_occ": 2,
+    "bits": 19992,
+    "ber_rough": 0.0006,
+    "ber_occ": 0.1104
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 34432,
+    "ber_rough": 0.0073,
+    "ber_occ": 0.1255
+   },
+   {
+    "dk_rough": [
+     1,
+     2,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 33996,
+    "ber_rough": 0.0038,
+    "ber_occ": 0.0138
+   },
+   {
+    "dk_rough": [
+     2,
+     1,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 36912,
+    "ber_rough": 0.0015,
+    "ber_occ": 0.0853
+   },
+   {
+    "dk_rough": [
+     2,
+     1,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 36476,
+    "ber_rough": 0.0022,
+    "ber_occ": 0.0072
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     1
+    ],
+    "dk_occ": 1,
+    "bits": 33550,
+    "ber_rough": 0.0017,
+    "ber_occ": 0.1227
+   },
+   {
+    "dk_rough": [
+     2,
+     2,
+     1
+    ],
+    "dk_occ": 2,
+    "bits": 33114,
+    "ber_rough": 0.0007,
+    "ber_occ": 0.0049
+   }
+  ]
+ }
+}

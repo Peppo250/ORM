@@ -1,0 +1,1787 @@
+{
+ "presets": {
+  "standard": {
+   "rough": 0.55,
+   "occ": 0.6,
+   "label": "Standard (paper)"
+  },
+  "smooth": {
+   "rough": 0.45,
+   "occ": 0.5,
+   "label": "Smooth: softer fine detail"
+  },
+  "detailed": {
+   "rough": 0.65,
+   "occ": 0.7,
+   "label": "Detailed: stronger fine detail"
+  }
+ },
+ "z": 2.0,
+ "max_first_attempt_failures": 1,
+ "calibration": [
+  {
+   "basis": "gradient-smooth",
+   "size": 128,
+   "measure": {
+    "rough": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0206,
+      0.0439,
+      0.0583
+     ],
+     "k": [
+      4,
+      3,
+      3
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1
+     ],
+     "sigma": [
+      0.0023
+     ],
+     "k": [
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       3,
+       3
+      ],
+      "ber": [
+       0.00207,
+       0.00025,
+       0.00245
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6
+      ],
+      "ber": [
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      4,
+      3,
+      3
+     ],
+     "k_occ": [
+      6
+     ],
+     "capacity_bytes": 1411,
+     "roundtrips_ok": 4,
+     "roundtrips": 4,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 40
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    4,
+    3,
+    3
+   ],
+   "k_occ": [
+    6
+   ],
+   "std_capacity_bytes": 1825,
+   "seconds": 39
+  },
+  {
+   "basis": "value-smooth",
+   "size": 128,
+   "measure": {
+    "rough": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0319,
+      0.0557,
+      0.1306
+     ],
+     "k": [
+      4,
+      3,
+      2
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1
+     ],
+     "sigma": [
+      0.001
+     ],
+     "k": [
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       3,
+       2
+      ],
+      "ber": [
+       0.00551,
+       0.00731,
+       0.00416
+      ]
+     },
+     {
+      "k": [
+       4,
+       2,
+       2
+      ],
+      "ber": [
+       0.01033,
+       0.0,
+       0.00446
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       2
+      ],
+      "ber": [
+       0.0,
+       0.00038,
+       0.00476
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       1
+      ],
+      "ber": [
+       0.0,
+       0.00113,
+       0.00139
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6
+      ],
+      "ber": [
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      2,
+      1
+     ],
+     "k_occ": [
+      6
+     ],
+     "capacity_bytes": 169,
+     "roundtrips_ok": 4,
+     "roundtrips": 4,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 40
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    2,
+    1
+   ],
+   "k_occ": [
+    6
+   ],
+   "std_capacity_bytes": 376,
+   "seconds": 18
+  },
+  {
+   "basis": "gradient-detailed",
+   "size": 128,
+   "measure": {
+    "rough": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0255,
+      0.0229,
+      0.022
+     ],
+     "k": [
+      4,
+      4,
+      4
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1
+     ],
+     "sigma": [
+      0.002
+     ],
+     "k": [
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       4,
+       4
+      ],
+      "ber": [
+       0.00241,
+       0.00038,
+       0.0004
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6
+      ],
+      "ber": [
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      4,
+      4,
+      4
+     ],
+     "k_occ": [
+      6
+     ],
+     "capacity_bytes": 1825,
+     "roundtrips_ok": 4,
+     "roundtrips": 4,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 40
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    4,
+    4,
+    4
+   ],
+   "k_occ": [
+    6
+   ],
+   "std_capacity_bytes": 1825,
+   "seconds": 39
+  },
+  {
+   "basis": "value-detailed",
+   "size": 128,
+   "measure": {
+    "rough": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0346,
+      0.0384,
+      0.0572
+     ],
+     "k": [
+      4,
+      4,
+      3
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1
+     ],
+     "sigma": [
+      0.0011
+     ],
+     "k": [
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       4,
+       3
+      ],
+      "ber": [
+       0.00413,
+       0.00737,
+       0.00364
+      ]
+     },
+     {
+      "k": [
+       4,
+       3,
+       3
+      ],
+      "ber": [
+       0.03444,
+       0.00353,
+       0.00694
+      ]
+     },
+     {
+      "k": [
+       3,
+       3,
+       3
+      ],
+      "ber": [
+       0.0,
+       0.0005,
+       0.00225
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6
+      ],
+      "ber": [
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      3,
+      3
+     ],
+     "k_occ": [
+      6
+     ],
+     "capacity_bytes": 583,
+     "roundtrips_ok": 4,
+     "roundtrips": 4,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 40
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    3,
+    3
+   ],
+   "k_occ": [
+    6
+   ],
+   "std_capacity_bytes": 376,
+   "seconds": 19
+  },
+  {
+   "basis": "gradient-smooth",
+   "size": 256,
+   "measure": {
+    "rough": {
+     "octaves": [
+      2,
+      3,
+      4
+     ],
+     "sigma": [
+      0.0458,
+      0.0797,
+      0.1204
+     ],
+     "k": [
+      3,
+      2,
+      2
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2
+     ],
+     "sigma": [
+      0.0029,
+      0.0048
+     ],
+     "k": [
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       3,
+       2,
+       2
+      ],
+      "ber": [
+       0.00025,
+       0.00109,
+       0.00519
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       1
+      ],
+      "ber": [
+       0.00025,
+       0.00124,
+       0.00318
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       0
+      ],
+      "ber": [
+       0.00013,
+       0.00079,
+       0.0
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6
+      ],
+      "ber": [
+       0.0,
+       0.00016
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      2,
+      0
+     ],
+     "k_occ": [
+      6,
+      6
+     ],
+     "capacity_bytes": 997,
+     "roundtrips_ok": 3,
+     "roundtrips": 3,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 20
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    2,
+    0
+   ],
+   "k_occ": [
+    6,
+    6
+   ],
+   "std_capacity_bytes": 5551,
+   "seconds": 63
+  },
+  {
+   "basis": "value-smooth",
+   "size": 256,
+   "measure": {
+    "rough": {
+     "octaves": [
+      2,
+      3,
+      4
+     ],
+     "sigma": [
+      0.0637,
+      0.1344,
+      0.2094
+     ],
+     "k": [
+      3,
+      2,
+      1
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2
+     ],
+     "sigma": [
+      0.0044,
+      0.0081
+     ],
+     "k": [
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       3,
+       2,
+       1
+      ],
+      "ber": [
+       0.00328,
+       0.00456,
+       0.00483
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       0
+      ],
+      "ber": [
+       0.0005,
+       0.00129,
+       0.0
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6
+      ],
+      "ber": [
+       0.03741,
+       0.10158
+      ]
+     },
+     {
+      "k": [
+       6,
+       5
+      ],
+      "ber": [
+       0.05329,
+       0.0568
+      ]
+     },
+     {
+      "k": [
+       6,
+       4
+      ],
+      "ber": [
+       0.10771,
+       0.0646
+      ]
+     },
+     {
+      "k": [
+       5,
+       4
+      ],
+      "ber": [
+       0.04354,
+       0.05424
+      ]
+     },
+     {
+      "k": [
+       5,
+       3
+      ],
+      "ber": [
+       0.05714,
+       0.05457
+      ]
+     },
+     {
+      "k": [
+       4,
+       3
+      ],
+      "ber": [
+       0.04762,
+       0.05523
+      ]
+     },
+     {
+      "k": [
+       4,
+       2
+      ],
+      "ber": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      2,
+      0
+     ],
+     "k_occ": [
+      4,
+      2
+     ],
+     "capacity_bytes": 376,
+     "roundtrips_ok": 3,
+     "roundtrips": 3,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 20
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    2,
+    0
+   ],
+   "k_occ": [
+    4,
+    2
+   ],
+   "std_capacity_bytes": 1825,
+   "seconds": 33
+  },
+  {
+   "basis": "gradient-detailed",
+   "size": 256,
+   "measure": {
+    "rough": {
+     "octaves": [
+      2,
+      3,
+      4
+     ],
+     "sigma": [
+      0.0329,
+      0.0338,
+      0.0331
+     ],
+     "k": [
+      4,
+      4,
+      4
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2
+     ],
+     "sigma": [
+      0.003,
+      0.0031
+     ],
+     "k": [
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       4,
+       4
+      ],
+      "ber": [
+       0.00104,
+       0.0033,
+       0.00387
+      ]
+     },
+     {
+      "k": [
+       4,
+       4,
+       3
+      ],
+      "ber": [
+       0.00104,
+       0.00389,
+       0.00132
+      ]
+     },
+     {
+      "k": [
+       4,
+       3,
+       3
+      ],
+      "ber": [
+       0.00265,
+       0.00043,
+       0.00127
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6
+      ],
+      "ber": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      4,
+      3,
+      3
+     ],
+     "k_occ": [
+      6,
+      6
+     ],
+     "capacity_bytes": 5551,
+     "roundtrips_ok": 3,
+     "roundtrips": 3,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 20
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    4,
+    3,
+    3
+   ],
+   "k_occ": [
+    6,
+    6
+   ],
+   "std_capacity_bytes": 5551,
+   "seconds": 168
+  },
+  {
+   "basis": "value-detailed",
+   "size": 256,
+   "measure": {
+    "rough": {
+     "octaves": [
+      2,
+      3,
+      4
+     ],
+     "sigma": [
+      0.0448,
+      0.0511,
+      0.0778
+     ],
+     "k": [
+      3,
+      3,
+      3
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2
+     ],
+     "sigma": [
+      0.0035,
+      0.0044
+     ],
+     "k": [
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       3,
+       3,
+       3
+      ],
+      "ber": [
+       0.0,
+       0.00112,
+       0.00857
+      ]
+     },
+     {
+      "k": [
+       3,
+       3,
+       2
+      ],
+      "ber": [
+       0.00176,
+       0.00212,
+       0.00282
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6
+      ],
+      "ber": [
+       0.06009,
+       0.11933
+      ]
+     },
+     {
+      "k": [
+       6,
+       5
+      ],
+      "ber": [
+       0.08617,
+       0.05759
+      ]
+     },
+     {
+      "k": [
+       5,
+       5
+      ],
+      "ber": [
+       0.00136,
+       0.03156
+      ]
+     },
+     {
+      "k": [
+       5,
+       4
+      ],
+      "ber": [
+       0.06259,
+       0.05079
+      ]
+     },
+     {
+      "k": [
+       4,
+       4
+      ],
+      "ber": [
+       0.04592,
+       0.06558
+      ]
+     },
+     {
+      "k": [
+       4,
+       3
+      ],
+      "ber": [
+       0.06293,
+       0.05325
+      ]
+     },
+     {
+      "k": [
+       3,
+       3
+      ],
+      "ber": [
+       0.0,
+       0.04536
+      ]
+     },
+     {
+      "k": [
+       3,
+       2
+      ],
+      "ber": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      3,
+      2
+     ],
+     "k_occ": [
+      3,
+      2
+     ],
+     "capacity_bytes": 1825,
+     "roundtrips_ok": 3,
+     "roundtrips": 3,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 20
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    3,
+    2
+   ],
+   "k_occ": [
+    3,
+    2
+   ],
+   "std_capacity_bytes": 1825,
+   "seconds": 45
+  },
+  {
+   "basis": "gradient-smooth",
+   "size": 512,
+   "measure": {
+    "rough": {
+     "octaves": [
+      3,
+      4,
+      5
+     ],
+     "sigma": [
+      0.0728,
+      0.1492,
+      0.2475
+     ],
+     "k": [
+      3,
+      2,
+      1
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0076,
+      0.0083,
+      0.0093
+     ],
+     "k": [
+      6,
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       3,
+       2,
+       1
+      ],
+      "ber": [
+       0.00372,
+       0.00756,
+       0.00421
+      ]
+     },
+     {
+      "k": [
+       3,
+       1,
+       1
+      ],
+      "ber": [
+       0.00302,
+       0.00053,
+       0.00408
+      ]
+     },
+     {
+      "k": [
+       3,
+       1,
+       0
+      ],
+      "ber": [
+       0.0,
+       0.00038,
+       0.0
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6,
+       6
+      ],
+      "ber": [
+       0.00595,
+       0.00419,
+       0.00607
+      ]
+     },
+     {
+      "k": [
+       6,
+       6,
+       5
+      ],
+      "ber": [
+       0.0119,
+       0.0037,
+       0.00016
+      ]
+     },
+     {
+      "k": [
+       5,
+       6,
+       5
+      ],
+      "ber": [
+       0.0,
+       0.00789,
+       0.00016
+      ]
+     },
+     {
+      "k": [
+       5,
+       5,
+       5
+      ],
+      "ber": [
+       0.00204,
+       0.00059,
+       0.00032
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      1,
+      0
+     ],
+     "k_occ": [
+      5,
+      5,
+      5
+     ],
+     "capacity_bytes": 3067,
+     "roundtrips_ok": 2,
+     "roundtrips": 2,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 8
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    1,
+    0
+   ],
+   "k_occ": [
+    5,
+    5,
+    5
+   ],
+   "std_capacity_bytes": 15073,
+   "seconds": 175
+  },
+  {
+   "basis": "value-smooth",
+   "size": 512,
+   "measure": {
+    "rough": {
+     "octaves": [
+      3,
+      4,
+      5
+     ],
+     "sigma": [
+      0.1291,
+      0.2201,
+      0.3377
+     ],
+     "k": [
+      2,
+      1,
+      0
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0084,
+      0.0109,
+      0.0235
+     ],
+     "k": [
+      6,
+      5,
+      4
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       2,
+       1,
+       0
+      ],
+      "ber": [
+       0.00059,
+       0.0013,
+       0.0
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       5,
+       4
+      ],
+      "ber": [
+       0.14796,
+       0.1574,
+       0.0118
+      ]
+     },
+     {
+      "k": [
+       6,
+       4,
+       4
+      ],
+      "ber": [
+       0.17857,
+       0.13831,
+       0.0142
+      ]
+     },
+     {
+      "k": [
+       5,
+       4,
+       4
+      ],
+      "ber": [
+       0.1,
+       0.12426,
+       0.019
+      ]
+     },
+     {
+      "k": [
+       5,
+       3,
+       4
+      ],
+      "ber": [
+       0.21633,
+       0.19132,
+       0.0168
+      ]
+     },
+     {
+      "k": [
+       4,
+       3,
+       4
+      ],
+      "ber": [
+       0.00255,
+       0.00099,
+       0.0148
+      ]
+     },
+     {
+      "k": [
+       4,
+       3,
+       3
+      ],
+      "ber": [
+       0.05867,
+       0.11736,
+       0.00027
+      ]
+     },
+     {
+      "k": [
+       4,
+       2,
+       3
+      ],
+      "ber": [
+       0.15816,
+       0.01183,
+       0.00187
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       3
+      ],
+      "ber": [
+       0.0,
+       0.00296,
+       0.0032
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       2
+      ],
+      "ber": [
+       0.10204,
+       0.07101,
+       0.0024
+      ]
+     },
+     {
+      "k": [
+       2,
+       2,
+       2
+      ],
+      "ber": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      2,
+      1,
+      0
+     ],
+     "k_occ": [
+      2,
+      2,
+      2
+     ],
+     "capacity_bytes": 997,
+     "roundtrips_ok": 2,
+     "roundtrips": 2,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 8
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    2,
+    1,
+    0
+   ],
+   "k_occ": [
+    2,
+    2,
+    2
+   ],
+   "std_capacity_bytes": 4516,
+   "seconds": 51
+  },
+  {
+   "basis": "gradient-detailed",
+   "size": 512,
+   "measure": {
+    "rough": {
+     "octaves": [
+      3,
+      4,
+      5
+     ],
+     "sigma": [
+      0.0314,
+      0.0464,
+      0.0495
+     ],
+     "k": [
+      4,
+      3,
+      3
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0081,
+      0.0074,
+      0.0043
+     ],
+     "k": [
+      6,
+      6,
+      6
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       4,
+       3,
+       3
+      ],
+      "ber": [
+       0.00275,
+       0.00056,
+       0.00093
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6,
+       6
+      ],
+      "ber": [
+       0.02211,
+       0.00099,
+       0.0
+      ]
+     },
+     {
+      "k": [
+       5,
+       6,
+       6
+      ],
+      "ber": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      4,
+      3,
+      3
+     ],
+     "k_occ": [
+      5,
+      6,
+      6
+     ],
+     "capacity_bytes": 22111,
+     "roundtrips_ok": 2,
+     "roundtrips": 2,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 8
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    4,
+    3,
+    3
+   ],
+   "k_occ": [
+    5,
+    6,
+    6
+   ],
+   "std_capacity_bytes": 15073,
+   "seconds": 250
+  },
+  {
+   "basis": "value-detailed",
+   "size": 512,
+   "measure": {
+    "rough": {
+     "octaves": [
+      3,
+      4,
+      5
+     ],
+     "sigma": [
+      0.0623,
+      0.0739,
+      0.1178
+     ],
+     "k": [
+      3,
+      3,
+      2
+     ]
+    },
+    "occ": {
+     "octaves": [
+      1,
+      2,
+      3
+     ],
+     "sigma": [
+      0.0089,
+      0.006,
+      0.0163
+     ],
+     "k": [
+      6,
+      6,
+      5
+     ]
+    }
+   },
+   "tuning": {
+    "rough": [
+     {
+      "k": [
+       3,
+       3,
+       2
+      ],
+      "ber": [
+       0.00139,
+       0.00424,
+       0.00129
+      ]
+     },
+     {
+      "k": [
+       3,
+       2,
+       2
+      ],
+      "ber": [
+       0.00188,
+       0.00038,
+       0.00117
+      ]
+     }
+    ],
+    "occ": [
+     {
+      "k": [
+       6,
+       6,
+       5
+      ],
+      "ber": [
+       0.20238,
+       0.16371,
+       0.13952
+      ]
+     },
+     {
+      "k": [
+       5,
+       6,
+       5
+      ],
+      "ber": [
+       0.06531,
+       0.09221,
+       0.0392
+      ]
+     },
+     {
+      "k": [
+       5,
+       5,
+       5
+      ],
+      "ber": [
+       0.07959,
+       0.08462,
+       0.04544
+      ]
+     },
+     {
+      "k": [
+       5,
+       4,
+       5
+      ],
+      "ber": [
+       0.24082,
+       0.19527,
+       0.11808
+      ]
+     },
+     {
+      "k": [
+       4,
+       4,
+       5
+      ],
+      "ber": [
+       0.00255,
+       0.04068,
+       0.07344
+      ]
+     },
+     {
+      "k": [
+       4,
+       4,
+       4
+      ],
+      "ber": [
+       0.06888,
+       0.05695,
+       0.0034
+      ]
+     },
+     {
+      "k": [
+       3,
+       4,
+       4
+      ],
+      "ber": [
+       0.0,
+       0.09763,
+       0.009
+      ]
+     },
+     {
+      "k": [
+       3,
+       3,
+       4
+      ],
+      "ber": [
+       0.0,
+       0.0,
+       0.0698
+      ]
+     },
+     {
+      "k": [
+       3,
+       3,
+       3
+      ],
+      "ber": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "history": [
+    {
+     "k_rough": [
+      3,
+      2,
+      2
+     ],
+     "k_occ": [
+      3,
+      3,
+      3
+     ],
+     "capacity_bytes": 7207,
+     "roundtrips_ok": 2,
+     "roundtrips": 2,
+     "first_attempt_failures": 0,
+     "first_attempt_trials": 8
+    }
+   ],
+   "accepted": true,
+   "k_rough": [
+    3,
+    2,
+    2
+   ],
+   "k_occ": [
+    3,
+    3,
+    3
+   ],
+   "std_capacity_bytes": 4516,
+   "seconds": 96
+  }
+ ],
+ "statistics": [
+  {
+   "basis": "gradient-smooth",
+   "size": 128,
+   "images_per_class": 60,
+   "max_auc_glc": 0.588,
+   "p_glc": 0.4915,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "value-smooth",
+   "size": 128,
+   "images_per_class": 60,
+   "max_auc_glc": 0.559,
+   "p_glc": 0.8981,
+   "max_auc_lsb_control": 0.953,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "gradient-detailed",
+   "size": 128,
+   "images_per_class": 60,
+   "max_auc_glc": 0.591,
+   "p_glc": 0.4595,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "value-detailed",
+   "size": 128,
+   "images_per_class": 60,
+   "max_auc_glc": 0.611,
+   "p_glc": 0.2388,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "gradient-smooth",
+   "size": 256,
+   "images_per_class": 60,
+   "max_auc_glc": 0.609,
+   "p_glc": 0.2328,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "value-smooth",
+   "size": 256,
+   "images_per_class": 60,
+   "max_auc_glc": 0.592,
+   "p_glc": 0.4565,
+   "max_auc_lsb_control": 0.981,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "gradient-detailed",
+   "size": 256,
+   "images_per_class": 60,
+   "max_auc_glc": 0.582,
+   "p_glc": 0.5614,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  },
+  {
+   "basis": "value-detailed",
+   "size": 256,
+   "images_per_class": 60,
+   "max_auc_glc": 0.583,
+   "p_glc": 0.5774,
+   "max_auc_lsb_control": 1.0,
+   "p_lsb_control": 0.001
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+Unit test report — 2026-12-20 00:31  (Python 3.14.5 Windows-11-10.0.26300-SP0)
+Command: python -m unittest tests.test_desktop_app tests.test_app_tests tests.test_paper_sync tests.test_generator_controls -v
+
+test_decode_any_matches_decode_payload (tests.test_desktop_app.Compatibility.test_decode_any_matches_decode_payload) ... ok
+test_decode_multi_default_unchanged (tests.test_desktop_app.Compatibility.test_decode_multi_default_unchanged) ... ok
+test_gui_builds (tests.test_desktop_app.Helpers.test_gui_builds) ... ok
+test_output_paths (tests.test_desktop_app.Helpers.test_output_paths) ... ok
+test_empty_inputs (tests.test_desktop_app.Rejections.test_empty_inputs) ... ok
+test_missing_part_reports_clearly (tests.test_desktop_app.Rejections.test_missing_part_reports_clearly) ... ok
+test_tampered_image (tests.test_desktop_app.Rejections.test_tampered_image) ... ok
+test_wrong_key (tests.test_desktop_app.Rejections.test_wrong_key) ... ok
+test_cover_size_scales_with_payload (tests.test_desktop_app.RoundTrip.test_cover_size_scales_with_payload) ... ok
+test_file_name_restored_binary (tests.test_desktop_app.RoundTrip.test_file_name_restored_binary) ... ok
+test_multi_cover (tests.test_desktop_app.RoundTrip.test_multi_cover) ... ok
+test_robust_tier (tests.test_desktop_app.RoundTrip.test_robust_tier) ... ok
+test_text_gradient (tests.test_desktop_app.RoundTrip.test_text_gradient) ... ok
+test_value_basis_detected (tests.test_desktop_app.RoundTrip.test_value_basis_detected) ... ok
+test_atomic_write (tests.test_desktop_app.Security.test_atomic_write) ... ok
+test_cli_does_not_escape_cwd (tests.test_desktop_app.Security.test_cli_does_not_escape_cwd) ... ok
+test_key_strength (tests.test_desktop_app.Security.test_key_strength) ... ok
+test_oversized_image_rejected_before_decode (tests.test_desktop_app.Security.test_oversized_image_rejected_before_decode) ... ok
+test_payload_limits (tests.test_desktop_app.Security.test_payload_limits) ... ok
+test_reveal_strips_hostile_stored_name (tests.test_desktop_app.Security.test_reveal_strips_hostile_stored_name) ... ok
+test_safe_filename (tests.test_desktop_app.Security.test_safe_filename) ... ok
+test_cancel (tests.test_app_tests.SuiteLogic.test_cancel) ... ok
+test_custom_settings_are_used (tests.test_app_tests.SuiteLogic.test_custom_settings_are_used) ... ok
+test_every_test_passes_quick (tests.test_app_tests.SuiteLogic.test_every_test_passes_quick) ... ok
+test_impossible_combination_skipped (tests.test_app_tests.SuiteLogic.test_impossible_combination_skipped) ... ok
+test_invalid_settings_reported (tests.test_app_tests.SuiteLogic.test_invalid_settings_reported) ... ok
+test_registry (tests.test_app_tests.SuiteLogic.test_registry) ... ok
+test_reports (tests.test_app_tests.SuiteLogic.test_reports) ... ok
+test_standard_tier_attacks_never_wrong (tests.test_app_tests.SuiteLogic.test_standard_tier_attacks_never_wrong) ... ok
+test_window (tests.test_app_tests.SuiteWindow.test_window) ... invalid command name "2545305663104_poll"
+"2545305663104_poll"
+ok
+test_all_claims_match (tests.test_paper_sync.PaperSync.test_all_claims_match) ... C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:365: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\paper\\main.tex' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient128_seed2.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient128_value128.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient256.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient256_robust_seed42.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient256_seed1.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_gradient256_seed2.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value128_seed1.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value128_seed2.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value512.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value512n1000_gpu.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value512n1000_seed1.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value512n1000_seed2.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_value512n1000_seed42.json' mode='r' encoding='cp1252'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:60: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\results_glc\\exp17_cnn_seed1_gradient128_log.txt' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:60: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\experiments\\logs\\exp17_cnn_value512n1000_seed42_lsb_control.log' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:374: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\docs/PROGRESS.md' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Porchezhian\Documents\Github Local\orm_hbre_export\tools\paper_claims.py:374: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Porchezhian\\Documents\\Github Local\\orm_hbre_export\\docs/PAPER_EXPERIMENTS.md' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_registry_is_substantial (tests.test_paper_sync.PaperSync.test_registry_is_substantial) ... ok
+test_generate_variation_save (tests.test_generator_controls.HideFlow.test_generate_variation_save) ... invalid command name "2545491055808_poll"
+"2545491055808_poll"
+ok
+test_default_matches_library (tests.test_generator_controls.Metallic.test_default_matches_library) ... ok
+test_fixed_seed_is_deterministic_random_seed_is_not (tests.test_generator_controls.Metallic.test_fixed_seed_is_deterministic_random_seed_is_not) ... ok
+test_restyle_keeps_message_and_rg (tests.test_generator_controls.Metallic.test_restyle_keeps_message_and_rg) ... ok
+test_validation (tests.test_generator_controls.Metallic.test_validation) ... ok
+test_preset_changes_the_texture (tests.test_generator_controls.Presets.test_preset_changes_the_texture) ... ok
+test_preset_is_bound_to_its_generator (tests.test_generator_controls.Presets.test_preset_is_bound_to_its_generator) ... ok
+test_preset_roundtrip_autodetected (tests.test_generator_controls.Presets.test_preset_roundtrip_autodetected) ... ok
+test_robust_and_minmax_only_standard (tests.test_generator_controls.Presets.test_robust_and_minmax_only_standard) ... ok
+test_split_join (tests.test_generator_controls.Presets.test_split_join) ... ok
+test_standard_unchanged (tests.test_generator_controls.Presets.test_standard_unchanged) ... ok
+test_uncalibrated_preset_rejected (tests.test_generator_controls.Presets.test_uncalibrated_preset_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 179.318s
+
+OK

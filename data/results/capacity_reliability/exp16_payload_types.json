@@ -1,0 +1,63 @@
+{
+ "text 5.4 kB (compressible)": {
+  "bytes": 7304,
+  "cover": 128,
+  "png_bytes": 24074,
+  "ok": true,
+  "enc_s": 0.9,
+  "dec_s": 0.6
+ },
+ "PNG image 64x64": {
+  "bytes": 8107,
+  "cover": 512,
+  "png_bytes": 252385,
+  "ok": true,
+  "enc_s": 34.9,
+  "dec_s": 23.4
+ },
+ "audio WAV 0.5 s 8 kHz 16-bit": {
+  "bytes": 8044,
+  "cover": 512,
+  "png_bytes": 253058,
+  "ok": true,
+  "enc_s": 23.4,
+  "dec_s": 24.5
+ },
+ "random binary 1 kB": {
+  "bytes": 1000,
+  "cover": 128,
+  "png_bytes": 24167,
+  "ok": true,
+  "enc_s": 0.7,
+  "dec_s": 0.8
+ },
+ "20-byte note": {
+  "bytes": 22,
+  "cover": 128,
+  "png_bytes": 24153,
+  "ok": true,
+  "enc_s": 0.8,
+  "dec_s": 0.6
+ },
+ "random binary 12 kB": {
+  "bytes": 12000,
+  "cover": 512,
+  "png_bytes": 252932,
+  "ok": true,
+  "enc_s": 23.0,
+  "dec_s": 23.3
+ },
+ "multi 45 kB": {
+  "bytes": 45000,
+  "covers": 4,
+  "sizes": [
+   512,
+   512,
+   512,
+   128
+  ],
+  "ok": true,
+  "enc_s": 95,
+  "dec_s": 108
+ }
+}

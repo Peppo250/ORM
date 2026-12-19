@@ -1,0 +1,71 @@
+{
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "reps": 3,
+  "cases": {
+    "gradient_128_correct_key": {
+      "old_4_attempts": {
+        "seconds": [
+          0.691,
+          0.683,
+          0.712
+        ],
+        "median_s": 0.691,
+        "decoded": true
+      },
+      "new_decode_any": {
+        "seconds": [
+          0.694,
+          0.689,
+          0.693
+        ],
+        "median_s": 0.693,
+        "decoded": true
+      },
+      "speedup_x": 1.0
+    },
+    "value_128_correct_key": {
+      "old_4_attempts": {
+        "seconds": [
+          0.865,
+          0.836,
+          0.831
+        ],
+        "median_s": 0.836,
+        "decoded": true
+      },
+      "new_decode_any": {
+        "seconds": [
+          0.718,
+          0.683,
+          0.736
+        ],
+        "median_s": 0.718,
+        "decoded": true
+      },
+      "speedup_x": 1.16
+    },
+    "gradient_128_wrong_key": {
+      "old_4_attempts": {
+        "seconds": [
+          21.343,
+          40.104,
+          31.162
+        ],
+        "median_s": 31.162,
+        "decoded": false
+      },
+      "new_decode_any": {
+        "seconds": [
+          20.618,
+          20.345,
+          20.179
+        ],
+        "median_s": 20.345,
+        "decoded": false
+      },
+      "speedup_x": 1.53
+    }
+  }
+}

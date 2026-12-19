@@ -1,0 +1,92 @@
+{
+ "gradient128|GLC calibrated (shipped)|lossless": {
+  "loaded_bits": 18434,
+  "raw_ber": 0.003,
+  "bsc_capacity_bits": 17895
+ },
+ "gradient128|GLC calibrated (shipped)|BC7 (sim)": {
+  "loaded_bits": 18434,
+  "raw_ber": 0.3463,
+  "bsc_capacity_bits": 1276
+ },
+ "gradient128|sign-bit, payload octaves only (carriers kept)|lossless": {
+  "loaded_bits": 4584,
+  "raw_ber": 0.0,
+  "bsc_capacity_bits": 4584
+ },
+ "gradient128|sign-bit, payload octaves only (carriers kept)|BC7 (sim)": {
+  "loaded_bits": 4584,
+  "raw_ber": 0.1596,
+  "bsc_capacity_bits": 1680
+ },
+ "gradient128|sign-bit, all nodes (no carriers)|lossless": {
+  "loaded_bits": 4688,
+  "raw_ber": 0.0,
+  "bsc_capacity_bits": 4688
+ },
+ "gradient128|sign-bit, all nodes (no carriers)|BC7 (sim)": {
+  "loaded_bits": 4688,
+  "raw_ber": 0.1517,
+  "bsc_capacity_bits": 1810
+ },
+ "gradient256|GLC calibrated (shipped)|lossless": {
+  "loaded_bits": 55596,
+  "raw_ber": 0.002,
+  "bsc_capacity_bits": 54427
+ },
+ "gradient256|GLC calibrated (shipped)|BC7 (sim)": {
+  "loaded_bits": 55596,
+  "raw_ber": 0.286,
+  "bsc_capacity_bits": 7591
+ },
+ "gradient256|sign-bit, payload octaves only (carriers kept)|lossless": {
+  "loaded_bits": 17802,
+  "raw_ber": 0.0007,
+  "bsc_capacity_bits": 17653
+ },
+ "gradient256|sign-bit, payload octaves only (carriers kept)|BC7 (sim)": {
+  "loaded_bits": 17802,
+  "raw_ber": 0.1405,
+  "bsc_capacity_bits": 7378
+ },
+ "gradient256|sign-bit, all nodes (no carriers)|lossless": {
+  "loaded_bits": 18148,
+  "raw_ber": 0.0002,
+  "bsc_capacity_bits": 18100
+ },
+ "gradient256|sign-bit, all nodes (no carriers)|BC7 (sim)": {
+  "loaded_bits": 18148,
+  "raw_ber": 0.1349,
+  "bsc_capacity_bits": 7788
+ },
+ "value256|GLC calibrated (shipped)|lossless": {
+  "loaded_bits": 18461,
+  "raw_ber": 0.0019,
+  "bsc_capacity_bits": 18094
+ },
+ "value256|GLC calibrated (shipped)|BC7 (sim)": {
+  "loaded_bits": 18461,
+  "raw_ber": 0.2009,
+  "bsc_capacity_bits": 5102
+ },
+ "value256|sign-bit, payload octaves only (carriers kept)|lossless": {
+  "loaded_bits": 8901,
+  "raw_ber": 0.0012,
+  "bsc_capacity_bits": 8781
+ },
+ "value256|sign-bit, payload octaves only (carriers kept)|BC7 (sim)": {
+  "loaded_bits": 8901,
+  "raw_ber": 0.1223,
+  "bsc_capacity_bits": 4131
+ },
+ "value256|sign-bit, all nodes (no carriers)|lossless": {
+  "loaded_bits": 9074,
+  "raw_ber": 0.0003,
+  "bsc_capacity_bits": 9038
+ },
+ "value256|sign-bit, all nodes (no carriers)|BC7 (sim)": {
+  "loaded_bits": 9074,
+  "raw_ber": 0.1347,
+  "bsc_capacity_bits": 3901
+ }
+}

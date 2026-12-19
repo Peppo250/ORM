@@ -1,0 +1,1 @@
+Procedural ORM textures pack ambient occlusion, roughness and metallic maps into the R, G and B chan

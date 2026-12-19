@@ -1,5 +1,8 @@
 # CA-HBRE — Progress, Results and Open Items
 
+> Note (2026-12-19): the Flask server and browser GUI mentioned below (`server.py`, `gui.html`, `glc.html`, `run.sh`)
+> were removed and replaced by the desktop app `desktop_app.py`. This file is kept as a dated history.
+
 Snapshot date: 2026-10-10. Work done across the build sessions; this export was rebuilt from the
 session transcript after the working container was reset (files were re-materialised verbatim from
 the recorded writes/edits, then smoke-tested).

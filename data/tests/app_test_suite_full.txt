@@ -1,0 +1,114 @@
+== Round-trip (hide → reveal)
+  trial 1: OK  (1825 B, encode 0.8 s, decode 0.7 s)
+  trial 2: OK  (1825 B, encode 0.7 s, decode 0.7 s)
+  trial 3: OK  (1825 B, encode 0.7 s, decode 0.7 s)
+   -> PASS: 3/3 identical, 1825 B each, encode 0.73 s / decode 0.7 s
+== Capacity table
+  std    gradient            128 px     1825 B  0.891 bit/px
+  std    gradient            256 px     5551 B  0.678 bit/px
+  std    gradient            512 px    15073 B  0.460 bit/px
+  std    value               128 px      376 B  0.184 bit/px
+  std    value               256 px     1825 B  0.223 bit/px
+  std    value               512 px     4516 B  0.138 bit/px
+  std    value              1024 px    14245 B  0.109 bit/px
+  std    gradient-smooth     128 px     1411 B  0.689 bit/px
+  std    gradient-smooth     256 px      997 B  0.122 bit/px
+  std    gradient-smooth     512 px     3067 B  0.094 bit/px
+  std    value-smooth        128 px      169 B  0.083 bit/px
+  std    value-smooth        256 px      376 B  0.046 bit/px
+  std    value-smooth        512 px      997 B  0.030 bit/px
+  std    gradient-detailed   128 px     1825 B  0.891 bit/px
+  std    gradient-detailed   256 px     5551 B  0.678 bit/px
+  std    gradient-detailed   512 px    22111 B  0.675 bit/px
+  std    value-detailed      128 px      583 B  0.285 bit/px
+  std    value-detailed      256 px     1825 B  0.223 bit/px
+  std    value-detailed      512 px     7207 B  0.220 bit/px
+  robust gradient            256 px      153 B  0.019 bit/px
+  robust gradient            512 px      726 B  0.022 bit/px
+   -> PASS: 21 configurations, standard capacity grows with size: True; presets not monotonic at: gradient-smooth 256 px
+== Cover size follows payload
+      100 B -> 128 px (smallest fitting 128)  OK
+     3000 B -> 256 px (smallest fitting 256)  OK
+     9000 B -> 512 px (smallest fitting 512)  OK
+   -> PASS: 3/3 payload sizes correct
+== Payload types
+  short text                5 B  OK
+  unicode text             46 B  OK
+  random binary          1000 B  OK
+  compressible text      8800 B  OK
+  named file              300 B  OK
+  split over textures    3000 B over 2 textures  OK
+   -> PASS: 6/6 payload types round-trip
+== Wrong-key rejection
+  right key still works: True; mean rejection time 0.5 s
+   -> PASS: 0/10 wrong keys accepted; right key OK: True; 0.5 s per rejection
+== Tamper detection
+  trial 1: REJECT
+  trial 2: REJECT
+  trial 3: REJECT
+   -> PASS: OK 0 / REJECT 3 / WRONG 0
+== Robustness to attacks
+  trial 1  BC7 (simulated)        OK
+  trial 1  BC1 (simulated)        OK
+  trial 1  JPEG                   OK
+  trial 1  Gaussian noise         OK
+  trial 1  resize 0.5x and back   OK
+  trial 1  rotate 90              OK
+  trial 1  transpose              OK
+  trial 1  mip downsize 0.5x      OK
+  trial 2  BC7 (simulated)        OK
+  trial 2  BC1 (simulated)        OK
+  trial 2  JPEG                   OK
+  trial 2  Gaussian noise         OK
+  trial 2  resize 0.5x and back   OK
+  trial 2  rotate 90              OK
+  trial 2  transpose              OK
+  trial 2  mip downsize 0.5x      OK
+   -> PASS: 16/16 decoded, 0 refused, 0 wrong (robust tier)
+== Cover vs stego statistics
+  permutation test (1000 relabellings)…
+  occlusion:mean                 GLC AUC 0.510   LSB control AUC 0.575
+  occlusion:std                  GLC AUC 0.600   LSB control AUC 0.645
+  occlusion:Laplacian energy     GLC AUC 0.528   LSB control AUC 1.000
+  occlusion:pairs-of-values      GLC AUC 0.600   LSB control AUC 0.745
+  roughness:mean                 GLC AUC 0.613   LSB control AUC 0.652
+  roughness:std                  GLC AUC 0.535   LSB control AUC 0.652
+  roughness:Laplacian energy     GLC AUC 0.608   LSB control AUC 0.621
+  roughness:pairs-of-values      GLC AUC 0.597   LSB control AUC 0.755
+  max AUC: GLC 0.613 (p = 0.8342),  LSB control 1.000 (p = 0.0010)
+   -> PASS: GLC max AUC 0.613 (p = 0.834) vs LSB control 1.000 (p = 0.001), α = 0.01
+== Key derivation (scrypt)
+  scrypt N=2^16, r=8, p=1 (64 MiB): median 152.9 ms; deterministic True; key-sensitive True; NFKC True
+   -> PASS: 152.9 ms per derivation; deterministic, key-sensitive, NFKC-normalised
+ORM Texture Stego  — test report
+2026-12-20 00:36:37  Python 3.14.5  Windows-11-10.0.26300-SP0
+
+[PASS     ] Round-trip (hide → reveal)  (4.33 s)
+            3/3 identical, 1825 B each, encode 0.73 s / decode 0.7 s
+            settings: basis=gradient, size=128, tier=std, trials=3, load=1.0, custom_metallic=False
+[PASS     ] Capacity table  (8.11 s)
+            21 configurations, standard capacity grows with size: True; presets not monotonic at: gradient-smooth 256 px
+[PASS     ] Cover size follows payload  (34.72 s)
+            3/3 payload sizes correct
+            settings: basis=gradient, sizes=100, 3000, 9000
+[PASS     ] Payload types  (9.72 s)
+            6/6 payload types round-trip
+            settings: types=['short text', 'unicode text', 'random binary', 'compressible text', 'named file', 'split over textures'], binary_bytes=1000
+[PASS     ] Wrong-key rejection  (6.41 s)
+            0/10 wrong keys accepted; right key OK: True; 0.5 s per rejection
+            settings: basis=gradient, size=128, keys=10, geometry=False
+[PASS     ] Tamper detection  (4.79 s)
+            OK 0 / REJECT 3 / WRONG 0
+            settings: basis=gradient, size=128, mode=flip pixels, amount=50, trials=3
+[PASS     ] Robustness to attacks  (42.8 s)
+            16/16 decoded, 0 refused, 0 wrong (robust tier)
+            settings: tier=robust, size=256, attacks=['BC7 (simulated)', 'BC1 (simulated)', 'JPEG', 'Gaussian noise', 'resize 0.5x and back', 'rotate 90', 'transpose', 'mip downsize 0.5x'], jpeg_quality=75, jpeg_chroma=4:4:4, sigma=2.0, trials=2
+[PASS     ] Cover vs stego statistics  (14.62 s)
+            GLC max AUC 0.613 (p = 0.834) vs LSB control 1.000 (p = 0.001), α = 0.01
+            settings: basis=gradient, size=128, images=20, alpha=0.01, permutations=1000
+[PASS     ] Key derivation (scrypt)  (1.68 s)
+            152.9 ms per derivation; deterministic, key-sensitive, NFKC-normalised
+            settings: repeats=5
+
+Total: PASS 9
+

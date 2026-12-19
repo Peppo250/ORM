@@ -1,0 +1,105 @@
+{
+ "minmax": {
+  "gradient128": {
+   "trials": 6,
+   "raw_ber_roughness": {
+    "fixed": {
+     "mean": 0.0025,
+     "max": 0.0031
+    },
+    "minmax-1pass": {
+     "mean": 0.0635,
+     "max": 0.1122
+    },
+    "minmax-2pass": {
+     "mean": 0.0603,
+     "max": 0.1058
+    }
+   }
+  },
+  "gradient256": {
+   "trials": 3,
+   "raw_ber_roughness": {
+    "fixed": {
+     "mean": 0.0023,
+     "max": 0.0035
+    },
+    "minmax-1pass": {
+     "mean": 0.0159,
+     "max": 0.0202
+    },
+    "minmax-2pass": {
+     "mean": 0.0153,
+     "max": 0.02
+    }
+   }
+  },
+  "value256": {
+   "trials": 3,
+   "raw_ber_roughness": {
+    "fixed": {
+     "mean": 0.002,
+     "max": 0.0025
+    },
+    "minmax-1pass": {
+     "mean": 0.0141,
+     "max": 0.0163
+    },
+    "minmax-2pass": {
+     "mean": 0.0138,
+     "max": 0.0162
+    }
+   }
+  }
+ },
+ "theory": {
+  "gradient128": {
+   "roughness": {
+    "loaded_bits": 17944,
+    "gaussian_sum_bits": 22090,
+    "mi_bound_bits": 25738,
+    "raw_ber": 0.0016,
+    "efficiency_loaded_over_mi": 0.697
+   },
+   "occlusion": {
+    "loaded_bits": 490,
+    "gaussian_sum_bits": 863,
+    "mi_bound_bits": 910,
+    "raw_ber": 0.0,
+    "efficiency_loaded_over_mi": 0.539
+   }
+  },
+  "gradient256": {
+   "roughness": {
+    "loaded_bits": 52980,
+    "gaussian_sum_bits": 66153,
+    "mi_bound_bits": 83957,
+    "raw_ber": 0.0027,
+    "efficiency_loaded_over_mi": 0.631
+   },
+   "occlusion": {
+    "loaded_bits": 2616,
+    "gaussian_sum_bits": 3482,
+    "mi_bound_bits": 3812,
+    "raw_ber": 0.0,
+    "efficiency_loaded_over_mi": 0.686
+   }
+  },
+  "value256": {
+   "roughness": {
+    "loaded_bits": 17807,
+    "gaussian_sum_bits": 28939,
+    "mi_bound_bits": 43976,
+    "raw_ber": 0.0013,
+    "efficiency_loaded_over_mi": 0.405
+   },
+   "occlusion": {
+    "loaded_bits": 654,
+    "gaussian_sum_bits": 1646,
+    "mi_bound_bits": 1974,
+    "raw_ber": 0.0,
+    "efficiency_loaded_over_mi": 0.331
+   }
+  }
+ }
+}

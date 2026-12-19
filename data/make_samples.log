@@ -1,0 +1,33 @@
+app {'folder': 'gradient_128_std', 'basis': 'gradient', 'tier': 'std', 'cover_px': 128, 'message_bytes': 200, 'png_bytes': 25515, 'sha256': '087dd2b5d1614d48d731ca9ac936be46ddad5d6d09bce3ed748a208cb2e64e4d', 'decoded_ok': True, 'encode_plus_verify_s': 3.5}
+app {'folder': 'gradient_256_std', 'basis': 'gradient', 'tier': 'std', 'cover_px': 128, 'message_bytes': 3000, 'png_bytes': 25929, 'sha256': '3b3129c97b2ea95fef8075d50c0e90a6013c14de374d1741f0860fa01d2a73da', 'decoded_ok': True, 'encode_plus_verify_s': 3.3}
+app {'folder': 'gradient_512_std', 'basis': 'gradient', 'tier': 'std', 'cover_px': 128, 'message_bytes': 9000, 'png_bytes': 25889, 'sha256': 'f9654cb63b0c9ab7be6ed6660c3c513a3d7dd51ab1ef1e86edda74cf5fafabcb', 'decoded_ok': True, 'encode_plus_verify_s': 3.4}
+app {'folder': 'value_128_std', 'basis': 'value', 'tier': 'std', 'cover_px': 128, 'message_bytes': 150, 'png_bytes': 23026, 'sha256': 'c5bcbecb9ef655ef03dbffd03678f840c4b00711d4ad5105f0bafd13789adf42', 'decoded_ok': True, 'encode_plus_verify_s': 2.3}
+app {'folder': 'value_256_std', 'basis': 'value', 'tier': 'std', 'cover_px': 128, 'message_bytes': 1200, 'png_bytes': 22826, 'sha256': 'c29d4fda9c9dd8e19e278a0baf42845913755e4b7ca78066d11ca1178a3d813a', 'decoded_ok': True, 'encode_plus_verify_s': 2.2}
+app {'folder': 'value_512_std', 'basis': 'value', 'tier': 'std', 'cover_px': 128, 'message_bytes': 3000, 'png_bytes': 22618, 'sha256': '5756d88f413c026cd3a57d69993c12d021b75674256f91aa7d5b670b3716899f', 'decoded_ok': True, 'encode_plus_verify_s': 2.3}
+app {'folder': 'gradient_256_robust', 'basis': 'gradient', 'tier': 'robust', 'cover_px': 256, 'message_bytes': 100, 'png_bytes': 82971, 'sha256': 'e66c2bbb9b6a2764bba9651f5214edd077e23666a865cd4d364ed70ffa04450b', 'decoded_ok': True, 'encode_plus_verify_s': 4.4}
+app {'folder': 'gradient_512_robust', 'basis': 'gradient', 'tier': 'robust', 'cover_px': 512, 'message_bytes': 400, 'png_bytes': 263707, 'sha256': 'cda881ef58b21545c1a475deabdd4691736cf66d53f5358e07edc37df10c8423', 'decoded_ok': True, 'encode_plus_verify_s': 13.6}
+robust robust none OK
+robust robust bc7_sim OK
+robust robust bc1_sim OK
+robust robust jpeg_q75 OK
+robust robust jpeg_q50 REJECT
+robust robust gaussian_sigma2 OK
+robust robust resize_0.5x_and_back OK
+robust robust rotate_90 OK
+robust robust mip_downsize_half OK
+robust std none OK
+robust std bc7_sim REJECT
+robust std bc1_sim REJECT
+robust std jpeg_q75 REJECT
+robust std jpeg_q50 REJECT
+robust std gaussian_sigma2 REJECT
+robust std resize_0.5x_and_back REJECT
+robust std rotate_90 REJECT
+robust std mip_downsize_half REJECT
+cnn samples gradient 128
+cnn samples value 128
+cnn samples gradient 256
+cnn samples value 512
+verify {'file': 'ds_value512n1000.npz', 'bytes': 682515260, 'sha256': 'df0df0b4240b66ddc7825d47636e9f44d5c47bed1e9340cea1833509b71095d2', 'shape': [3000, 2, 512, 512], 'rows_layout': 'row 3i = cover_i (T=0), 3i+1 = GLC stego_i (T=1), 3i+2 = LSB-replace control_i (T=2)', 'generator': 'experiments/exp17_gen_data.py 512 value 1000  (function triplet)', 'checked_indices': 20, 'all_covers_identical': True, 'all_lsb_identical': True, 'all_glc_authenticated': True, 'why_glc_not_bitwise': 'seccore.seal draws a fresh 96-bit AES-GCM nonce from os.urandom per encryption (required for security), so GLC stego pixels change on every regeneration. Decrypting the stored image with the seeded key/id and recovering exactly the seeded payload proves it came from this pipeline.', 'seconds': 67}
+done
+EXIT 0

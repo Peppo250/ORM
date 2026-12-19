@@ -3,7 +3,6 @@ scipy
 Pillow
 cryptography
 reedsolo
-flask
 scikit-learn
 scikit-image
 matplotlib

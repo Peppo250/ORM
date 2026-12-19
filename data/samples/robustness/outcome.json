@@ -1,0 +1,31 @@
+{
+  "note": "Outcome of decoding each attacked texture with the right key. REJECT = the codec refused (never wrong data). JPEG files are stored as .jpg so the attack can be reproduced exactly. jpeg444 = 4:4:4 chroma (the setting of every JPEG result in the paper); jpeg420 = 4:2:0 chroma subsampling, the usual default of JPEG writers, measured in exp37.",
+  "cases": {
+    "robust_256": {
+      "none": "OK",
+      "bc7_sim": "OK",
+      "bc1_sim": "OK",
+      "jpeg444_q75": "OK",
+      "jpeg444_q50": "OK",
+      "jpeg420_q75": "OK",
+      "jpeg420_q50": "REJECT",
+      "gaussian_sigma2": "OK",
+      "resize_0.5x_and_back": "OK",
+      "rotate_90": "OK",
+      "mip_downsize_half": "OK"
+    },
+    "std_256": {
+      "none": "OK",
+      "bc7_sim": "REJECT",
+      "bc1_sim": "REJECT",
+      "jpeg444_q75": "REJECT",
+      "jpeg444_q50": "REJECT",
+      "jpeg420_q75": "REJECT",
+      "jpeg420_q50": "REJECT",
+      "gaussian_sigma2": "REJECT",
+      "resize_0.5x_and_back": "REJECT",
+      "rotate_90": "REJECT",
+      "mip_downsize_half": "REJECT"
+    }
+  }
+}
