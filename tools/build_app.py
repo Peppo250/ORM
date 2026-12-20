@@ -124,7 +124,7 @@ def main():
     epath = os.path.join(REL, f"{NAME}-{v}-windows-x64.exe")
     shutil.copy2(one, epath)
 
-    with open(os.path.join(REL, "SHA256SUMS.txt"), "w") as fh:
+    with open(os.path.join(REL, "SHA256SUMS.txt"), "w", newline="\n") as fh:   # LF: sha256sum -c works everywhere
         for p in (zpath, epath):
             fh.write(f"{sha256(p)}  {os.path.basename(p)}\n")
     for p in (zpath, epath):
